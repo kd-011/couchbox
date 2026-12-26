@@ -1,0 +1,183 @@
+{
+  "id": "odd-habits",
+  "title": "Odd Habits",
+  "emoji": "🫠",
+  "blurb": "Weird rituals, irrational fears and things you only do when nobody is looking.",
+  "tags": [
+    "habits",
+    "silly"
+  ],
+  "order": 10,
+  "content": {
+    "prompts": [
+      {
+        "text": "The weirdest thing I do when I am home alone is...",
+        "spicy": false
+      },
+      {
+        "text": "My most irrational fear is...",
+        "spicy": false
+      },
+      {
+        "text": "The habit I would never admit to in public is...",
+        "spicy": false
+      },
+      {
+        "text": "I always end up talking to myself about...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I check twice before leaving the house is...",
+        "spicy": false
+      },
+      {
+        "text": "My strangest morning ritual is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do in the shower that I probably should not is...",
+        "spicy": false
+      },
+      {
+        "text": "I get unreasonably annoyed when people...",
+        "spicy": false
+      },
+      {
+        "text": "The smell I secretly love is...",
+        "spicy": false
+      },
+      {
+        "text": "The sound that makes my skin crawl is...",
+        "spicy": false
+      },
+      {
+        "text": "My most pointless superstition is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I collect that nobody asked me to is...",
+        "spicy": false
+      },
+      {
+        "text": "I have very strong feelings about how to load a...",
+        "spicy": false
+      },
+      {
+        "text": "The oddest thing in my bedside drawer is...",
+        "spicy": false
+      },
+      {
+        "text": "My go-to nervous habit is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I am weirdly good at is...",
+        "spicy": false
+      },
+      {
+        "text": "The household chore I will put off the longest is...",
+        "spicy": false
+      },
+      {
+        "text": "I cannot fall asleep without...",
+        "spicy": false
+      },
+      {
+        "text": "The way I wind down after a bad day is...",
+        "spicy": false
+      },
+      {
+        "text": "The weirdest dream I can still remember was about...",
+        "spicy": false
+      },
+      {
+        "text": "I once spent an entire evening on...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I rearrange when I am stressed is...",
+        "spicy": false
+      },
+      {
+        "text": "My most useless talent is...",
+        "spicy": false
+      },
+      {
+        "text": "The rule I follow that nobody else does is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I am secretly proud of is...",
+        "spicy": false
+      },
+      {
+        "text": "The word I always say wrong is...",
+        "spicy": false
+      },
+      {
+        "text": "The one outfit rule I refuse to break is...",
+        "spicy": false
+      },
+      {
+        "text": "If you opened my fridge right now you would find...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing thing I own is...",
+        "spicy": false
+      },
+      {
+        "text": "I talk to my pet, my plants or my car about...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I hoard for no good reason is...",
+        "spicy": false
+      },
+      {
+        "text": "The browser tab I always have open is...",
+        "spicy": false
+      },
+      {
+        "text": "The last thing I laughed at alone was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always stop and stare at is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have said out loud to a stranger by accident is...",
+        "spicy": false
+      },
+      {
+        "text": "The one food I eat in a strange way is...",
+        "spicy": false
+      },
+      {
+        "text": "The most reckless thing I have done on a dare is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I have lied about most often to my parents is...",
+        "spicy": true
+      },
+      {
+        "text": "The strangest place I have ever woken up is...",
+        "spicy": true
+      },
+      {
+        "text": "The text I wish I could unsend is...",
+        "spicy": true
+      },
+      {
+        "text": "The strangest thing I have done to impress someone is...",
+        "spicy": true
+      },
+      {
+        "text": "The most questionable thing I have done in a car is...",
+        "spicy": true
+      }
+    ]
+  }
+}

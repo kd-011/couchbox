@@ -1,0 +1,175 @@
+{
+  "id": "social-disasters",
+  "title": "Social Disasters",
+  "emoji": "🫣",
+  "blurb": "Awkward moments with no clean exit. Choose your embarrassment.",
+  "tags": [
+    "lesser evil",
+    "awkward"
+  ],
+  "order": 170,
+  "content": {
+    "pairs": [
+      {
+        "a": "Walk into the wrong room and give a speech",
+        "b": "Wave back at someone who wasn't waving at you"
+      },
+      {
+        "a": "Call your boss by your ex's name",
+        "b": "Call your ex by your boss's name"
+      },
+      {
+        "a": "Laugh at a joke that wasn't a joke",
+        "b": "Miss the punchline of a joke everyone else got"
+      },
+      {
+        "a": "Wave at a stranger you thought you knew",
+        "b": "Hug a stranger you thought you knew"
+      },
+      {
+        "a": "Send a text about someone to that person",
+        "b": "Send a photo of yourself to the wrong group"
+      },
+      {
+        "a": "Fall asleep in a meeting",
+        "b": "Fall asleep at a wedding"
+      },
+      {
+        "a": "Have your phone play loud music at a funeral",
+        "b": "Have your phone call you at a quiet exam"
+      },
+      {
+        "a": "Be introduced with the wrong name at a party",
+        "b": "Be introduced with a nickname you hate"
+      },
+      {
+        "a": "Fumble the high five",
+        "b": "Fumble the handshake"
+      },
+      {
+        "a": "Say 'you too' to the waiter's 'enjoy your meal'",
+        "b": "Say 'love you' to your boss as you hang up"
+      },
+      {
+        "a": "Spill a drink on someone you are trying to impress",
+        "b": "Trip while carrying a tray in front of a crowd"
+      },
+      {
+        "a": "Get caught singing along alone in the car at a red light",
+        "b": "Get caught dancing alone in the kitchen by a neighbour"
+      },
+      {
+        "a": "Have a long silence at a first meeting",
+        "b": "Have an awkward overlap at every joke"
+      },
+      {
+        "a": "Walk through a spider's web in front of friends",
+        "b": "Walk into a glass door in front of friends"
+      },
+      {
+        "a": "Have your name called wrong at an award",
+        "b": "Have your name called right but forget your speech"
+      },
+      {
+        "a": "Say something rude about a person who is right behind you",
+        "b": "Say something kind about a person who then walks away"
+      },
+      {
+        "a": "Wear the same outfit as the host",
+        "b": "Wear a costume to a party that isn't fancy dress"
+      },
+      {
+        "a": "Reply all with a private joke",
+        "b": "Forward a private joke to the whole family"
+      },
+      {
+        "a": "Have a long goodbye that turns into a long hallway walk",
+        "b": "Say goodbye and then bump into them again outside"
+      },
+      {
+        "a": "Realise your fly was down all day",
+        "b": "Realise your shirt was inside out all day"
+      },
+      {
+        "a": "Cough at the quietest moment of a speech",
+        "b": "Sneeze at the quietest moment of a film"
+      },
+      {
+        "a": "Get the group order wrong at a restaurant",
+        "b": "Get the group's bill split wrong at a restaurant"
+      },
+      {
+        "a": "Open the wrong door in someone's house",
+        "b": "Open the wrong bathroom door at a party"
+      },
+      {
+        "a": "Be the only one who didn't get the dress code memo",
+        "b": "Be the only one without a plus one"
+      },
+      {
+        "a": "Call the teacher Mum in front of the class",
+        "b": "Call your date Mum at dinner"
+      },
+      {
+        "a": "Give a toast and forget the couple's names",
+        "b": "Give a toast and cry before the first line"
+      },
+      {
+        "a": "Lose your voice on a first date",
+        "b": "Lose your wallet on a first date"
+      },
+      {
+        "a": "Be caught practising a speech in the mirror",
+        "b": "Be caught doing karaoke in the shower"
+      },
+      {
+        "a": "Tag the wrong person in a group photo",
+        "b": "Post a group photo with an awful one of yourself in it"
+      },
+      {
+        "a": "Say 'I'm fine' while holding something on fire",
+        "b": "Say 'no problem' while spilling a drink on someone"
+      },
+      {
+        "a": "Have your stomach growl in a silent room",
+        "b": "Have your chair squeak in a silent room"
+      },
+      {
+        "a": "Be told your name tag is on upside down",
+        "b": "Be told you have food in your teeth after the whole meal"
+      },
+      {
+        "a": "Get stuck in a lift with your boss",
+        "b": "Get stuck in a lift with your ex"
+      },
+      {
+        "a": "Have your voicemail greeting played to the room",
+        "b": "Have your old school photo shown to the room"
+      },
+      {
+        "a": "Wave to the person behind you at a bus stop who isn't looking",
+        "b": "Say hello to someone who just pretended not to see you"
+      },
+      {
+        "a": "Realise you called them by their old name",
+        "b": "Realise you called them by the wrong gender"
+      },
+      {
+        "a": "Have to dance first at a party",
+        "b": "Have to give a speech first at a party"
+      },
+      {
+        "a": "Put your phone in a drink",
+        "b": "Put your coat on the wrong person"
+      },
+      {
+        "a": "Lose a game badly in front of an audience",
+        "b": "Win a game and be accused of cheating in front of an audience"
+      },
+      {
+        "a": "Be caught talking to yourself",
+        "b": "Be caught reading your own old messages out loud"
+      }
+    ]
+  }
+}

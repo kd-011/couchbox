@@ -7,17 +7,17 @@
           "text": "A room is joined with a four letter code that leaves out I and O.",
           "line": 14,
           "specs": [
-            "lib/rooms.mjs:59-60"
+            "lib/rooms.mjs:66-67"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 59,
-                "end": 60,
+                "start": 66,
+                "end": 67,
                 "hash": "70541782bafe069a62512776a526a2de49b22a8b"
               }
             }
@@ -27,17 +27,17 @@
           "text": "A room closes after three idle hours.",
           "line": 15,
           "specs": [
-            "lib/rooms.mjs:114"
+            "lib/rooms.mjs:129"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 114,
-                "end": 114,
+                "start": 129,
+                "end": 129,
                 "hash": "10274c477aada6c130c26376b1e57de783cdaf68"
               }
             }
@@ -49,12 +49,12 @@
           "specs": [
             "public/js/pass.js:26-34"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/pass.js": {
               "path": "public/js/pass.js",
-              "blob": "e9e008c1d1a9d163e1feacb49c6af12ec7e47d61",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "164da212ba1a51223c2759e3092d760c3fe1cec6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 26,
                 "end": 34,
@@ -69,12 +69,12 @@
           "specs": [
             "lib/registry.mjs:1-3"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/registry.mjs": {
               "path": "lib/registry.mjs",
-              "blob": "89abd7dcfdb8578e0a343a84a2ffa42f3ce211f8",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "9cb83c4fcde54e357b3e211dc3971020a571f4c6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 3,
@@ -87,18 +87,18 @@
           "text": "Drinking and Deadly tiers ask for a one-time 18+ confirmation.",
           "line": 18,
           "specs": [
-            "public/js/ui.js:374-375"
+            "public/js/ui.js:384-386"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/ui.js": {
               "path": "public/js/ui.js",
-              "blob": "6a07580d0944ad748786ba52d72f9f8ad071c739",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "f70ee2afcceb2412c3af1e6afeb66ae7add5e500",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 374,
-                "end": 375,
-                "hash": "cb4fc250b2de347e384771c43a7e9686b535c33a"
+                "start": 384,
+                "end": 386,
+                "hash": "69699f5e2c6760097372d9d3b2611ff73e0e424a"
               }
             }
           }
@@ -107,17 +107,17 @@
           "text": "The AI pack maker reads its key from `OPENROUTER_API_KEY` and has a daily spend cap of 0.5 USD by default.",
           "line": 19,
           "specs": [
-            "server.mjs:83-85"
+            "server.mjs:82-84"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 83,
-                "end": 85,
+                "start": 82,
+                "end": 84,
                 "hash": "6dce074359107952ce1627279cd55ff77c065b6c"
               }
             }
@@ -130,7 +130,7 @@
             "LICENSE:1-3",
             "THIRD_PARTY_NOTICES.md:10"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "LICENSE": {
               "path": "LICENSE",
@@ -160,12 +160,12 @@
           "specs": [
             "server.mjs:35-38"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 35,
                 "end": 38,
@@ -180,12 +180,12 @@
           "specs": [
             "server.mjs:24"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 24,
                 "end": 24,
@@ -198,17 +198,17 @@
           "text": "Own-phone rooms need the WebSocket endpoint at `/ws`.",
           "line": 26,
           "specs": [
-            "server.mjs:466"
+            "server.mjs:461"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 466,
-                "end": 466,
+                "start": 461,
+                "end": 461,
                 "hash": "3ec389d45923cf254c416e6e3161291ec3eeff2a"
               }
             }
@@ -221,7 +221,7 @@
             ".github/workflows/ci.yml:18",
             ".github/workflows/ci.yml:27-30"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             ".github/workflows/ci.yml": {
               "path": ".github/workflows/ci.yml",
@@ -251,12 +251,12 @@
           "specs": [
             "SECURITY.md:3-7"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "SECURITY.md": {
               "path": "SECURITY.md",
-              "blob": "868051a64b9019ecc6f7ce553cf0a342ed9bfc2a",
-              "commit": "d495c45641a6ced79b0a99e400de1285b4108b8e",
+              "blob": "bb0ea253ae30e73efb83bbc707a298da872579f8",
+              "commit": "e58e8de6ab949264a15be6e58acc966d7a521f46",
               "range": {
                 "start": 3,
                 "end": 7,
@@ -266,8 +266,8 @@
           }
         }
       },
-      "pinnedAt": "2026-11-23T23:58:49.827Z",
-      "head": "dea42f2cad608377d9472a8c8882f996cc789274"
+      "pinnedAt": "2026-12-07T20:15:46.008Z",
+      "head": "ff5552229364fa574fa460279b216012cd53d166"
     },
     "games-agents": {
       "claims": {
@@ -277,12 +277,12 @@
           "specs": [
             "scripts/export-public.mjs:74-81"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 74,
                 "end": 81,
@@ -298,7 +298,7 @@
             "CONTRIBUTING.md:7-12",
             "package.json#scripts.deps"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "CONTRIBUTING.md": {
               "path": "CONTRIBUTING.md",
@@ -312,8 +312,8 @@
             },
             "package.json#scripts.deps": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.deps",
                 "hash": "79a7b4ff16cc79ecaaced50abda381ce448d17f6",
@@ -329,12 +329,12 @@
             "package.json#scripts.start",
             "server.mjs:35-38"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.start": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.start",
                 "hash": "c6d80dbb9a199eb15a415b84517d57c481d9e5d3",
@@ -343,8 +343,8 @@
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 35,
                 "end": 38,
@@ -358,14 +358,14 @@
           "line": 19,
           "specs": [
             "package.json#scripts.lan",
-            "server.mjs:517-521"
+            "server.mjs:529-533"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.lan": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.lan",
                 "hash": "6d1bd70208e454d8e30cdb341d47b443702aa3a5",
@@ -374,11 +374,11 @@
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 517,
-                "end": 521,
+                "start": 529,
+                "end": 533,
                 "hash": "0eba928c44c40c3d2baf94dad05780f3e999e21c"
               }
             }
@@ -390,12 +390,12 @@
           "specs": [
             "package.json#scripts.test"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.test": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.test",
                 "hash": "56de70f73f57e57c3b704ecc7a42940a93c1b1d6",
@@ -410,12 +410,12 @@
           "specs": [
             ".cortex-gate.json#testFiles"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             ".cortex-gate.json#testFiles": {
               "path": ".cortex-gate.json",
-              "blob": "03504385d5533606e3b217601a67c2d2c42e9b33",
-              "commit": "66aefaa7e14f39d93249a34cf93e1df29cd4c194",
+              "blob": "fa383cdc8503e857a0095f3976ec934288948902",
+              "commit": "e58e8de6ab949264a15be6e58acc966d7a521f46",
               "jsonKey": {
                 "key": "testFiles",
                 "hash": "1620668fb7ef2abb7c79aea2ab07f4464c825016",
@@ -428,25 +428,25 @@
           "text": "Golden journeys: `node e2e/preview.mjs` prints `PREVIEW_URL=...`, then `PREVIEW_URL=<it> node --test --test-concurrency=1 e2e/*.spec.mjs`. Needs a Chromium t...",
           "line": 22,
           "specs": [
-            "e2e/journeys.md:14",
+            "e2e/journeys.md:17",
             ".cortex-gate.json#e2e"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "e2e/journeys.md": {
               "path": "e2e/journeys.md",
-              "blob": "161ee691f1ac33718f167974b45f012c2d771e01",
-              "commit": "66aefaa7e14f39d93249a34cf93e1df29cd4c194",
+              "blob": "56af7fa25acf10afb650cdfde747e32d68d9559d",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 14,
-                "end": 14,
+                "start": 17,
+                "end": 17,
                 "hash": "ed2a28e0a8f837ce3e2a1e781862075ce1dcd2ad"
               }
             },
             ".cortex-gate.json#e2e": {
               "path": ".cortex-gate.json",
-              "blob": "03504385d5533606e3b217601a67c2d2c42e9b33",
-              "commit": "66aefaa7e14f39d93249a34cf93e1df29cd4c194",
+              "blob": "fa383cdc8503e857a0095f3976ec934288948902",
+              "commit": "e58e8de6ab949264a15be6e58acc966d7a521f46",
               "jsonKey": {
                 "key": "e2e",
                 "hash": "af204ee3c17a9ef5ca4c7bffcea34a4120f4c891",
@@ -461,12 +461,12 @@
           "specs": [
             "package.json#scripts.e2e"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.e2e": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.e2e",
                 "hash": "43f21eac22e4758151e480302f508057f2da4987",
@@ -481,7 +481,7 @@
           "specs": [
             "stryker.config.mjs:1-10"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "stryker.config.mjs": {
               "path": "stryker.config.mjs",
@@ -501,12 +501,12 @@
           "specs": [
             "package.json#scripts.scan"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.scan": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.scan",
                 "hash": "0e90a4ab44777738ccf5c63ca4b03b2562a31865",
@@ -521,12 +521,12 @@
           "specs": [
             "package.json#scripts.canary"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.canary": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.canary",
                 "hash": "615fedbf32d367fa17efd787260aca89ece3436b",
@@ -541,7 +541,7 @@
           "specs": [
             "lib/plays.mjs:1-12"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "lib/plays.mjs": {
               "path": "lib/plays.mjs",
@@ -562,12 +562,12 @@
             "package.json#scripts.export",
             "scripts/export-public.mjs:1-23"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#scripts.export": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "scripts.export",
                 "hash": "b144dc4dc028aef791780cbd890d21e0818dc9a5",
@@ -577,7 +577,7 @@
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 1,
                 "end": 23,
@@ -593,22 +593,22 @@
             "package.json#devDependencies",
             "package.json#type"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#devDependencies": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "devDependencies",
-                "hash": "b12ea608c2fdbb52ca06476cf943243f1d6158c6",
-                "value": "{\"playwright-core\":\"1.65.0\"}"
+                "hash": "61fdde00ee27a99166dc621c41c00de4a8339698",
+                "value": "{\"playwright-core\":\"1.65.1\"}"
               }
             },
             "package.json#type": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "type",
                 "hash": "104552135e0a03cc60690d55ea338c29215ae902",
@@ -617,19 +617,19 @@
             }
           }
         },
-        "2165311527f9": {
-          "text": "A game is one folder, `games/<id>/`, discovered at start-up. Adding one never touches a shared file; folders starting with `_` are not games (`_kit` is share...",
+        "d8532cdc5b48": {
+          "text": "A game is one folder, `games/<id>/`, discovered at start-up. Adding one needs no edit to the server or the shell; folders starting with `_` are not games (`_...",
           "line": 33,
           "specs": [
             "lib/registry.mjs:1-3",
             "docs/GAME-MODULES.md:9-16"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "lib/registry.mjs": {
               "path": "lib/registry.mjs",
-              "blob": "89abd7dcfdb8578e0a343a84a2ffa42f3ce211f8",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "9cb83c4fcde54e357b3e211dc3971020a571f4c6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 3,
@@ -638,8 +638,8 @@
             },
             "docs/GAME-MODULES.md": {
               "path": "docs/GAME-MODULES.md",
-              "blob": "bdb97cd39e9225733e8a1483c1911023111f5761",
-              "commit": "065df6e8af6329bfee057cded6164503fb96b771",
+              "blob": "83a73a54b938b592bd52fef8bebe506407fc86df",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
                 "start": 9,
                 "end": 16,
@@ -648,19 +648,39 @@
             }
           }
         },
+        "f72542c48a24": {
+          "text": "A game with a deck still gets a row in the shared QA tables, or `test/wrap-tables.test.mjs` fails: a library bar row (`NEW_BAR` there, or the older table in ...",
+          "line": 34,
+          "specs": [
+            "test/wrap-tables.test.mjs:1-3"
+          ],
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
+          "files": {
+            "test/wrap-tables.test.mjs": {
+              "path": "test/wrap-tables.test.mjs",
+              "blob": "27e07703f48809c9d94876d96a40df1c3f85b166",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
+              "range": {
+                "start": 1,
+                "end": 3,
+                "hash": "22c7689713e8a370345b3bce4fe02ed2cf75c2eb"
+              }
+            }
+          }
+        },
         "defdf04e61b1": {
           "text": "Game engines are pure state machines run on the server and in the browser: no Node APIs, no DOM, no `Date.now()` or `Math.random()` in game logic, use `ctx.n...",
-          "line": 34,
+          "line": 35,
           "specs": [
             "docs/GAME-MODULES.md:40-43",
             "games/_kit/runtime.js:1-4"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "docs/GAME-MODULES.md": {
               "path": "docs/GAME-MODULES.md",
-              "blob": "bdb97cd39e9225733e8a1483c1911023111f5761",
-              "commit": "065df6e8af6329bfee057cded6164503fb96b771",
+              "blob": "83a73a54b938b592bd52fef8bebe506407fc86df",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
                 "start": 40,
                 "end": 43,
@@ -681,11 +701,11 @@
         },
         "402d712e55ab": {
           "text": "Secrets (a role, the secret word) never reach a client that should not see them; each game keeps a `secrets.test.mjs` for it.",
-          "line": 35,
+          "line": 36,
           "specs": [
             "CONTRIBUTING.md:26"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "CONTRIBUTING.md": {
               "path": "CONTRIBUTING.md",
@@ -701,12 +721,12 @@
         },
         "a732634bff99": {
           "text": "Drinking and Deadly tiers stay skippable: drink logic lives in `games/_kit/drinks.js`, not in the games.",
-          "line": 36,
+          "line": 37,
           "specs": [
             "games/_kit/drinks.js:1-17",
             "CONTRIBUTING.md:28"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "games/_kit/drinks.js": {
               "path": "games/_kit/drinks.js",
@@ -732,12 +752,12 @@
         },
         "a5150c2c16f7": {
           "text": "No accounts, no database, no analytics.",
-          "line": 37,
+          "line": 38,
           "specs": [
             "CONTRIBUTING.md:25",
-            "server.mjs:67-69"
+            "server.mjs:66-68"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "CONTRIBUTING.md": {
               "path": "CONTRIBUTING.md",
@@ -751,63 +771,63 @@
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 67,
-                "end": 69,
-                "hash": "c64693e3ad8d9b4232affdac3b284827966a9247"
+                "start": 66,
+                "end": 68,
+                "hash": "d1d4fc4559b104f5bfcab83294f5ea01bd5d50c6"
               }
             }
           }
         },
         "21745c9e6874": {
           "text": "Runtime dependencies are pinned to exact versions (`ws`, `qrcode-generator`) and kept to those two.",
-          "line": 38,
+          "line": 39,
           "specs": [
             "package.json#dependencies"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "package.json#dependencies": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "dependencies",
-                "hash": "b5d12b785fbbea4e70f6030204440a49e7fc348f",
-                "value": "{\"qrcode-generator\":\"2.0.4\",\"ws\":\"8.22.2\"}"
+                "hash": "edb31715f9b6ba4d849988f44d668b1c71e826e0",
+                "value": "{\"qrcode-generator\":\"2.0.4\",\"ws\":\"8.23.0\"}"
               }
             }
           }
         },
         "bf3879f47743": {
           "text": "Bump `CACHE` in `public/sw.js` on every frontend change, or phones keep the old precached shell.",
-          "line": 39,
+          "line": 40,
           "specs": [
             "public/sw.js:1-4"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "public/sw.js": {
               "path": "public/sw.js",
-              "blob": "7f5cd074fdf7e5d172e2ef67c7d8d43d43204025",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
+              "blob": "f25d68fbfa4e3040f4d2c65d5410283a914e82b7",
+              "commit": "de59afb8a54d8ec4a7e9948c472e8c4c183f09b7",
               "range": {
                 "start": 1,
                 "end": 4,
-                "hash": "9f84647517a421fcc4132f4c24af7a5d2cad3bbc"
+                "hash": "625d511a0a5a3ca3a367c8515e2f2ec1ac76ee9f"
               }
             }
           }
         },
         "abb3483436f2": {
           "text": "`public/kit/` is a vendored copy of the shared ui-kit: changes belong upstream.",
-          "line": 40,
+          "line": 41,
           "specs": [
             "public/kit/kit.css:1-3"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "public/kit/kit.css": {
               "path": "public/kit/kit.css",
@@ -823,11 +843,11 @@
         },
         "d1771feae4f1": {
           "text": "Bug fixes add a test that fails without the fix.",
-          "line": 41,
+          "line": 42,
           "specs": [
             "CONTRIBUTING.md:19"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "CONTRIBUTING.md": {
               "path": "CONTRIBUTING.md",
@@ -843,16 +863,16 @@
         },
         "c8233c528821": {
           "text": "The public export (`kd-011/couchbox`) ships every tracked file except a short exclude list (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `scripts/export-rewrites.js...",
-          "line": 45,
+          "line": 46,
           "specs": [
             "scripts/export-public.mjs:70-81"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 70,
                 "end": 81,
@@ -863,17 +883,17 @@
         },
         "a879e98ea240": {
           "text": "The public repo runs `npm test` on the exported tree, so a test that needs an excluded or `export-ignore` file fails there. Such checks go in `test/private-s...",
-          "line": 46,
+          "line": 47,
           "specs": [
             "test/private-source.test.mjs:1-2",
             "scripts/export-public.mjs:80"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "test/private-source.test.mjs": {
               "path": "test/private-source.test.mjs",
               "blob": "c64ac322936891763783eb0404610be199ac39c3",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 1,
                 "end": 2,
@@ -883,7 +903,7 @@
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 80,
                 "end": 80,
@@ -894,18 +914,18 @@
         },
         "9647330115c0": {
           "text": "The export scans everything it ships against a denylist (the live domain, email, home path) and refuses on any hit. A line that has to name the live host car...",
-          "line": 47,
+          "line": 48,
           "specs": [
             "scripts/export-public.mjs:31-34",
             "scripts/export-public.mjs:45-48",
             "scripts/secret-scan.mjs:20-21"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 31,
                 "end": 34,
@@ -915,7 +935,7 @@
             "scripts/export-public.mjs:45-48": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 45,
                 "end": 48,
@@ -936,17 +956,17 @@
         },
         "a959e2f94b5d": {
           "text": "A new or changed image or binary stops the export unless its exact path is in `scripts/export-allowlist.txt`.",
-          "line": 48,
+          "line": 49,
           "specs": [
             "scripts/export-public.mjs:25-29",
             "scripts/export-allowlist.txt:1-5"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 25,
                 "end": 29,
@@ -955,24 +975,24 @@
             },
             "scripts/export-allowlist.txt": {
               "path": "scripts/export-allowlist.txt",
-              "blob": "adc33789b732e2c4ad805978925fa525e71a576b",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
+              "blob": "0d550496297cbc4c9f777360e3e240c97bb4878d",
+              "commit": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
               "range": {
                 "start": 1,
                 "end": 5,
-                "hash": "094b67e51f970815556589be257730b94378fc1f"
+                "hash": "1f5e5c3b6b3f35337b2dc031367cb2134e1fca98"
               }
             }
           }
         },
         "0ba40de3c7cc": {
           "text": "Pull requests on the public repo are never merged there: a change is applied here and reaches public `main` with the next export, which refuses a checkout th...",
-          "line": 49,
+          "line": 50,
           "specs": [
             "CONTRIBUTING.md:39",
             "scripts/export-public.mjs:8-10"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "CONTRIBUTING.md": {
               "path": "CONTRIBUTING.md",
@@ -987,7 +1007,7 @@
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 8,
                 "end": 10,
@@ -998,12 +1018,12 @@
         },
         "e96e8e6e870f": {
           "text": "The public repo's weekly upkeep runs `dossier-scribe lint` and `check --fail-on stale,broken` on `dossiers/`, which in the public copy holds only `games.md`....",
-          "line": 50,
+          "line": 51,
           "specs": [
             ".github/workflows/upkeep.yml:65-74",
             "scripts/export-public.mjs:31-34"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             ".github/workflows/upkeep.yml": {
               "path": ".github/workflows/upkeep.yml",
@@ -1018,7 +1038,7 @@
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 31,
                 "end": 34,
@@ -1029,12 +1049,12 @@
         },
         "602b6d9b6307": {
           "text": "The pin links in `dossiers/` (`agents.md`, `prd.md`, `architecture.md`, `brand.md`) are `export-ignore` in `.gitattributes`: `agents.md` points at this priva...",
-          "line": 51,
+          "line": 52,
           "specs": [
             ".gitattributes",
             "scripts/export-public.mjs:359-360"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             ".gitattributes": {
               "path": ".gitattributes",
@@ -1044,7 +1064,7 @@
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
               "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
-              "commit": "2c180f269849f252853c1a7c922114823235c439",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 359,
                 "end": 360,
@@ -1055,11 +1075,11 @@
         },
         "0693d4816d08": {
           "text": "CI and upkeep only run on the public repository (`if: github.repository == 'kd-011/couchbox'`), so nothing runs in Actions here.",
-          "line": 52,
+          "line": 53,
           "specs": [
             ".github/workflows/ci.yml:17-18"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             ".github/workflows/ci.yml": {
               "path": ".github/workflows/ci.yml",
@@ -1073,50 +1093,61 @@
             }
           }
         },
-        "b2dd13fc77e3": {
-          "text": "Rooms live in process memory: a restart or deploy ends every open room.",
-          "line": 53,
+        "f1aee374e68a": {
+          "text": "Rooms are snapshotted to `data/` (gitignored, owner-only, holds rejoin tokens and secrets) and restored at start-up, with timers frozen while the server was ...",
+          "line": 54,
           "specs": [
-            "lib/rooms.mjs:1",
-            "server.mjs:67-69"
+            "lib/rooms.mjs:1382-1389",
+            "lib/rooms.mjs:1303-1308",
+            "server.mjs:92-98"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 1,
-                "end": 1,
-                "hash": "4cb56a707ccf353bd67cb6774571355b67a5a5e2"
+                "start": 1382,
+                "end": 1389,
+                "hash": "5ca6a3d22d7eafb8d264a80589e72444bf50ab3b"
+              }
+            },
+            "lib/rooms.mjs:1303-1308": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1303,
+                "end": 1308,
+                "hash": "e46f1c52ad74fbf20f71baac758697545df5e148"
               }
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 67,
-                "end": 69,
-                "hash": "c64693e3ad8d9b4232affdac3b284827966a9247"
+                "start": 92,
+                "end": 98,
+                "hash": "931eafd41ca9f1d37ed3fa7da00dceca4dc7b875"
               }
             }
           }
         },
         "4b33f8b4d6c7": {
           "text": "Rate limits and the per-IP socket cap key on `CF-Connecting-IP`, then the socket address. Never expose the port directly, or that header can be spoofed.",
-          "line": 54,
+          "line": 55,
           "specs": [
             "server.mjs:21-25",
-            "docs/SELF-HOSTING.md:38-40"
+            "docs/SELF-HOSTING.md:44-46"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 21,
                 "end": 25,
@@ -1125,11 +1156,11 @@
             },
             "docs/SELF-HOSTING.md": {
               "path": "docs/SELF-HOSTING.md",
-              "blob": "a476b8e4bcd178bc362c94ef95623edda9ebee25",
-              "commit": "d495c45641a6ced79b0a99e400de1285b4108b8e",
+              "blob": "a4eac45d771f034e4d4f79b5d6cda916743bba02",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
-                "start": 38,
-                "end": 40,
+                "start": 44,
+                "end": 46,
                 "hash": "d08b0fa9556f5f6535e3ff8c6d18c5651ccdc619"
               }
             }
@@ -1137,12 +1168,12 @@
         },
         "269c3c10386b": {
           "text": "`GAMES_TEST_HOOKS=1` exposes every room's secrets at `/__test/`. QA servers only, never production.",
-          "line": 55,
+          "line": 56,
           "specs": [
             "lib/testhooks.mjs:1-6",
-            "server.mjs:97"
+            "server.mjs:109"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "lib/testhooks.mjs": {
               "path": "lib/testhooks.mjs",
@@ -1156,11 +1187,11 @@
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 97,
-                "end": 97,
+                "start": 109,
+                "end": 109,
                 "hash": "b52ea0924e6bb1f20c43152e1e6b008d3c5ecfac"
               }
             }
@@ -1168,47 +1199,47 @@
         },
         "840b1d53c428": {
           "text": "The live site holds port 8969 on the operator's PC, so `npm start` in a worktree there exits with \"already in use\". Use `node e2e/preview.mjs` (spare port, s...",
-          "line": 56,
+          "line": 57,
           "specs": [
-            "server.mjs:511-515",
+            "server.mjs:488-492",
             "e2e/preview.mjs:1-7"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 511,
-                "end": 515,
-                "hash": "87d108444c9c1e59e172988dad10b2299dfc013c"
+                "start": 488,
+                "end": 492,
+                "hash": "da008e9a2ff3f55a81dc2b8229c42ca907b64c51"
               }
             },
             "e2e/preview.mjs": {
               "path": "e2e/preview.mjs",
-              "blob": "77ed336ecbce5d29a3faec22bf5b07b9a4019758",
-              "commit": "66aefaa7e14f39d93249a34cf93e1df29cd4c194",
+              "blob": "ff47e689262ab7ac79c195a17615fc9418585d2f",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
                 "start": 1,
                 "end": 7,
-                "hash": "3426f636161141010822c6dc111fe270f624b6bc"
+                "hash": "3b23971d035f39cac816601df0ce456dcb458839"
               }
             }
           }
         },
         "bb45b4dc065c": {
           "text": "A `.env` next to `server.mjs` is loaded at start but never overrides a variable already set.",
-          "line": 57,
+          "line": 58,
           "specs": [
             "server.mjs:27-33"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 27,
                 "end": 33,
@@ -1219,11 +1250,11 @@
         },
         "d7e8aee323d3": {
           "text": "The browser suites compete for CPU and time out when run together: run them one at a time.",
-          "line": 58,
+          "line": 59,
           "specs": [
             "CONTRIBUTING.md:14"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "CONTRIBUTING.md": {
               "path": "CONTRIBUTING.md",
@@ -1239,11 +1270,11 @@
         },
         "062e67bf51d3": {
           "text": "Stryker skips the tests that read `git ls-files`, because its sandbox has no `.git`.",
-          "line": 59,
+          "line": 60,
           "specs": [
             "stryker.config.mjs:13-16"
           ],
-          "head": "2c180f269849f252853c1a7c922114823235c439",
+          "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78",
           "files": {
             "stryker.config.mjs": {
               "path": "stryker.config.mjs",
@@ -1258,137 +1289,47 @@
           }
         }
       },
-      "pinnedAt": "2026-11-24T02:06:03.193Z",
-      "head": "2c180f269849f252853c1a7c922114823235c439"
+      "pinnedAt": "2026-12-26T19:01:06.690Z",
+      "head": "78ea22f01ee8942e2dd77cf08175c539f2e03e78"
     },
     "games-prd": {
       "claims": {
-        "942adcb75c69": {
-          "text": "**[shipped]** Fifteen games: Imposter, Celebrity Heads, Never Have I Ever, Most Likely To, Would You Rather, Truth or Dare, Quiz Show, Fake Out, Sketchy, Cod...",
+        "4b40f93e2aef": {
+          "text": "**[shipped]** Thirty games in five kinds. Drinking classics: Never Have I Ever, Most Likely To, Would You Rather, Truth or Dare, Paranoia, Kings Cup, High Lo...",
           "line": 21,
           "specs": [
+            "lib/registry.mjs:1-3",
             "games/imposter/engine.js:19",
-            "games/heads/engine.js:24",
-            "games/nhie/engine.js:11",
-            "games/mlt/engine.js:12",
-            "games/wyr/engine.js:12",
-            "games/tod/engine.js:12",
-            "games/quiz-show/engine.js:22",
-            "games/fake-out/engine.js:13",
-            "games/sketchy/engine.js:12",
-            "games/codewords/engine.js:17",
             "games/spyfall/engine.js:17",
             "games/werewolf/engine.js:21",
-            "games/paranoia/engine.js:13",
-            "games/salad-bowl/engine.js:14",
-            "games/tune-in/engine.js:17"
+            "games/paranoia/engine.js:13"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
+            "lib/registry.mjs": {
+              "path": "lib/registry.mjs",
+              "blob": "9cb83c4fcde54e357b3e211dc3971020a571f4c6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1,
+                "end": 3,
+                "hash": "9eb6c2ba0b8b61d17634bb7eef7903890595095e"
+              }
+            },
             "games/imposter/engine.js": {
               "path": "games/imposter/engine.js",
-              "blob": "74bfb923f9bb6cf09e7a0d5175fe1f488b114fe7",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "e290f641dea78e1180700c6b2b74f5168b6480ef",
+              "commit": "091942d797e71035ce88dce1da464a7ad9b46530",
               "range": {
                 "start": 19,
                 "end": 19,
                 "hash": "a2f42470009e27f13d69286ccf8c89849454b4df"
               }
             },
-            "games/heads/engine.js": {
-              "path": "games/heads/engine.js",
-              "blob": "b3b43365966abd1dfdb16a787c10aae724c6bed3",
-              "commit": "1bddeffac19d4711165425431262ceac141c578e",
-              "range": {
-                "start": 24,
-                "end": 24,
-                "hash": "d3e41247519de224c89efde11b2d6d76e3e51452"
-              }
-            },
-            "games/nhie/engine.js": {
-              "path": "games/nhie/engine.js",
-              "blob": "b23eabf2ede9bd3a4ba13ebf8214a50357af73bf",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
-              "range": {
-                "start": 11,
-                "end": 11,
-                "hash": "4b1e6ca9e2fc8afed06ada80d551da8c9d029e79"
-              }
-            },
-            "games/mlt/engine.js": {
-              "path": "games/mlt/engine.js",
-              "blob": "68777643772df3c22bda3f8d04fc4d9a0da5fef0",
-              "commit": "6dcd7157dd09d01c0014e897054a12fc2f2b4c51",
-              "range": {
-                "start": 12,
-                "end": 12,
-                "hash": "1f049e3fc9b08e308a8843923efef813dda287fc"
-              }
-            },
-            "games/wyr/engine.js": {
-              "path": "games/wyr/engine.js",
-              "blob": "5ff93934c68d5aa7ea4da402e6e595b8b634e8dc",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
-              "range": {
-                "start": 12,
-                "end": 12,
-                "hash": "78b69e114522960b90577bb876211a620c56984d"
-              }
-            },
-            "games/tod/engine.js": {
-              "path": "games/tod/engine.js",
-              "blob": "b5558f08f9135588ab7c0abc41fd56349b6962b0",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
-              "range": {
-                "start": 12,
-                "end": 12,
-                "hash": "1e6daf0b6657e110b17c830cd7fcaff8513e4a5e"
-              }
-            },
-            "games/quiz-show/engine.js": {
-              "path": "games/quiz-show/engine.js",
-              "blob": "171a80cb9c38c536b307b99ae4d0fa786229a6c6",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
-              "range": {
-                "start": 22,
-                "end": 22,
-                "hash": "782397cfd8fe12b800e498f2246594896c75967b"
-              }
-            },
-            "games/fake-out/engine.js": {
-              "path": "games/fake-out/engine.js",
-              "blob": "ef66c292bde28812dcf0f3bd96cf6f6c938941ea",
-              "commit": "1bddeffac19d4711165425431262ceac141c578e",
-              "range": {
-                "start": 13,
-                "end": 13,
-                "hash": "da20e49c970ffb3145fac6804871092f35dff199"
-              }
-            },
-            "games/sketchy/engine.js": {
-              "path": "games/sketchy/engine.js",
-              "blob": "d54ab094f25db53facad2d569ed449a9facd78d3",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
-              "range": {
-                "start": 12,
-                "end": 12,
-                "hash": "687fa007676ecc81f1f499f67f0e0d5a57527011"
-              }
-            },
-            "games/codewords/engine.js": {
-              "path": "games/codewords/engine.js",
-              "blob": "c7e201341ed08270ca7c6d4420dadae24252441e",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
-              "range": {
-                "start": 17,
-                "end": 17,
-                "hash": "7689b00a1be4231c72a2d325819513cb1b8c7740"
-              }
-            },
             "games/spyfall/engine.js": {
               "path": "games/spyfall/engine.js",
-              "blob": "776e3c97ec83217891362f913f1f43df1a8bfcca",
-              "commit": "1bddeffac19d4711165425431262ceac141c578e",
+              "blob": "432d48853fee8c45217a215f55e1212aaf3db8c0",
+              "commit": "091942d797e71035ce88dce1da464a7ad9b46530",
               "range": {
                 "start": 17,
                 "end": 17,
@@ -1397,42 +1338,22 @@
             },
             "games/werewolf/engine.js": {
               "path": "games/werewolf/engine.js",
-              "blob": "8ba33c961ff4cad4c8804041f4e4c46bd2b06340",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "0228eba613af2652a1bc271471e85f246f585e0e",
+              "commit": "091942d797e71035ce88dce1da464a7ad9b46530",
               "range": {
                 "start": 21,
                 "end": 21,
-                "hash": "95cdd0f04aac857939736c6d2d77c0d77f7912a9"
+                "hash": "a70fb5f1df680d97a2139136227a4e56a83b09f8"
               }
             },
             "games/paranoia/engine.js": {
               "path": "games/paranoia/engine.js",
-              "blob": "37dbe3de67e60f74c43640337646e6f6ac4b3cd1",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "f23a409b485e19bb3f60befcc26218e73b9ffd8c",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 13,
                 "end": 13,
                 "hash": "414d428b4a6d2fa89bd5060216d16577c3268c26"
-              }
-            },
-            "games/salad-bowl/engine.js": {
-              "path": "games/salad-bowl/engine.js",
-              "blob": "c324ad1839475df21a11e6a9ea46e5e682e8447c",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
-              "range": {
-                "start": 14,
-                "end": 14,
-                "hash": "43fcef557c99f9a8f23090e45102e757e99e8b36"
-              }
-            },
-            "games/tune-in/engine.js": {
-              "path": "games/tune-in/engine.js",
-              "blob": "651dc180d1acfffc0548e82693119f4fbda26cd7",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
-              "range": {
-                "start": 17,
-                "end": 17,
-                "hash": "c0b2bbed9f175cdddd27f81d1bc4ef1281a0520f"
               }
             }
           }
@@ -1444,12 +1365,12 @@
             "public/js/pass.js:1-4",
             "public/js/pass.js:24-34"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/pass.js": {
               "path": "public/js/pass.js",
-              "blob": "e9e008c1d1a9d163e1feacb49c6af12ec7e47d61",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "164da212ba1a51223c2759e3092d760c3fe1cec6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 4,
@@ -1458,8 +1379,8 @@
             },
             "public/js/pass.js:24-34": {
               "path": "public/js/pass.js",
-              "blob": "e9e008c1d1a9d163e1feacb49c6af12ec7e47d61",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "164da212ba1a51223c2759e3092d760c3fe1cec6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 24,
                 "end": 34,
@@ -1473,39 +1394,39 @@
           "line": 23,
           "specs": [
             "lib/rooms.mjs:1-11",
-            "lib/rooms.mjs:59-60",
-            "server.mjs:411-415"
+            "lib/rooms.mjs:48-49",
+            "server.mjs:367-370"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 11,
-                "hash": "6d8e1031aa975962b9873b0aa7ec8cbd5cffab79"
+                "hash": "5d860668e0e24f61f739f4cfa4c01312e0dd10cf"
               }
             },
-            "lib/rooms.mjs:59-60": {
+            "lib/rooms.mjs:48-49": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 59,
-                "end": 60,
-                "hash": "70541782bafe069a62512776a526a2de49b22a8b"
+                "start": 48,
+                "end": 49,
+                "hash": "8584975d00749d6627a3d9bf01e736c63755927f"
               }
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 411,
-                "end": 415,
-                "hash": "5620b581fa1a81424ad77535a8f00f5483cdd15c"
+                "start": 367,
+                "end": 370,
+                "hash": "97189d5a8cc9cfe2b5f98d664b8876444f61a3ab"
               }
             }
           }
@@ -1517,12 +1438,12 @@
             "public/js/tv.js:1-4",
             "public/js/tvcast.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/tv.js": {
               "path": "public/js/tv.js",
-              "blob": "e1c7dec5e507852255de6de2bfbb2396884ad14e",
-              "commit": "4c9cb3160100ffd751bb6266754625da57d2c32c",
+              "blob": "8bfd0007935532ff24b93dd101be6ee18c446b2d",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 4,
@@ -1541,13 +1462,130 @@
             }
           }
         },
+        "e6324f7c2a4d": {
+          "text": "**[shipped]** Remote play: a player who cannot see the TV says so (when joining, or in the room menu) and their page shows the TV's view as a \"Shared screen\"...",
+          "line": 25,
+          "specs": [
+            "lib/rooms.mjs:829-835",
+            "lib/rooms.mjs:1116-1124",
+            "public/js/room.js:715-720",
+            "public/js/clock.js:7-9",
+            "games/charades/engine.js:27"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 829,
+                "end": 835,
+                "hash": "3f43379d14880f009cbb5e34468070d6e6a5d67b"
+              }
+            },
+            "lib/rooms.mjs:1116-1124": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1116,
+                "end": 1124,
+                "hash": "5f96e0fa34616985fd8a0e4a6d6b6aeb393997b8"
+              }
+            },
+            "public/js/room.js": {
+              "path": "public/js/room.js",
+              "blob": "adfa4ff8655158a510015b00f21daa3fe9e850ca",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 715,
+                "end": 720,
+                "hash": "84f9b7da3c8b98dc7091a01c10104156dad69edd"
+              }
+            },
+            "public/js/clock.js": {
+              "path": "public/js/clock.js",
+              "blob": "f726d85135f1ec754ed7b2614c225d4902c5f8d6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 7,
+                "end": 9,
+                "hash": "327450164a3b509b56e9220cd96f359a8fadf3dc"
+              }
+            },
+            "games/charades/engine.js": {
+              "path": "games/charades/engine.js",
+              "blob": "a294f280a23f71dfe1990e261bded61d1cfc9a18",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 27,
+                "end": 27,
+                "hash": "e5beba1388b878463c8d88c6311edcff6bd7da11"
+              }
+            }
+          }
+        },
+        "04aab687a686": {
+          "text": "**[shipped]** Crew: the people at the maintainer's table are remembered across nights as device-remembered profiles, not accounts. A phone mints a random key...",
+          "line": 26,
+          "specs": [
+            "lib/crew.mjs:1-10",
+            "lib/crew.mjs:17-19",
+            "lib/rooms.mjs:34-36",
+            "public/js/app.js:87-88"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/crew.mjs": {
+              "path": "lib/crew.mjs",
+              "blob": "d7101509b96e530e71e0993bba3a23798c730a13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 1,
+                "end": 10,
+                "hash": "59ecee938e458ed602c50c77956d3c9464a46505"
+              }
+            },
+            "lib/crew.mjs:17-19": {
+              "path": "lib/crew.mjs",
+              "blob": "d7101509b96e530e71e0993bba3a23798c730a13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 17,
+                "end": 19,
+                "hash": "c83e9e76698a1f19cfbb30907bce8f1d60f681cb"
+              }
+            },
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 34,
+                "end": 36,
+                "hash": "28e2860101bddf71b67c6fa888a03f0b0a386e2a"
+              }
+            },
+            "public/js/app.js": {
+              "path": "public/js/app.js",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 87,
+                "end": 88,
+                "hash": "7b9f3c8398e252f39574f4b0ba1666c59e1453e2"
+              }
+            }
+          }
+        },
         "54f8b5da5d1b": {
           "text": "**[shipped]** Three tiers per game: Standard (points), Drinking (sips) and Deadly (sips plus rare, announced shots), all run by one shared drink engine.",
-          "line": 25,
+          "line": 27,
           "specs": [
             "games/_kit/drinks.js:1-8"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "games/_kit/drinks.js": {
               "path": "games/_kit/drinks.js",
@@ -1563,11 +1601,11 @@
         },
         "a7689a69c42c": {
           "text": "**[shipped]** Drinking safety rails: a host-set shot cap per player per rolling hour, water-break nudges, \"I'm out\" turns a player's drinks into forfeits, an...",
-          "line": 26,
+          "line": 28,
           "specs": [
             "games/_kit/drinks.js:10-17"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "games/_kit/drinks.js": {
               "path": "games/_kit/drinks.js",
@@ -1583,32 +1621,32 @@
         },
         "f809ce328eab": {
           "text": "**[shipped]** One-time 18+ confirmation before drinking content shows on a device, with a separate explainer for Deadly.",
-          "line": 27,
+          "line": 29,
           "specs": [
-            "public/js/ui.js:372-375"
+            "public/js/ui.js:383-386"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/ui.js": {
               "path": "public/js/ui.js",
-              "blob": "6a07580d0944ad748786ba52d72f9f8ad071c739",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "f70ee2afcceb2412c3af1e6afeb66ae7add5e500",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 372,
-                "end": 375,
-                "hash": "b8982eef30eac37462e5f8c5768f741a8398cc4d"
+                "start": 383,
+                "end": 386,
+                "hash": "654dbf37da12bc155a7001c9fa5df11b60b55884"
               }
             }
           }
         },
         "be8ea7ba4048": {
           "text": "**[shipped]** Party Night: several games in a row with scores, stats and drink tallies carried across, standings between games and an awards ceremony with a ...",
-          "line": 28,
+          "line": 30,
           "specs": [
             "games/_kit/night.js:1-5",
             "public/js/nightui.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "games/_kit/night.js": {
               "path": "games/_kit/night.js",
@@ -1622,8 +1660,8 @@
             },
             "public/js/nightui.js": {
               "path": "public/js/nightui.js",
-              "blob": "6590a8e8c642246e74007be34886d298956aa973",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "4643082fe26b13bd1307e311596050dd9ad4be36",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
               "range": {
                 "start": 1,
                 "end": 4,
@@ -1634,32 +1672,32 @@
         },
         "023be5719d47": {
           "text": "**[shipped]** Host controls: pass host, kick, split teams, send a player to the audience, and an emoji reaction any player can float across every screen.",
-          "line": 29,
+          "line": 31,
           "specs": [
-            "lib/rooms.mjs:15-26"
+            "lib/rooms.mjs:20-32"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 15,
-                "end": 26,
-                "hash": "ee61cd384592973f6ef33f45b1b99f948c17f06a"
+                "start": 20,
+                "end": 32,
+                "hash": "6bc51d94b8fcebfc36e79366d8b9164a162ecfaa"
               }
             }
           }
         },
         "73b9ab68fd37": {
           "text": "**[shipped]** Curated packs: hand-written themed decks that ship inside a game folder and are precached for offline play.",
-          "line": 30,
+          "line": 32,
           "specs": [
             "lib/curated.mjs:1-11",
             "public/js/packs.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/curated.mjs": {
               "path": "lib/curated.mjs",
@@ -1685,13 +1723,13 @@
         },
         "2c9ac45a320f": {
           "text": "**[shipped]** Custom packs: anyone can make a deck for a game that supports it and share it by an eight character code; packs are unlisted, profanity-checked...",
-          "line": 31,
+          "line": 33,
           "specs": [
             "lib/packs.mjs:1-6",
             "lib/packs.mjs:13-20",
             "lib/profanity.mjs:1-5"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/packs.mjs": {
               "path": "lib/packs.mjs",
@@ -1727,13 +1765,13 @@
         },
         "67e1c83dc23e": {
           "text": "**[shipped]** AI pack maker: type a theme and get a themed pack through OpenRouter, behind a hard daily spend cap and 8 generations per IP per hour. Off with...",
-          "line": 32,
+          "line": 34,
           "specs": [
             "lib/ai-packs.mjs:1-5",
             "lib/ai-packs.mjs:16-21",
-            "server.mjs:81-85"
+            "server.mjs:80-84"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/ai-packs.mjs": {
               "path": "lib/ai-packs.mjs",
@@ -1757,11 +1795,11 @@
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 81,
-                "end": 85,
+                "start": 80,
+                "end": 84,
                 "hash": "e9c3157d064c32f0bbefe03e28f5d4ee964c093e"
               }
             }
@@ -1769,22 +1807,22 @@
         },
         "a7b69e866e6b": {
           "text": "**[shipped]** Installable PWA that works offline once loaded over https, with home-screen shortcuts for Join, Host and TV. The install prompt waits for the f...",
-          "line": 33,
+          "line": 35,
           "specs": [
             "public/sw.js:1-4",
             "public/manifest.webmanifest",
             "public/js/install.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/sw.js": {
               "path": "public/sw.js",
-              "blob": "7f5cd074fdf7e5d172e2ef67c7d8d43d43204025",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
+              "blob": "f25d68fbfa4e3040f4d2c65d5410283a914e82b7",
+              "commit": "de59afb8a54d8ec4a7e9948c472e8c4c183f09b7",
               "range": {
                 "start": 1,
                 "end": 4,
-                "hash": "9f84647517a421fcc4132f4c24af7a5d2cad3bbc"
+                "hash": "625d511a0a5a3ca3a367c8515e2f2ec1ac76ee9f"
               }
             },
             "public/manifest.webmanifest": {
@@ -1806,45 +1844,87 @@
         },
         "be52658a103d": {
           "text": "**[shipped]** A crawlable rules page per game at `/games/<id>`, built from the game's meta and `rules.md`, plus a generated sitemap.",
-          "line": 34,
+          "line": 36,
           "specs": [
-            "server.mjs:225-227",
-            "server.mjs:324-334"
+            "server.mjs:237-239",
+            "server.mjs:336-346"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 225,
-                "end": 227,
+                "start": 237,
+                "end": 239,
                 "hash": "94067ca1e35483ec945f1f2079ee1956a7f94aa9"
               }
             },
-            "server.mjs:324-334": {
+            "server.mjs:336-346": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 324,
-                "end": 334,
+                "start": 336,
+                "end": 346,
                 "hash": "da10bb24a90c1456ee02a6faa9b6eaebcb41dda8"
+              }
+            }
+          }
+        },
+        "710232a1cb67": {
+          "text": "**[shipped]** Rooms survive a restart or deploy: they are snapshotted to plain files under `data/` and restored at start-up, phones and the TV reconnect by t...",
+          "line": 37,
+          "specs": [
+            "lib/rooms.mjs:1303-1308",
+            "lib/rooms.mjs:1382-1400",
+            "server.mjs:92-103"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1303,
+                "end": 1308,
+                "hash": "e46f1c52ad74fbf20f71baac758697545df5e148"
+              }
+            },
+            "lib/rooms.mjs:1382-1400": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1382,
+                "end": 1400,
+                "hash": "a5f1eeb4771c6da744cb2c02f41c5758ad7f8182"
+              }
+            },
+            "server.mjs": {
+              "path": "server.mjs",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 92,
+                "end": 103,
+                "hash": "d15ae50e25981fbeb139c789e55e6d9627892bb7"
               }
             }
           }
         },
         "0f6174d70bc2": {
           "text": "**[shipped]** Self-hosting: `npx github:kd-011/couchbox` or `npm run lan` serves on the local network and prints the address and a QR code; a Dockerfile and ...",
-          "line": 35,
+          "line": 38,
           "specs": [
             "bin/couchbox.mjs:1-10",
             "lib/lan.mjs:1-2",
             "Dockerfile",
             "compose.yaml"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "bin/couchbox.mjs": {
               "path": "bin/couchbox.mjs",
@@ -1868,77 +1948,24 @@
             },
             "Dockerfile": {
               "path": "Dockerfile",
-              "blob": "340fb7364c493de07c88a0196698c0139acee559",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58"
+              "blob": "f250cfa5c0bd88605276dc55509f8e7ccd81a136",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b"
             },
             "compose.yaml": {
               "path": "compose.yaml",
-              "blob": "622e3cde3c5c5d4cf379f1e8cf8d6240c61fca6f",
-              "commit": "d495c45641a6ced79b0a99e400de1285b4108b8e"
-            }
-          }
-        },
-        "85597f6d5e84": {
-          "text": "**[partial]** Host Box: a table-top hardware remote for Deadly rooms. The server protocol and a browser simulator at `/hostbox` are built; the hardware is de...",
-          "line": 36,
-          "specs": [
-            "docs/HOSTBOX-PROTOCOL.md:3",
-            "lib/hostbox.mjs:1-5",
-            "server.mjs:365-369",
-            "lib/tts.mjs:1-7"
-          ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
-          "files": {
-            "docs/HOSTBOX-PROTOCOL.md": {
-              "path": "docs/HOSTBOX-PROTOCOL.md",
-              "blob": "601b36520b8dabe8bd81d83397b5fd8e087c5752",
-              "commit": "065df6e8af6329bfee057cded6164503fb96b771",
-              "range": {
-                "start": 3,
-                "end": 3,
-                "hash": "5f2313c5d79e3879222413721be4f9a899432f31"
-              }
-            },
-            "lib/hostbox.mjs": {
-              "path": "lib/hostbox.mjs",
-              "blob": "fc9ed2284380444b4262aa5484f94a0610f9c861",
-              "commit": "8ed8fa3171e120853bd366064ad90372447a3829",
-              "range": {
-                "start": 1,
-                "end": 5,
-                "hash": "9e889426977bd9a5a7792671ad28ace9f8957cf0"
-              }
-            },
-            "server.mjs": {
-              "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
-              "range": {
-                "start": 365,
-                "end": 369,
-                "hash": "744484ac31db49e9abeecf7c5cc6f4972c9f0367"
-              }
-            },
-            "lib/tts.mjs": {
-              "path": "lib/tts.mjs",
-              "blob": "3b55dbed66bf9f8b7e0a01a81b15a162f735c714",
-              "commit": "4160e39f2198ab11fb85fa602acf7d8bb2953ff0",
-              "range": {
-                "start": 1,
-                "end": 7,
-                "hash": "3b81995233f02ed45f2ad228fcc08688a61a7914"
-              }
+              "blob": "21acb6670bfc3b327b493246055b92b35397ebe8",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b"
             }
           }
         },
         "ac9dbf235af7": {
           "text": "**[shipped]** Play telemetry: rooms write greppable `[rooms]` lines with no names or player ids, and `npm run plays` summarises them per game.",
-          "line": 37,
+          "line": 39,
           "specs": [
             "docs/TELEMETRY.md:1-5",
             "lib/plays.mjs:1-12"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "docs/TELEMETRY.md": {
               "path": "docs/TELEMETRY.md",
@@ -1963,8 +1990,8 @@
           }
         }
       },
-      "pinnedAt": "2026-11-23T23:58:49.863Z",
-      "head": "dea42f2cad608377d9472a8c8882f996cc789274"
+      "pinnedAt": "2026-12-07T20:15:46.040Z",
+      "head": "ff5552229364fa574fa460279b216012cd53d166"
     },
     "games-architecture": {
       "claims": {
@@ -1972,30 +1999,30 @@
           "text": "One Node process: a plain `node:http` server plus a `ws` WebSocket endpoint at `/ws`, serving vanilla ES module JavaScript with no build step and no database...",
           "line": 11,
           "specs": [
-            "server.mjs:1-15",
+            "server.mjs:1-14",
             "package.json#dependencies",
             "games/_kit/runtime.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 1,
-                "end": 15,
-                "hash": "151727091541bc8dfde41c30f97bea90a3e9824f"
+                "end": 14,
+                "hash": "5eba6adce8ea9e16bdabfac2991b378defef03fa"
               }
             },
             "package.json#dependencies": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "dependencies",
-                "hash": "b5d12b785fbbea4e70f6030204440a49e7fc348f",
-                "value": "{\"qrcode-generator\":\"2.0.4\",\"ws\":\"8.22.2\"}"
+                "hash": "edb31715f9b6ba4d849988f44d668b1c71e826e0",
+                "value": "{\"qrcode-generator\":\"2.0.4\",\"ws\":\"8.23.0\"}"
               }
             },
             "games/_kit/runtime.js": {
@@ -2012,96 +2039,127 @@
         },
         "8df7595c9a9a": {
           "text": "`server.mjs`: HTTP routes, static files, the per-game rules pages, sitemap, QR SVGs, `/healthz`, the packs API and the WebSocket upgrade.",
-          "line": 27,
+          "line": 29,
           "specs": [
-            "server.mjs:337-447",
-            "server.mjs:449-509"
+            "server.mjs:349-442",
+            "server.mjs:444-504"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 337,
-                "end": 447,
-                "hash": "24cfd362bd583cf703471c063344d204c9d65225"
+                "start": 349,
+                "end": 442,
+                "hash": "c4b614f0310769421a4817881adeaf0510a8a335"
               }
             },
-            "server.mjs:449-509": {
+            "server.mjs:444-504": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 449,
-                "end": 509,
+                "start": 444,
+                "end": 504,
                 "hash": "20c592d632e7b23a9d70c12e2b26e0f2c3d74ca9"
               }
             }
           }
         },
-        "b25c2db11ee9": {
-          "text": "`lib/rooms.mjs`: the RoomManager. Transport-agnostic (a connection is any object with `send` and `close`), server-authoritative, in-memory; its header docume...",
-          "line": 28,
+        "565b26d9eac3": {
+          "text": "`lib/rooms.mjs`: the RoomManager. Transport-agnostic (a connection is any object with `send` and `close`), server-authoritative, held in memory and snapshott...",
+          "line": 30,
           "specs": [
-            "lib/rooms.mjs:1-55"
+            "lib/rooms.mjs:1-52"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
-                "end": 55,
-                "hash": "3b27caeabecd9275d85f3a0c471781f4a0984a9d"
+                "end": 52,
+                "hash": "aac983f7a8dc2d39dce4eae0f8650cfb9caec7f8"
+              }
+            }
+          }
+        },
+        "2ee995b03fb5": {
+          "text": "`lib/crew.mjs`: the crew store. One plain file per remembered player under `data/crew/`, holding the record and a hash of each device key; the RoomManager fo...",
+          "line": 31,
+          "specs": [
+            "lib/crew.mjs:1-10",
+            "lib/rooms.mjs:34-36"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/crew.mjs": {
+              "path": "lib/crew.mjs",
+              "blob": "d7101509b96e530e71e0993bba3a23798c730a13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 1,
+                "end": 10,
+                "hash": "59ecee938e458ed602c50c77956d3c9464a46505"
+              }
+            },
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 34,
+                "end": 36,
+                "hash": "28e2860101bddf71b67c6fa888a03f0b0a386e2a"
               }
             }
           }
         },
         "131615dcc725": {
           "text": "`lib/registry.mjs`: discovers every `games/<id>/` folder at start-up and validates its engine, client, rules and packs.",
-          "line": 29,
+          "line": 32,
           "specs": [
             "lib/registry.mjs:1-13",
-            "lib/registry.mjs:60-62"
+            "lib/registry.mjs:61-63"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/registry.mjs": {
               "path": "lib/registry.mjs",
-              "blob": "89abd7dcfdb8578e0a343a84a2ffa42f3ce211f8",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "9cb83c4fcde54e357b3e211dc3971020a571f4c6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 13,
                 "hash": "2d1f0b022109c7851f05f7dc195207ff23366ba8"
               }
             },
-            "lib/registry.mjs:60-62": {
+            "lib/registry.mjs:61-63": {
               "path": "lib/registry.mjs",
-              "blob": "89abd7dcfdb8578e0a343a84a2ffa42f3ce211f8",
-              "commit": "d0d64370b6be354057234747cb12147e0786828d",
+              "blob": "9cb83c4fcde54e357b3e211dc3971020a571f4c6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 60,
-                "end": 62,
+                "start": 61,
+                "end": 63,
                 "hash": "e2f07c0a8c359a694e460d0b7082b7f4d8251a69"
               }
             }
           }
         },
-        "7a1af335eb1d": {
+        "b6d2a7607a9e": {
           "text": "`games/_kit/`: shared isomorphic code. `runtime.js` is the one place that drives an engine; `drinks.js` is the drink engine; `night.js` keeps Party Night; `k...",
-          "line": 30,
+          "line": 33,
           "specs": [
             "games/_kit/runtime.js:1-4",
             "games/_kit/drinks.js:1-3",
             "games/_kit/night.js:1-5",
             "games/_kit/kit.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "games/_kit/runtime.js": {
               "path": "games/_kit/runtime.js",
@@ -2147,16 +2205,16 @@
         },
         "a8e117228280": {
           "text": "`games/<id>/`: one folder per game, `engine.js` (state machine), `client.js` (renders views to HTML strings), `rules.md`, optional `content.json`, `packs/`, ...",
-          "line": 31,
+          "line": 34,
           "specs": [
             "docs/GAME-MODULES.md:20-31"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "docs/GAME-MODULES.md": {
               "path": "docs/GAME-MODULES.md",
-              "blob": "bdb97cd39e9225733e8a1483c1911023111f5761",
-              "commit": "065df6e8af6329bfee057cded6164503fb96b771",
+              "blob": "83a73a54b938b592bd52fef8bebe506407fc86df",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
                 "start": 20,
                 "end": 31,
@@ -2165,9 +2223,9 @@
             }
           }
         },
-        "72c82b3b05b0": {
+        "f733f6fffcb0": {
           "text": "`public/`: the app shell (`index.html`), `js/` modules (router in `app.js`, rooms in `room.js`, the TV in `tv.js`, the socket client in `net.js`, pass and pl...",
-          "line": 32,
+          "line": 35,
           "specs": [
             "public/js/app.js:1-2",
             "public/js/room.js:1-2",
@@ -2175,14 +2233,16 @@
             "public/js/net.js:1-3",
             "public/js/pass.js:1-2",
             "public/js/surface.js:1-3",
+            "public/js/crew.js:1-3",
+            "public/js/fx.js:1-4",
             "public/kit/kit.css:1-3"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/app.js": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 2,
@@ -2191,8 +2251,8 @@
             },
             "public/js/room.js": {
               "path": "public/js/room.js",
-              "blob": "fb6402fac54f4ca9dcead5516a05e5212b1ff000",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "adfa4ff8655158a510015b00f21daa3fe9e850ca",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 2,
@@ -2201,8 +2261,8 @@
             },
             "public/js/tv.js": {
               "path": "public/js/tv.js",
-              "blob": "e1c7dec5e507852255de6de2bfbb2396884ad14e",
-              "commit": "4c9cb3160100ffd751bb6266754625da57d2c32c",
+              "blob": "8bfd0007935532ff24b93dd101be6ee18c446b2d",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 2,
@@ -2211,8 +2271,8 @@
             },
             "public/js/net.js": {
               "path": "public/js/net.js",
-              "blob": "e513fb75dcddcf500465c97aab720a41ca8d8fa8",
-              "commit": "4c9cb3160100ffd751bb6266754625da57d2c32c",
+              "blob": "554872e7c89af48915a3dd976ecbf28b1edb54c5",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 3,
@@ -2221,8 +2281,8 @@
             },
             "public/js/pass.js": {
               "path": "public/js/pass.js",
-              "blob": "e9e008c1d1a9d163e1feacb49c6af12ec7e47d61",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "164da212ba1a51223c2759e3092d760c3fe1cec6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 2,
@@ -2231,12 +2291,32 @@
             },
             "public/js/surface.js": {
               "path": "public/js/surface.js",
-              "blob": "b3af372d76c654cbcd706a649f754f166c7d51ec",
-              "commit": "4c9cb3160100ffd751bb6266754625da57d2c32c",
+              "blob": "dd9fd2579e6a2512d1ee20f875a65a4e3edef936",
+              "commit": "0153c400a05cd04ee582f28ef272ebc46179b550",
               "range": {
                 "start": 1,
                 "end": 3,
                 "hash": "3a0001c1ffdf42aed893ca775cfcaea18235fa31"
+              }
+            },
+            "public/js/crew.js": {
+              "path": "public/js/crew.js",
+              "blob": "5c77cc3223a7b10c750be3ab0f4e6e38ae895f13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 1,
+                "end": 3,
+                "hash": "d20c252176bf3ff0fed46fa0bc8d7735ab9854d5"
+              }
+            },
+            "public/js/fx.js": {
+              "path": "public/js/fx.js",
+              "blob": "e4129b813fd04fb0c22bfa8f40ec6a0f7956e215",
+              "commit": "0153c400a05cd04ee582f28ef272ebc46179b550",
+              "range": {
+                "start": 1,
+                "end": 4,
+                "hash": "d5ed280a10beb53d1d3304f504703bd6ea5b9b4e"
               }
             },
             "public/kit/kit.css": {
@@ -2253,7 +2333,7 @@
         },
         "0324b842487d": {
           "text": "`lib/packs.mjs`, `lib/curated.mjs`, `lib/ai-packs.mjs`, `lib/profanity.mjs`, `lib/ratelimit.mjs`: custom, curated and AI packs, the profanity gate and an in-...",
-          "line": 33,
+          "line": 36,
           "specs": [
             "lib/packs.mjs:1-6",
             "lib/curated.mjs:1-11",
@@ -2261,7 +2341,7 @@
             "lib/profanity.mjs:1-5",
             "lib/ratelimit.mjs:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/packs.mjs": {
               "path": "lib/packs.mjs",
@@ -2315,56 +2395,14 @@
             }
           }
         },
-        "407153b44e91": {
-          "text": "`lib/hostbox.mjs`, `lib/voice.mjs`, `lib/tts.mjs`: the Host Box's pure pairing and button logic, its templated voice lines and a Kokoro TTS client.",
-          "line": 34,
-          "specs": [
-            "lib/hostbox.mjs:1-5",
-            "lib/voice.mjs:1-5",
-            "lib/tts.mjs:1-7"
-          ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
-          "files": {
-            "lib/hostbox.mjs": {
-              "path": "lib/hostbox.mjs",
-              "blob": "fc9ed2284380444b4262aa5484f94a0610f9c861",
-              "commit": "8ed8fa3171e120853bd366064ad90372447a3829",
-              "range": {
-                "start": 1,
-                "end": 5,
-                "hash": "9e889426977bd9a5a7792671ad28ace9f8957cf0"
-              }
-            },
-            "lib/voice.mjs": {
-              "path": "lib/voice.mjs",
-              "blob": "7c3a2ac7851e19e6a464e2ebfcbd873da65c368a",
-              "commit": "8ed8fa3171e120853bd366064ad90372447a3829",
-              "range": {
-                "start": 1,
-                "end": 5,
-                "hash": "a5cbd02816ba8407b59d331a41564d00a0626b41"
-              }
-            },
-            "lib/tts.mjs": {
-              "path": "lib/tts.mjs",
-              "blob": "3b55dbed66bf9f8b7e0a01a81b15a162f735c714",
-              "commit": "4160e39f2198ab11fb85fa602acf7d8bb2953ff0",
-              "range": {
-                "start": 1,
-                "end": 7,
-                "hash": "3b81995233f02ed45f2ad228fcc08688a61a7914"
-              }
-            }
-          }
-        },
         "9eece69bdf67": {
           "text": "`lib/lan.mjs` and `bin/couchbox.mjs`: the one-command local-network start.",
-          "line": 35,
+          "line": 37,
           "specs": [
             "lib/lan.mjs:1-2",
             "bin/couchbox.mjs:1-10"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/lan.mjs": {
               "path": "lib/lan.mjs",
@@ -2390,12 +2428,12 @@
         },
         "d83b9847bb6c": {
           "text": "`lib/plays.mjs`: parses the `[rooms]` journal lines into a per-game summary. `lib/testhooks.mjs`: QA-only state hooks.",
-          "line": 36,
+          "line": 38,
           "specs": [
             "lib/plays.mjs:1-12",
             "lib/testhooks.mjs:1-6"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/plays.mjs": {
               "path": "lib/plays.mjs",
@@ -2421,16 +2459,16 @@
         },
         "2cd299df26ee": {
           "text": "`scripts/export-public.mjs` and `scripts/secret-scan.mjs`: publish a scrubbed copy of the repo to the public GitHub repository.",
-          "line": 37,
+          "line": 39,
           "specs": [
             "scripts/export-public.mjs:1-23"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "scripts/export-public.mjs": {
               "path": "scripts/export-public.mjs",
-              "blob": "6026bd977fe4c1690a9f43bee46cf4b4432170ff",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "ba5545b65423acb569e8009fb1713b511c56474a",
+              "commit": "7492501a36bc120e55a44e69c5cf9b97a1940286",
               "range": {
                 "start": 1,
                 "end": 23,
@@ -2441,42 +2479,84 @@
         },
         "e340be9da6d7": {
           "text": "Room: a phone opens `/ws` (same-origin check, 32 KB message cap, 30 sockets per client IP, 4000 in total), sends `create` or `join`, and `lib/rooms.mjs` runs...",
-          "line": 41,
+          "line": 43,
           "specs": [
-            "server.mjs:453-478",
-            "lib/rooms.mjs:7-40"
+            "server.mjs:446-472",
+            "lib/rooms.mjs:9-52"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 453,
-                "end": 478,
-                "hash": "3fb80893c1f432b30c2347733de7601d363d9fed"
+                "start": 446,
+                "end": 472,
+                "hash": "1f6fdc03f27e3418c7dd6aee93801ab0c32bee50"
               }
             },
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 9,
+                "end": 52,
+                "hash": "ed8fdf07f1dc38325fd4431e39f9fd4711094e12"
+              }
+            }
+          }
+        },
+        "6ea9da9aafe5": {
+          "text": "Remote players: a player marked remote (`{ t:'remote' }`, or `remote: true` on join) is also sent `tv`, the TV's public view, in every state message, and `pu...",
+          "line": 44,
+          "specs": [
+            "lib/rooms.mjs:1116-1124",
+            "lib/rooms.mjs:1160-1165",
+            "public/js/clock.js:7-9"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1116,
+                "end": 1124,
+                "hash": "5f96e0fa34616985fd8a0e4a6d6b6aeb393997b8"
+              }
+            },
+            "lib/rooms.mjs:1160-1165": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1160,
+                "end": 1165,
+                "hash": "1b614f8e850dfff78d4c5a62fe20acb13b00abd1"
+              }
+            },
+            "public/js/clock.js": {
+              "path": "public/js/clock.js",
+              "blob": "f726d85135f1ec754ed7b2614c225d4902c5f8d6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 7,
-                "end": 40,
-                "hash": "61a9344a4cb53528834c002bc7dbe8ecbbd6522c"
+                "end": 9,
+                "hash": "327450164a3b509b56e9220cd96f359a8fadf3dc"
               }
             }
           }
         },
         "b67166a29e05": {
           "text": "The runtime clones state per action and rolls back a rejected one, so a bad action leaves the game untouched.",
-          "line": 42,
+          "line": 45,
           "specs": [
             "games/_kit/runtime.js:76-84"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "games/_kit/runtime.js": {
               "path": "games/_kit/runtime.js",
@@ -2492,41 +2572,41 @@
         },
         "80af74c884a8": {
           "text": "Each socket is rate limited by a token bucket (20 messages a second, bursts of 40), and pings every 20 seconds drop dead connections, which starts host failo...",
-          "line": 43,
+          "line": 46,
           "specs": [
-            "lib/rooms.mjs:198-206",
-            "server.mjs:501-509",
-            "lib/rooms.mjs:112"
+            "lib/rooms.mjs:232-240",
+            "server.mjs:496-504",
+            "lib/rooms.mjs:127"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 198,
-                "end": 206,
+                "start": 232,
+                "end": 240,
                 "hash": "fe1bbfba7058c6c474c313cced537ad0e6774df3"
               }
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 501,
-                "end": 509,
+                "start": 496,
+                "end": 504,
                 "hash": "389d99f97c4ce0fe6c835958408cd9e29d5f9303"
               }
             },
-            "lib/rooms.mjs:112-112": {
+            "lib/rooms.mjs:127-127": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 112,
-                "end": 112,
+                "start": 127,
+                "end": 127,
                 "hash": "d56d4dd280ee2d220bb97061efc0486d9dfe7f50"
               }
             }
@@ -2534,16 +2614,16 @@
         },
         "15127c8b4743": {
           "text": "Pass and play: `public/js/pass.js` drives the same engine locally and shows a hide-and-pass screen whenever the engine's `passTurn` says someone needs a priv...",
-          "line": 44,
+          "line": 47,
           "specs": [
             "public/js/pass.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/pass.js": {
               "path": "public/js/pass.js",
-              "blob": "e9e008c1d1a9d163e1feacb49c6af12ec7e47d61",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "164da212ba1a51223c2759e3092d760c3fe1cec6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 1,
                 "end": 4,
@@ -2554,30 +2634,30 @@
         },
         "520e30c647a0": {
           "text": "Packs: `POST /api/packs` and `POST /api/packs/ai` take size-capped JSON bodies (80 KB and 4 KB); `GET /api/packs/<code>` returns one pack. It is the only JSO...",
-          "line": 45,
+          "line": 48,
           "specs": [
-            "server.mjs:121-150",
-            "server.mjs:344-350"
+            "server.mjs:133-162",
+            "server.mjs:356-362"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 121,
-                "end": 150,
+                "start": 133,
+                "end": 162,
                 "hash": "7668969a1d453a0cf665d5be9ee4ea9ff52c6a5f"
               }
             },
-            "server.mjs:344-350": {
+            "server.mjs:356-362": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 344,
-                "end": 350,
+                "start": 356,
+                "end": 362,
                 "hash": "a3dae7ec6de9db46d0f5f91ee182faec620d466e"
               }
             }
@@ -2585,30 +2665,30 @@
         },
         "ed7f1088fa9b": {
           "text": "Static: HTML and text pages get `{{origin}}`, `{{host}}` and `{{contact}}` filled per request, so no domain is hard-coded. The origin is `GAMES_SITE_URL`, el...",
-          "line": 46,
+          "line": 49,
           "specs": [
-            "server.mjs:176-180",
-            "server.mjs:201-207"
+            "server.mjs:188-192",
+            "server.mjs:213-219"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 176,
-                "end": 180,
+                "start": 188,
+                "end": 192,
                 "hash": "9b532da851e0697d121b16ee69b40a3e92ccd559"
               }
             },
-            "server.mjs:201-207": {
+            "server.mjs:213-219": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 201,
-                "end": 207,
+                "start": 213,
+                "end": 219,
                 "hash": "e0f05f82a62bded556118f99d57b0eff531444b2"
               }
             }
@@ -2616,70 +2696,302 @@
         },
         "a0030cb8532c": {
           "text": "The service worker precaches the shell and every game's files and serves network-first, so a deploy is picked up on the next load and one-phone play works of...",
-          "line": 47,
+          "line": 50,
           "specs": [
             "public/sw.js:1-4"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/sw.js": {
               "path": "public/sw.js",
-              "blob": "7f5cd074fdf7e5d172e2ef67c7d8d43d43204025",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
+              "blob": "f25d68fbfa4e3040f4d2c65d5410283a914e82b7",
+              "commit": "de59afb8a54d8ec4a7e9948c472e8c4c183f09b7",
               "range": {
                 "start": 1,
                 "end": 4,
-                "hash": "9f84647517a421fcc4132f4c24af7a5d2cad3bbc"
+                "hash": "625d511a0a5a3ca3a367c8515e2f2ec1ac76ee9f"
               }
             }
           }
         },
-        "9b940ed2011e": {
-          "text": "Rooms: process memory only. A room closes 15 minutes after the last socket leaves, after 3 hours idle, or on restart; at most 2000 rooms.",
-          "line": 51,
+        "f125b29d226c": {
+          "text": "Rooms: held in process memory and snapshotted to plain files under `data/` (override with `GAMES_DATA_DIR`), one `rooms/CODE.json` per room plus `clock.json`...",
+          "line": 54,
           "specs": [
-            "lib/rooms.mjs:112-115",
-            "server.mjs:95"
+            "lib/rooms.mjs:128-129",
+            "server.mjs:92",
+            "lib/snapshots.mjs:1-6"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 112,
-                "end": 115,
-                "hash": "c57c728cd7d739ba093c1c7993f72bf148065e7b"
+                "start": 128,
+                "end": 129,
+                "hash": "6c4488d61d597c0a817e515646782600042707ca"
               }
             },
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 95,
-                "end": 95,
-                "hash": "e719710bd8306f9b409f41c090a4dc0c17d184ea"
+                "start": 92,
+                "end": 92,
+                "hash": "0741e2e7c1e4a311b40b6b52aae3ae965fcde1e1"
+              }
+            },
+            "lib/snapshots.mjs": {
+              "path": "lib/snapshots.mjs",
+              "blob": "7dd1f87f4a6af2327bb1e18860c00483a7a3dcd0",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 1,
+                "end": 6,
+                "hash": "f62603af0cd8619235080d0a2ca264810d73c9d9"
+              }
+            }
+          }
+        },
+        "3f12a1c22340": {
+          "text": "A snapshot holds players and their rejoin tokens, stage, game state, the night and its queue, settings and the idempotency ids of recent taps; sockets, TVs a...",
+          "line": 55,
+          "specs": [
+            "lib/rooms.mjs:1303-1308",
+            "lib/rooms.mjs:1340-1345",
+            "server.mjs:516-526",
+            "lib/snapshots.mjs:31-35"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1303,
+                "end": 1308,
+                "hash": "e46f1c52ad74fbf20f71baac758697545df5e148"
+              }
+            },
+            "lib/rooms.mjs:1340-1345": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1340,
+                "end": 1345,
+                "hash": "4e651fb03046201ddb32c0d4e2a7e33a7619cf16"
+              }
+            },
+            "server.mjs": {
+              "path": "server.mjs",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 516,
+                "end": 526,
+                "hash": "f7ec9a1641019b4f69dfbf0cd7259ad292b4dc9d"
+              }
+            },
+            "lib/snapshots.mjs": {
+              "path": "lib/snapshots.mjs",
+              "blob": "7dd1f87f4a6af2327bb1e18860c00483a7a3dcd0",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 31,
+                "end": 35,
+                "hash": "c6c07286689898e87b669e38277f0696456ef21b"
+              }
+            }
+          }
+        },
+        "f904387ba338": {
+          "text": "At start-up `restore()` reads them back before the server listens. Rooms run on a room clock, wall time minus the time the server spent down, so a running ti...",
+          "line": 56,
+          "specs": [
+            "lib/rooms.mjs:1382-1389",
+            "lib/rooms.mjs:1303-1308",
+            "lib/snapshots.mjs:14-15"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/rooms.mjs": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1382,
+                "end": 1389,
+                "hash": "5ca6a3d22d7eafb8d264a80589e72444bf50ab3b"
+              }
+            },
+            "lib/rooms.mjs:1303-1308": {
+              "path": "lib/rooms.mjs",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 1303,
+                "end": 1308,
+                "hash": "e46f1c52ad74fbf20f71baac758697545df5e148"
+              }
+            },
+            "lib/snapshots.mjs": {
+              "path": "lib/snapshots.mjs",
+              "blob": "7dd1f87f4a6af2327bb1e18860c00483a7a3dcd0",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 14,
+                "end": 15,
+                "hash": "336afb8dfbf40fa9740c5a16f5dc64e85785b77c"
+              }
+            }
+          }
+        },
+        "4c9bf9ef8d1c": {
+          "text": "Snapshots hold tokens and every player's secrets, so `data/` and its files are owner-only (0700, 0600), `data/` sits outside the folders the server serves, a...",
+          "line": 57,
+          "specs": [
+            "lib/snapshots.mjs:24-27",
+            "lib/snapshots.mjs:34",
+            "server.mjs:92-98"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/snapshots.mjs": {
+              "path": "lib/snapshots.mjs",
+              "blob": "7dd1f87f4a6af2327bb1e18860c00483a7a3dcd0",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 24,
+                "end": 27,
+                "hash": "5780eaab4773ce5e68d1cef1e452b46041a1e7ea"
+              }
+            },
+            "lib/snapshots.mjs:34-34": {
+              "path": "lib/snapshots.mjs",
+              "blob": "7dd1f87f4a6af2327bb1e18860c00483a7a3dcd0",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 34,
+                "end": 34,
+                "hash": "de11d179007ab41edf0931b98677cd42070a9e12"
+              }
+            },
+            "server.mjs": {
+              "path": "server.mjs",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 92,
+                "end": 98,
+                "hash": "931eafd41ca9f1d37ed3fa7da00dceca4dc7b875"
+              }
+            }
+          }
+        },
+        "7e012f27fb6e": {
+          "text": "A stopping server closes every socket with code 1012; the client then retries about every second for a minute instead of backing off, rejoins by token and ca...",
+          "line": 58,
+          "specs": [
+            "server.mjs:516-527",
+            "public/js/net.js:17-22",
+            "public/js/net.js:103-104"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "server.mjs": {
+              "path": "server.mjs",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
+              "range": {
+                "start": 516,
+                "end": 527,
+                "hash": "08dea4c9c3c351fad0ecfb0c024237b90b2c8fb9"
+              }
+            },
+            "public/js/net.js": {
+              "path": "public/js/net.js",
+              "blob": "554872e7c89af48915a3dd976ecbf28b1edb54c5",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 17,
+                "end": 22,
+                "hash": "973a37b4fef3baf36cdc70eebf5f62ac8ed6e771"
+              }
+            },
+            "public/js/net.js:103-104": {
+              "path": "public/js/net.js",
+              "blob": "554872e7c89af48915a3dd976ecbf28b1edb54c5",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
+              "range": {
+                "start": 103,
+                "end": 104,
+                "hash": "53742722e1a7bc4a1e575426e337de52c54dbe30"
+              }
+            }
+          }
+        },
+        "c52f961be1bc": {
+          "text": "Crew: one `crew/c<hex>.json` per profile under `data/`, owner-only like the room snapshots, written atomically. It holds the name, face, colour, counters and...",
+          "line": 59,
+          "specs": [
+            "lib/crew.mjs:6-11",
+            "lib/crew.mjs:17-19",
+            "lib/crew.mjs:23"
+          ],
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
+          "files": {
+            "lib/crew.mjs": {
+              "path": "lib/crew.mjs",
+              "blob": "d7101509b96e530e71e0993bba3a23798c730a13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 6,
+                "end": 11,
+                "hash": "200e7ad5a1809d2ef2cb20483c5c65d484d239c3"
+              }
+            },
+            "lib/crew.mjs:17-19": {
+              "path": "lib/crew.mjs",
+              "blob": "d7101509b96e530e71e0993bba3a23798c730a13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 17,
+                "end": 19,
+                "hash": "c83e9e76698a1f19cfbb30907bce8f1d60f681cb"
+              }
+            },
+            "lib/crew.mjs:23-23": {
+              "path": "lib/crew.mjs",
+              "blob": "d7101509b96e530e71e0993bba3a23798c730a13",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
+              "range": {
+                "start": 23,
+                "end": 23,
+                "hash": "bd2ed21736d2422943e1d184aa92d38f7619789d"
               }
             }
           }
         },
         "97e420489f9d": {
           "text": "Browser localStorage: the pass-and-play game, player name, rejoin token, last game, tier and the 18+ flags.",
-          "line": 52,
+          "line": 60,
           "specs": [
             "public/js/pass.js:24-34",
             "public/js/app.js:439-443",
             "public/js/room.js:24-36",
-            "public/js/ui.js:372-375"
+            "public/js/ui.js:383-386"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/pass.js": {
               "path": "public/js/pass.js",
-              "blob": "e9e008c1d1a9d163e1feacb49c6af12ec7e47d61",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "164da212ba1a51223c2759e3092d760c3fe1cec6",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 24,
                 "end": 34,
@@ -2688,52 +3000,52 @@
             },
             "public/js/app.js": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 439,
                 "end": 443,
-                "hash": "25c2ddc6441b6e67c6c39308e068645fab9a12a8"
+                "hash": "1c488efe60ea356b471982fa9c0f6414252729e4"
               }
             },
             "public/js/room.js": {
               "path": "public/js/room.js",
-              "blob": "fb6402fac54f4ca9dcead5516a05e5212b1ff000",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "adfa4ff8655158a510015b00f21daa3fe9e850ca",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
                 "start": 24,
                 "end": 36,
-                "hash": "873d9ffe02411ea5d696cffc6cd14c537cfc0175"
+                "hash": "b5d6d4cbc874ffaf668fe7f2dec02eecca8b69e3"
               }
             },
             "public/js/ui.js": {
               "path": "public/js/ui.js",
-              "blob": "6a07580d0944ad748786ba52d72f9f8ad071c739",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "f70ee2afcceb2412c3af1e6afeb66ae7add5e500",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 372,
-                "end": 375,
-                "hash": "b8982eef30eac37462e5f8c5768f741a8398cc4d"
+                "start": 383,
+                "end": 386,
+                "hash": "654dbf37da12bc155a7001c9fa5df11b60b55884"
               }
             }
           }
         },
         "854fc5923495": {
           "text": "Custom and AI packs: one JSON file per pack under `GAMES_PACKS_DIR` (default `~/.local/share/games-packs`), outside the repo, plus `ai-pack-spend.json` for t...",
-          "line": 53,
+          "line": 61,
           "specs": [
-            "server.mjs:77-85",
+            "server.mjs:76-84",
             "lib/packs.mjs:1-6"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 77,
-                "end": 85,
+                "start": 76,
+                "end": 84,
                 "hash": "0f3488313dbbdbc09c4456fe943a7464e4c46ff7"
               }
             },
@@ -2749,45 +3061,14 @@
             }
           }
         },
-        "599bcb734611": {
-          "text": "Host Box voice clips: cached WAV files under `data/hostbox-voice/`, keyed by a hash of the text.",
-          "line": 54,
-          "specs": [
-            "server.mjs:74-75",
-            "lib/tts.mjs:1-4"
-          ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
-          "files": {
-            "server.mjs": {
-              "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
-              "range": {
-                "start": 74,
-                "end": 75,
-                "hash": "f2d0199655f4cd6db74cdd0fb35564ebc110e23f"
-              }
-            },
-            "lib/tts.mjs": {
-              "path": "lib/tts.mjs",
-              "blob": "3b55dbed66bf9f8b7e0a01a81b15a162f735c714",
-              "commit": "4160e39f2198ab11fb85fa602acf7d8bb2953ff0",
-              "range": {
-                "start": 1,
-                "end": 4,
-                "hash": "23091c3e7b77d6f4f92adb41d9f5ff26c3454a4f"
-              }
-            }
-          }
-        },
         "6f68cc31f675": {
           "text": "Logs: `[rooms]`, `[packs]` and `[ai-packs]` lines on stdout, with no names or IP addresses.",
-          "line": 55,
+          "line": 62,
           "specs": [
             "docs/TELEMETRY.md:1-5",
             "public/privacy.html:20-25"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "docs/TELEMETRY.md": {
               "path": "docs/TELEMETRY.md",
@@ -2801,77 +3082,66 @@
             },
             "public/privacy.html": {
               "path": "public/privacy.html",
-              "blob": "2b5d15be85dcd86feb7dd37bbfb80739ac6ee275",
-              "commit": "4160e39f2198ab11fb85fa602acf7d8bb2953ff0",
+              "blob": "d50981fbdf71835b9d40b611d9aad001fb9476a2",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
               "range": {
                 "start": 20,
                 "end": 25,
-                "hash": "6fe9b63fe1862b7d25e31a76b16f25b3f33c8096"
+                "hash": "f74f6c8edfcf87e094fd8d0bc85787cf77b552cd"
               }
             }
           }
         },
-        "8c4474a5cd16": {
-          "text": "No login and no accounts: every route is public. A room code is low-trust by design; a rejoin token held in the browser lets a player reclaim their seat. The...",
-          "line": 59,
+        "7598bf71e1d3": {
+          "text": "No login and no accounts: every route is public. A room code is low-trust by design; a rejoin token held in the browser lets a player reclaim their seat, als...",
+          "line": 66,
           "specs": [
             "server.mjs:67-69",
-            "lib/rooms.mjs:339-341",
-            "lib/rooms.mjs:383-386",
-            "docs/HOSTBOX-PROTOCOL.md:13"
+            "lib/rooms.mjs:448-449",
+            "lib/rooms.mjs:1307-1308"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 67,
                 "end": 69,
-                "hash": "c64693e3ad8d9b4232affdac3b284827966a9247"
+                "hash": "bbca93403415ca0b758a32c2886b243f4a249029"
               }
             },
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 339,
-                "end": 341,
-                "hash": "202dd61c4f1ad6900f00e4915e6d7ac944d7aaca"
+                "start": 448,
+                "end": 449,
+                "hash": "e18ed35745f031170dd0728bc236135a43c689d1"
               }
             },
-            "lib/rooms.mjs:383-386": {
+            "lib/rooms.mjs:1307-1308": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 383,
-                "end": 386,
-                "hash": "25ccbd92e00f92d95c2cbd30f17ae9990f9a9a29"
-              }
-            },
-            "docs/HOSTBOX-PROTOCOL.md": {
-              "path": "docs/HOSTBOX-PROTOCOL.md",
-              "blob": "601b36520b8dabe8bd81d83397b5fd8e087c5752",
-              "commit": "065df6e8af6329bfee057cded6164503fb96b771",
-              "range": {
-                "start": 13,
-                "end": 13,
-                "hash": "ac3fc9b5ab5c7541511e1b539dbe37d27139e606"
+                "start": 1307,
+                "end": 1308,
+                "hash": "cbbb2924934e5478cc3743d759a117aa50eaa8a1"
               }
             }
           }
         },
         "6fdd4e5dcf9d": {
           "text": "OpenRouter chat completions for the AI pack maker: `OPENROUTER_API_KEY`, `GAMES_AI_PACK_MODEL`, `GAMES_AI_PACK_DAILY_CAP_USD`, `GAMES_AI_REFERER`.",
-          "line": 63,
+          "line": 70,
           "specs": [
             "lib/ai-packs.mjs:11",
-            ".env.example:19-24"
+            ".env.example:23-28"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/ai-packs.mjs": {
               "path": "lib/ai-packs.mjs",
@@ -2885,50 +3155,19 @@
             },
             ".env.example": {
               "path": ".env.example",
-              "blob": "d6724d931eccbaf16709814fe19859e4d4424c17",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
+              "blob": "e44724ce43afee0c01642e5192f35f2c3789d569",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 19,
-                "end": 24,
+                "start": 23,
+                "end": 28,
                 "hash": "c868b51fee477817b64ac98f23fd61295aaad416"
-              }
-            }
-          }
-        },
-        "692a7878dd2e": {
-          "text": "Kokoro TTS for the Host Box voice, optional: `KOKORO_SERVER_URL`, `HOSTBOX_VOICE`, `HOSTBOX_VOICE_SPEED`.",
-          "line": 64,
-          "specs": [
-            "lib/tts.mjs:1-7",
-            ".env.example:26-29"
-          ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
-          "files": {
-            "lib/tts.mjs": {
-              "path": "lib/tts.mjs",
-              "blob": "3b55dbed66bf9f8b7e0a01a81b15a162f735c714",
-              "commit": "4160e39f2198ab11fb85fa602acf7d8bb2953ff0",
-              "range": {
-                "start": 1,
-                "end": 7,
-                "hash": "3b81995233f02ed45f2ad228fcc08688a61a7914"
-              }
-            },
-            ".env.example": {
-              "path": ".env.example",
-              "blob": "d6724d931eccbaf16709814fe19859e4d4424c17",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
-              "range": {
-                "start": 26,
-                "end": 29,
-                "hash": "5b801b50496f530cb2d03baa74a09ced7abbd9cf"
               }
             }
           }
         }
       },
-      "pinnedAt": "2026-11-23T23:58:49.794Z",
-      "head": "dea42f2cad608377d9472a8c8882f996cc789274"
+      "pinnedAt": "2026-12-07T20:15:45.971Z",
+      "head": "ff5552229364fa574fa460279b216012cd53d166"
     },
     "games-brand": {
       "claims": {
@@ -2940,7 +3179,7 @@
             "public/index.html:18",
             "public/index.html:47"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/index.html": {
               "path": "public/index.html",
@@ -2978,39 +3217,39 @@
           "text": "Page titles put the page first and the site last, after a colon: \"Room ABCD: Games\", \"Join a room: Games\", \"Imposter: Games\".",
           "line": 17,
           "specs": [
-            "public/js/app.js:74",
-            "public/js/app.js:402",
-            "public/js/app.js:487"
+            "public/js/app.js:75",
+            "public/js/app.js:399",
+            "public/js/app.js:484"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/app.js": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 74,
-                "end": 74,
+                "start": 75,
+                "end": 75,
                 "hash": "14c66914468a7452b7d4ac6813ef9bd3a867043c"
               }
             },
-            "public/js/app.js:402-402": {
+            "public/js/app.js:399-399": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 402,
-                "end": 402,
+                "start": 399,
+                "end": 399,
                 "hash": "7e80627226b4bb18ac7e3166a5472b7cc10935c0"
               }
             },
-            "public/js/app.js:487-487": {
+            "public/js/app.js:484-484": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 487,
-                "end": 487,
+                "start": 484,
+                "end": 484,
                 "hash": "0ce5a6e38f7547bfdb97958640704cc13d1c5648"
               }
             }
@@ -3024,12 +3263,12 @@
             "package.json#bin",
             "compose.yaml:2"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "README.md": {
               "path": "README.md",
-              "blob": "44c11d24dd266658baddfc4ba8ceb07a27efc21d",
-              "commit": "d495c45641a6ced79b0a99e400de1285b4108b8e",
+              "blob": "6c64722cde283b5cdaaa4731476eb9a8cb095ff4",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
                 "start": 1,
                 "end": 3,
@@ -3038,8 +3277,8 @@
             },
             "package.json#bin": {
               "path": "package.json",
-              "blob": "017c92e52241aff871c658d40f11af6af9f4a5a1",
-              "commit": "a4d4adaae2c776ed7d534b9b234650558a61b636",
+              "blob": "69545653d4dc4c80fa75225d85e2b1601e4d0862",
+              "commit": "ff5552229364fa574fa460279b216012cd53d166",
               "jsonKey": {
                 "key": "bin",
                 "hash": "39f1b478ede187d0eb4a8fe40c6b9340f82a53bb",
@@ -3048,8 +3287,8 @@
             },
             "compose.yaml": {
               "path": "compose.yaml",
-              "blob": "622e3cde3c5c5d4cf379f1e8cf8d6240c61fca6f",
-              "commit": "d495c45641a6ced79b0a99e400de1285b4108b8e",
+              "blob": "21acb6670bfc3b327b493246055b92b35397ebe8",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 2,
                 "end": 2,
@@ -3064,12 +3303,12 @@
           "specs": [
             "CHANGELOG.md:5-7"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "CHANGELOG.md": {
               "path": "CHANGELOG.md",
-              "blob": "7832fd5a129d039af9e34002cad6f901a3da1b2c",
-              "commit": "d495c45641a6ced79b0a99e400de1285b4108b8e",
+              "blob": "c029b8b6a8ddc8071f63382d7e73c15243847452",
+              "commit": "8bdadf616a30da43df8e80c929eed666fe6fc46b",
               "range": {
                 "start": 5,
                 "end": 7,
@@ -3085,7 +3324,7 @@
             "public/index.html:6",
             "public/index.html:13"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/index.html": {
               "path": "public/index.html",
@@ -3115,7 +3354,7 @@
           "specs": [
             "public/index.html:7"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/index.html": {
               "path": "public/index.html",
@@ -3135,7 +3374,7 @@
           "specs": [
             "public/index.html:14"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/index.html": {
               "path": "public/index.html",
@@ -3155,7 +3394,7 @@
           "specs": [
             "public/index.html:47"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/index.html": {
               "path": "public/index.html",
@@ -3173,28 +3412,28 @@
           "text": "Rules page title pattern: \"<Game>: how to play | Games\"; its CTA: \"Play <Game> free\".",
           "line": 55,
           "specs": [
-            "server.mjs:243",
-            "server.mjs:305"
+            "server.mjs:255",
+            "server.mjs:317"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 243,
-                "end": 243,
+                "start": 255,
+                "end": 255,
                 "hash": "629ccf8fa01960f29b00cc58997df2d546d2f92e"
               }
             },
-            "server.mjs:305-305": {
+            "server.mjs:317-317": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 305,
-                "end": 305,
+                "start": 317,
+                "end": 317,
                 "hash": "be93ea10a0a34190332c068c989c51d5e6cf255e"
               }
             }
@@ -3204,17 +3443,17 @@
           "text": "Start screen CTAs: \"Play on everyone's phones\" and \"Pass one phone round\".",
           "line": 56,
           "specs": [
-            "public/js/app.js:529-530"
+            "public/js/app.js:526-527"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/app.js": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 529,
-                "end": 530,
+                "start": 526,
+                "end": 527,
                 "hash": "6d0f68fcd752b73029ba46db23c3266eddf070b2"
               }
             }
@@ -3226,7 +3465,7 @@
           "specs": [
             "public/manifest.webmanifest"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/manifest.webmanifest": {
               "path": "public/manifest.webmanifest",
@@ -3239,17 +3478,17 @@
           "text": "Empty search: \"No game fits that\", with a \"Clear filters\" way out.",
           "line": 58,
           "specs": [
-            "public/js/app.js:272"
+            "public/js/app.js:279"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/app.js": {
               "path": "public/js/app.js",
-              "blob": "b2a1da29fe30cba54da415f02c16abff52e722d2",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2257e96193f38b7b9f0d18f0f0605c711573ec29",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 272,
-                "end": 272,
+                "start": 279,
+                "end": 279,
                 "hash": "e8e96a817e039b25bcd0ba73cb1291922eb639b2"
               }
             }
@@ -3261,7 +3500,7 @@
           "specs": [
             "public/404.html:17-18"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/404.html": {
               "path": "public/404.html",
@@ -3279,19 +3518,19 @@
           "text": "Error tone, an apology-free fact and the next step: \"No room called ABCD. Check the code, or it may have ended.\" and \"AI packs are taking a break today. Try ...",
           "line": 60,
           "specs": [
-            "lib/rooms.mjs:382",
+            "lib/rooms.mjs:451",
             "lib/ai-packs.mjs:89"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "lib/rooms.mjs": {
               "path": "lib/rooms.mjs",
-              "blob": "ee5a687bd05a2377c34d71099f47d0b38f5ce966",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "01212d691317efce7e6d136fc7c9142d58931ca3",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 382,
-                "end": 382,
-                "hash": "be0a7c74e27f031973bbef72c1fc16b52d861981"
+                "start": 451,
+                "end": 451,
+                "hash": "ccd5522ed37e0a28d07109d0b7e25dcc8df041f7"
               }
             },
             "lib/ai-packs.mjs": {
@@ -3310,17 +3549,17 @@
           "text": "Drinking confirm: \"For adults of legal drinking age. Sips are suggestions: anyone can tap I'm out and swap their drinks for forfeits, any time.\"",
           "line": 61,
           "specs": [
-            "public/js/ui.js:389-390"
+            "public/js/ui.js:395-396"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/js/ui.js": {
               "path": "public/js/ui.js",
-              "blob": "6a07580d0944ad748786ba52d72f9f8ad071c739",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "f70ee2afcceb2412c3af1e6afeb66ae7add5e500",
+              "commit": "a97461d1d0574bdc910536adbf41ef4b81d718d9",
               "range": {
-                "start": 389,
-                "end": 390,
+                "start": 395,
+                "end": 396,
                 "hash": "4b9955a0f62c729d21717d044d0b6ac350578a00"
               }
             }
@@ -3332,7 +3571,7 @@
           "specs": [
             "public/manifest.webmanifest"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/manifest.webmanifest": {
               "path": "public/manifest.webmanifest",
@@ -3348,7 +3587,7 @@
             "scripts/og-image.mjs:1-4",
             "scripts/export-allowlist.txt:6"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "scripts/og-image.mjs": {
               "path": "scripts/og-image.mjs",
@@ -3378,7 +3617,7 @@
           "specs": [
             "public/credits.html:24-25"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/credits.html": {
               "path": "public/credits.html",
@@ -3396,19 +3635,19 @@
           "text": "Contact is one email address on the privacy and credits pages, filled per request from `GAMES_CONTACT_EMAIL`, so a self-hosted copy shows its own.",
           "line": 71,
           "specs": [
-            "public/privacy.html:30-31",
+            "public/privacy.html:39-40",
             "public/credits.html:36-37",
             ".env.example:13-14"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "public/privacy.html": {
               "path": "public/privacy.html",
-              "blob": "2b5d15be85dcd86feb7dd37bbfb80739ac6ee275",
-              "commit": "4160e39f2198ab11fb85fa602acf7d8bb2953ff0",
+              "blob": "d50981fbdf71835b9d40b611d9aad001fb9476a2",
+              "commit": "87feabfa0ca008da1fde69a4bfcdb69b349825de",
               "range": {
-                "start": 30,
-                "end": 31,
+                "start": 39,
+                "end": 40,
                 "hash": "971c80bd04cdba3bf3956a23a13ff81b8a1a0be4"
               }
             },
@@ -3424,8 +3663,8 @@
             },
             ".env.example": {
               "path": ".env.example",
-              "blob": "d6724d931eccbaf16709814fe19859e4d4424c17",
-              "commit": "287c8df9b649f05eb466775eec09f947e0e99c58",
+              "blob": "e44724ce43afee0c01642e5192f35f2c3789d569",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
                 "start": 13,
                 "end": 14,
@@ -3438,17 +3677,17 @@
           "text": "Privacy and terms are one page at `/privacy`; credits and licences at `/credits`.",
           "line": 72,
           "specs": [
-            "server.mjs:362-363"
+            "server.mjs:374-375"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "server.mjs": {
               "path": "server.mjs",
-              "blob": "172ddb26101736cda831a9b74ec090e36ded55d1",
-              "commit": "b882096258a65118d2d57788a98d45e488d0dc1d",
+              "blob": "2f1adeface37cc866726cb8d2d7cb23e06731980",
+              "commit": "498f8990808f857247ad7ea4953affd67f747a0b",
               "range": {
-                "start": 362,
-                "end": 363,
+                "start": 374,
+                "end": 375,
                 "hash": "7446e651c607642a61d8794b21d09a2a20f7b8fb"
               }
             }
@@ -3462,7 +3701,7 @@
             "THIRD_PARTY_NOTICES.md:10",
             "THIRD_PARTY_NOTICES.md:16-21"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "LICENSE": {
               "path": "LICENSE",
@@ -3502,7 +3741,7 @@
           "specs": [
             "LICENSE:3"
           ],
-          "head": "dea42f2cad608377d9472a8c8882f996cc789274",
+          "head": "ff5552229364fa574fa460279b216012cd53d166",
           "files": {
             "LICENSE": {
               "path": "LICENSE",
@@ -3517,8 +3756,8 @@
           }
         }
       },
-      "pinnedAt": "2026-11-23T23:58:49.812Z",
-      "head": "dea42f2cad608377d9472a8c8882f996cc789274"
+      "pinnedAt": "2026-12-07T20:15:45.990Z",
+      "head": "ff5552229364fa574fa460279b216012cd53d166"
     }
   }
 }

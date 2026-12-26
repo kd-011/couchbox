@@ -1,0 +1,183 @@
+{
+  "id": "big-opinions",
+  "title": "Big Opinions",
+  "emoji": "🎤",
+  "blurb": "Hot takes, hills to die on and things you will argue about until the pub shuts.",
+  "tags": [
+    "opinions",
+    "debate"
+  ],
+  "order": 90,
+  "content": {
+    "prompts": [
+      {
+        "text": "The hill I will die on is...",
+        "spicy": false
+      },
+      {
+        "text": "My most unpopular opinion is...",
+        "spicy": false
+      },
+      {
+        "text": "The overrated thing everyone loves is...",
+        "spicy": false
+      },
+      {
+        "text": "The underrated thing nobody talks about is...",
+        "spicy": false
+      },
+      {
+        "text": "The movie everyone loves that I cannot stand is...",
+        "spicy": false
+      },
+      {
+        "text": "The best decade for music was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think should be banned is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think should be taught in schools is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would ban from every restaurant menu is...",
+        "spicy": false
+      },
+      {
+        "text": "The best film sequel ever made is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst trend I have ever followed was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think people are wrong about is...",
+        "spicy": false
+      },
+      {
+        "text": "The most overrated holiday destination is...",
+        "spicy": false
+      },
+      {
+        "text": "The best city I have ever visited is...",
+        "spicy": false
+      },
+      {
+        "text": "The best invention of all time is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst invention of all time is...",
+        "spicy": false
+      },
+      {
+        "text": "If I ran the country, my first rule would be...",
+        "spicy": false
+      },
+      {
+        "text": "The most annoying thing people do in public is...",
+        "spicy": false
+      },
+      {
+        "text": "The song that should be played at every party is...",
+        "spicy": false
+      },
+      {
+        "text": "The one thing I think every adult should know how to do is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst advice I have ever followed was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think is the best value for money is...",
+        "spicy": false
+      },
+      {
+        "text": "The pet peeve I will not apologise for is...",
+        "spicy": false
+      },
+      {
+        "text": "The question I wish people would stop asking is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think is harder than it looks is...",
+        "spicy": false
+      },
+      {
+        "text": "The game or sport I think is the most overrated is...",
+        "spicy": false
+      },
+      {
+        "text": "The best use of a Sunday is...",
+        "spicy": false
+      },
+      {
+        "text": "The one thing I wish we could bring back is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think should be free for everyone is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think people spend too long worrying about is...",
+        "spicy": false
+      },
+      {
+        "text": "The best thing about getting older is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think I could win an argument about is...",
+        "spicy": false
+      },
+      {
+        "text": "If I could make everyone watch one show, it would be...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I think is the most overrated brand is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing that I think is a total waste of time is...",
+        "spicy": false
+      },
+      {
+        "text": "The best piece of life advice I know is...",
+        "spicy": false
+      },
+      {
+        "text": "The most overrated thing about dating is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I think every couple should talk about early is...",
+        "spicy": true
+      },
+      {
+        "text": "The opinion about relationships I will argue about all night is...",
+        "spicy": true
+      },
+      {
+        "text": "The first date idea I think is the worst is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I think people lie about most when they are drinking is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I would rate a ten out of ten about myself is...",
+        "spicy": true
+      }
+    ]
+  }
+}

@@ -14,7 +14,6 @@
     "lib/ai-packs.mjs",
     "lib/packs.mjs",
     "lib/ratelimit.mjs",
-    "lib/hostbox.mjs",
     "lib/plays.mjs",
     "server.mjs",
     "public/js/net.js",

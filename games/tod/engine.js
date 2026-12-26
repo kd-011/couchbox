@@ -4,7 +4,7 @@
 // -> (playAgain) ready.
 import {
   shuffle, pick, fail, addScore, leaderboard, SHOT_SIPS,
-  sip, shot, isDeadly, deadlyMoment, deadlyCard, stat, gameOver,
+  sip, shot, isDrinking, isDeadly, deadlyMoment, deadlyCard, stat, gameOver,
 } from '../_kit/kit.js';
 
 export const meta = {
@@ -21,6 +21,7 @@ export const meta = {
   minutes: [15, 30],
   vibes: ['silly'],
   modes: ['pass', 'room'],
+  remote: false,  // dares are done and judged in front of the group
   variants: {
     standard: 'Do it and score a point. Skip it and score nothing.',
     drinking: 'Do it and walk away clean. Skip it and drink 2.',
@@ -106,6 +107,13 @@ function namedShot(state, id, why, title, sub) {
   return e;
 }
 
+// What the skip button says: a skip is allowed, and it has a price, so the button names it.
+function skipLine(state) {
+  const who = currentPlayer(state);
+  if (!isDrinking(state)) return 'Skip it';
+  return isDeadly(state) && who && (state.skips[who] || 0) >= 1 ? 'Skip, take a shot' : 'Skip, drink 2';
+}
+
 function resolveTurn(state, outcome) {
   const who = currentPlayer(state);
   const drinks = [];
@@ -125,6 +133,10 @@ function resolveTurn(state, outcome) {
   state.phase = 'result';
 }
 
+function snapshotScores(state) {
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
+}
+
 function advance(state) {
   state.turnIndex += 1;
   if (state.turnIndex >= state.order.length) {
@@ -142,7 +154,9 @@ function advance(state) {
 }
 
 function finish(state) {
-  state.final = { board: leaderboard(state, ids(state)) };
+  const board = leaderboard(state, ids(state));
+  const best = board.length ? board[0].score : 0;
+  state.final = { board, winners: best > 0 ? board.filter((r) => r.score === best).map((r) => r.id) : [] };
   state.phase = 'final';
   state.prompt = null;
   state.result = null;
@@ -160,6 +174,7 @@ export function act(state, a, ctx) {
       const who = currentPlayer(state);
       if (!who) return fail('No one is up.');
       state.promptSeq += 1;
+      snapshotScores(state);
       state.prompt = { type: a.payload, text: drawPrompt(state, ctx, state.options.spice, a.payload), promptId: state.promptSeq };
       state.phase = 'reveal';
       return;
@@ -228,6 +243,8 @@ function common(state) {
     prompt: state.phase === 'reveal' ? state.prompt : null,
     result: state.phase === 'result' ? state.result : null,
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores || {},
+    skipLine: skipLine(state),
     final: state.final,
     // Deadly telegraph: the player up has already skipped once this game.
     upSkips: who ? (state.skips[who] || 0) : 0,
@@ -256,7 +273,7 @@ export function hostActions(state) {
       ];
     case 'reveal':
       return [
-        { type: 'resolve', label: 'Skipped', payload: 'skip', tone: 'secondary' },
+        { type: 'resolve', label: skipLine(state), payload: 'skip', tone: 'secondary' },
         { type: 'resolve', label: 'Did it', payload: 'did', tone: 'primary' },
       ];
     case 'result':

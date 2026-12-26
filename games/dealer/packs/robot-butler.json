@@ -1,0 +1,62 @@
+{
+  "id": "robot-butler",
+  "title": "Robot Butler",
+  "emoji": "🤖",
+  "blurb": "Impeccably polite, faintly smug, entirely synthetic.",
+  "tags": [
+    "calm"
+  ],
+  "order": 100,
+  "content": {
+    "first": [
+      "Calling that on the first attempt is statistically rude.",
+      "The dealer will now be drinking. How regrettable.",
+      "A first-call hit has been logged. Congratulations.",
+      "Excellent. The dealer is mildly distressed.",
+      "That outcome was 7.7 percent likely. Splendid.",
+      "Please enjoy the dealer's discomfort.",
+      "A pleasant surprise. Drinks have been arranged.",
+      "I am programmed to be impressed. I am."
+    ],
+    "second": [
+      "A successful second attempt. Adequate. Pleasing.",
+      "The hint has been put to good use.",
+      "The dealer's streak has been reset. Sad, but fair.",
+      "A hit, however late, is still a hit.",
+      "Your recovery has been noted.",
+      "The guesser has avoided unpleasantness. Well done.",
+      "Second attempts are my specialty too.",
+      "A satisfactory conclusion. No drinks required."
+    ],
+    "close": [
+      "A narrow miss. The dealer is pleased. I am neutral.",
+      "That was approximately one rank wrong. How unfortunate.",
+      "The gap has been calculated. A small sip is due.",
+      "Almost correct. Almost is not a category.",
+      "A regrettable proximity. Points to the dealer.",
+      "My sensors detect disappointment.",
+      "That was close. I will not tell the others.",
+      "A modest error with a modest consequence."
+    ],
+    "wide": [
+      "That guess was not within my tolerance.",
+      "Error margin exceeded. Please drink the gap.",
+      "I have no polite response to that.",
+      "A significant miss. The board was clearly visible.",
+      "The guesser may wish to review the data.",
+      "The dealer thanks you for your contribution.",
+      "A bold strategy. It did not work.",
+      "Regrettably, that was very wrong. Water is available."
+    ],
+    "pass": [
+      "Three guessers have been defeated. The deal now transfers.",
+      "A flawless run. Please pass the deck to the next dealer.",
+      "Three in a row. Command transfers accordingly.",
+      "The dealer's term is complete. Thank you for dealing.",
+      "Three victories recorded. Rotation is now due.",
+      "The deck should be handed over. Politely, if possible.",
+      "Three out of three. A new dealer has been selected.",
+      "A tidy streak. Time for the next in line."
+    ]
+  }
+}

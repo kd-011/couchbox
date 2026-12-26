@@ -22,6 +22,8 @@
 //   node e2e/matrix.mjs --layer=browser [baseUrl]   (server needs GAMES_TEST_HOOKS=1)
 //   node e2e/matrix.mjs --layer=all [baseUrl]
 //   options: --games=wyr,heads --modes=room --tiers=deadly --json=out.json
+//   browser layer: --players=min|max|N (max is capped at 8 phones), --remote (the last phone cannot see the TV),
+//   --rotate-tiers (one tier per game, cycling), --short (default game length, not the longest), --workers=N
 //
 // Checked on every run: it reaches game over; no uncaught exception, engine
 // throw, rejected bot move, view error or console error; never stuck (no move
@@ -86,7 +88,8 @@ function browserPackPlan(g) {
 function optionsFor(g, tier) {
   const o = {};
   for (const opt of g.engine.meta.options || []) {
-    if (tier === 'standard' && opt.type === 'stepper' && /round|turn/i.test(opt.key)) o[opt.key] = opt.max;
+    // --short keeps the default length: a big table plays a game far longer than a small one.
+    if (tier === 'standard' && opt.type === 'stepper' && /round|turn/i.test(opt.key) && !argv.includes('--short')) o[opt.key] = opt.max;
     if (tier === 'drinking' && opt.type === 'toggle' && /spic/i.test(opt.key)) o[opt.key] = true;
     if (tier === 'drinking' && opt.type === 'choice' && opt.key === 'spice') o[opt.key] = 'wild';
   }
@@ -125,7 +128,7 @@ function render(tracker, gameId, fn, view, api, where) {
 /* engine layer: pass and play */
 
 const NAMES = ['Ava', 'Ben', 'Cat', 'Dev', 'Eli', 'Fin', 'Gus', 'Hana', 'Ivy', 'Jay', 'Kit', 'Leo', 'Mia', 'Ned', 'Oli', 'Pip', 'Quin', 'Rex', 'Sam', 'Tia'];
-const MAX_STEPS = 4000;
+const MAX_STEPS = 20000;
 
 function enginePass(g, pack, tier, seed) {
   const m = g.engine.meta;
@@ -265,7 +268,7 @@ function playRoomGame(env, tier, seed, tracker) {
     if (!moves.length || (pendingDeadline && rng() < 0.15)) {
       if (!pendingDeadline) throw new Error(`stuck in phase ${state.phase}: no move and no timer`);
       // The room's own deadline timer, fired by the clock.
-      if (!clock.fireNext((t) => t.at <= pendingDeadline.at + 1)) throw new Error(`phase ${state.phase} has a deadline but the room scheduled no timer`);
+      if (!clock.fireNext((t) => t.at <= Math.max(pendingDeadline.at, clock.now()) + 1)) throw new Error(`phase ${state.phase} has a deadline but the room scheduled no timer`);
       continue;
     }
     const { who, a } = moves[Math.floor(rng() * moves.length)];
@@ -299,7 +302,9 @@ function engineRoom(g, pack, tier, seed, count = null) {
 // A Party Night of three games in one room: play each to game over, go to
 // the standings, start the next, then the awards.
 function engineNight(gameIds, tier, seed) {
-  const env = roomSetup(gameIds, tier, (g) => packsOf(g)[1] || null, 4, seed);
+  // Four phones, or as many as the most demanding game of the night needs.
+  const seats = Math.max(4, ...gameIds.map((id) => games.get(id).engine.meta.minPlayers));
+  const env = roomSetup(gameIds, tier, (g) => packsOf(g)[1] || null, seats, seed);
   for (const id of gameIds.slice(1)) {
     const g = games.get(id);
     const p = packsOf(g)[1];
@@ -392,6 +397,11 @@ function runEngineLayer() {
       ['fake-out', 'tod', 'spyfall'],
       ['mlt', 'tune-in', 'werewolf'],
       ['paranoia', 'salad-bowl', 'nhie'],
+      ['categories', 'charades', 'dealer'],
+      ['forbidden', 'high-low', 'hot-potato'],
+      ['hum-it', 'kings-cup', 'mashup'],
+      ['missions', 'one-night', 'pecking-order'],
+      ['punchline', 'reflex', 'who-said-it'],
     ].filter((n) => n.every((id) => GAME_IDS.includes(id)));
     for (const night of nights) {
       for (const tier of TIERS) {

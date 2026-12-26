@@ -2,7 +2,13 @@
 
 couchbox is one Node process: a plain `http` server plus a WebSocket endpoint at `/ws`. No database, no build step. Plain static hosting will not run it, because rooms need the WebSocket and the server builds the game list, rules pages, sitemap and QR codes.
 
-Rooms live in memory. Run exactly one instance, and expect a restart to end open rooms.
+Rooms live in memory and are snapshotted to the `data/` folder, so a restart or deploy keeps the games in progress: phones and the TV reconnect by themselves. Run exactly one instance.
+
+## The data directory
+
+`data/` next to `server.mjs` (set `GAMES_DATA_DIR` to move it) holds one small JSON file per open room under `rooms/`, and `clock.json`. They are written a second after a change and for every room when the process gets SIGTERM or SIGINT (give a stop a few seconds, `docker stop` does). On start-up the rooms are read back, so keep the folder across restarts and deploys; Docker does this with the `rooms` volume. A snapshot is deleted when its room closes, and the whole lot is dropped if the server was down for more than 15 minutes. The same folder also holds the crew under `crew/`, one file per remembered player (their record across nights and a hash of each phone's key); unlike a room it is kept until the player deletes it or the host forgets it, so back that folder up if you want the record to outlive a rebuilt server.
+
+The files hold rejoin tokens and every player's secrets: they are created readable by the service user only, and the server will not start persisting into a folder it serves over HTTP. Do not share, back up to a public place or serve this folder. A corrupt file, or one written by a different version, is skipped with a log line.
 
 ## For a night in, on your wifi
 
@@ -28,7 +34,7 @@ cd couchbox
 docker compose up -d --build
 ```
 
-It listens on port 8969 and keeps custom packs in a named volume. Open it at your computer's network address, such as `http://192.168.1.20:8969`. QR codes and invite links use the address you opened, so on `localhost` they would fail on every phone, and the lobby warns you.
+It listens on port 8969 and keeps custom packs and open rooms in named volumes, so `docker compose up -d --build` after a change does not end a game in progress. Open it at your computer's network address, such as `http://192.168.1.20:8969`. QR codes and invite links use the address you opened, so on `localhost` they would fail on every phone, and the lobby warns you.
 
 ## On the internet
 
@@ -50,12 +56,11 @@ Every setting is optional. Set these in the environment or in a `.env` file next
 | `GAMES_SITE_URL` | read from each request | Public URL, no trailing slash. Used for canonical links, the sitemap, share cards and QR codes. Without it the address comes from the `Host` header, and the scheme from `X-Forwarded-Proto`, else `http` for a private address or a `.local` name and `https` for anything else. |
 | `GAMES_CONTACT_EMAIL` | `games@example.com` | Shown on the privacy and credits pages. Set this to your own if you host a copy. |
 | `GAMES_PACKS_DIR` | `~/.local/share/games-packs` | Where custom and AI-made packs are saved. |
+| `GAMES_DATA_DIR` | `data/` next to `server.mjs` | Where open rooms are snapshotted so a restart keeps them. Must not be inside `public/` or `games/`. The Docker image uses `/app/data` on a volume. |
 | `OPENROUTER_API_KEY` | unset | Turns on the AI pack maker. Without it the feature reports itself unavailable. |
 | `GAMES_AI_PACK_MODEL` | `google/gemini-3.8-flash` | OpenRouter model for AI packs. |
 | `GAMES_AI_PACK_DAILY_CAP_USD` | `0.5` | Hard daily spend cap for AI packs. |
 | `GAMES_AI_REFERER` | none | Sent to OpenRouter as `HTTP-Referer` when set. |
-| `KOKORO_SERVER_URL` | `http://127.0.0.1:8124` | Optional Kokoro TTS server for the Host Box voice. Silent if unreachable. |
-| `HOSTBOX_VOICE`, `HOSTBOX_VOICE_SPEED` | `af_sky`, `1.0` | Voice and speed for that server. |
 
 Development only, never in production: `GAMES_EXAMPLE=1` lists the High Card example game, `GAMES_TEST_HOOKS=1` enables the `/__test/` hooks used by the QA matrix, and `GAMES_CANARY_URL` is the target of `npm run canary`.
 

@@ -1,0 +1,112 @@
+/* Who Said It: the prompt, the anonymous answer card, the guess trail and the
+   vote ranking. Game colour from --accent. */
+.ws-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; text-align: center; }
+.ws-prompt { margin: 0; max-width: 30ch; color: var(--dim); font: 750 17px/1.2 var(--display); font-stretch: 90%; text-wrap: balance; }
+.ws-prompt.is-lead { max-width: 18ch; color: var(--text); font: 800 var(--fs-title)/1.02 var(--display); font-stretch: 80%; letter-spacing: -0.02em; }
+
+/* one anonymous answer, big, in the game colour */
+.ws-card {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 24px 22px 26px;
+  border-radius: 26px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--press), 0 24px 44px -24px var(--accent);
+  font: 800 28px/1.12 var(--display);
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  animation: ws-deal 0.5s var(--ease) both;
+}
+.ws-card::before { content: '\201C'; position: absolute; top: 2px; left: 14px; font: 800 64px/1 var(--display); opacity: 0.25; }
+.ws-card.is-mine { background: var(--surface-2); color: var(--text); box-shadow: var(--press); }
+@keyframes ws-deal { from { opacity: 0; transform: translateY(16px) rotate(-1.5deg); } }
+
+.ws-yours { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--dim); font: 750 17px var(--display); }
+
+.ws-write { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ws-locked { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 18px; border-radius: 22px; background: var(--surface); animation: pop-in 0.4s var(--spring) both; }
+.ws-locked-tag { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--good); font: 750 13px var(--body); letter-spacing: 0.04em; text-transform: uppercase; }
+.ws-locked strong { font: 800 24px/1.1 var(--display); font-stretch: 86%; overflow-wrap: anywhere; }
+
+/* guess: one tap on a face */
+.ws-picks { grid-template-columns: repeat(2, 1fr); }
+
+/* vote: one answer per row */
+.ws-vote-grid { grid-template-columns: 1fr; gap: 8px; }
+.ws-vote-grid .pick { min-height: 64px; padding: 14px 18px; align-items: flex-start; text-align: left; font: 750 19px/1.15 var(--display); font-stretch: 90%; animation: ws-row 0.4s var(--ease) both; }
+.ws-vote-grid > :nth-child(2) { animation-delay: 50ms; }
+.ws-vote-grid > :nth-child(3) { animation-delay: 100ms; }
+.ws-vote-grid > :nth-child(4) { animation-delay: 150ms; }
+.ws-vote-grid > :nth-child(n + 5) { animation-delay: 200ms; }
+@keyframes ws-row { from { opacity: 0; transform: translateX(-14px); } }
+.ws-vote-grid .pick span { overflow-wrap: anywhere; }
+.ws-own { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--line); }
+.ws-own-tag { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); font: 750 11px var(--body); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* the reveal */
+.ws-result { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.ws-result .ws-card { font-size: 24px; padding: 20px 20px 22px; }
+.ws-author { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ws-headline { margin: 0; font: 800 clamp(34px, 10vw, 50px)/0.98 var(--display); font-stretch: 78%; letter-spacing: -0.03em; text-wrap: balance; animation: ws-slam 0.5s var(--spring) 0.2s both; }
+@keyframes ws-slam { from { opacity: 0; transform: scale(1.3); } }
+.ws-verdict { margin: 0; padding: 5px 14px; border-radius: 999px; background: var(--good); color: var(--good-ink); font: 800 16px var(--display); animation: pop-in 0.45s var(--spring) 0.4s both; }
+.ws-verdict b { margin-left: 4px; }
+.ws-verdict.is-open { background: var(--surface-3); color: var(--text); }
+
+.ws-guesses { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ws-guesses li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface); color: var(--dim); font-size: 14px; animation: rise 0.35s var(--ease) both; }
+.ws-guesses li:nth-child(2) { animation-delay: 60ms; }
+.ws-guesses li:nth-child(3) { animation-delay: 120ms; }
+.ws-guesses li:nth-child(n + 4) { animation-delay: 180ms; }
+.ws-guesses .i { flex: none; }
+.ws-guesses .hit { color: var(--text); }
+.ws-guesses .hit .i, .ws-guesses .hit .ws-w { color: var(--good); }
+.ws-guesses .hit .ws-w { font-weight: 750; }
+.ws-guesses .miss .i { color: var(--bad); }
+
+/* the ranking after a vote round */
+.ws-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; counter-reset: ws; }
+.ws-rank > li { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 20px; background: var(--surface); text-align: left; animation: ws-row 0.45s var(--spring) calc(var(--i) * 70ms) both; }
+.ws-rank > li.top { background: var(--accent); color: var(--accent-ink); box-shadow: var(--press); }
+.ws-rank-text { font: 800 20px/1.12 var(--display); font-stretch: 86%; overflow-wrap: anywhere; }
+.ws-rank-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-weight: 650; font-size: 14px; color: var(--dim); }
+.ws-rank > li.top .ws-rank-meta { color: var(--accent-ink); }
+.ws-by { display: inline-flex; align-items: center; gap: 6px; }
+.ws-voters { display: inline-flex; }
+.ws-voters .av { margin-left: -6px; box-shadow: 0 0 0 2px var(--surface); }
+.ws-rank > li.top .ws-voters .av { box-shadow: 0 0 0 2px var(--accent); }
+.ws-voters .av:first-child { margin-left: 0; }
+.ws-pts { margin-left: auto; padding: 2px 10px; border-radius: 999px; background: var(--surface-3); color: var(--text); font: 800 15px var(--display); }
+.ws-rank > li.top .ws-pts { background: rgba(0, 0, 0, 0.16); color: inherit; }
+
+.ws-final .mt-winner { width: 100%; }
+
+/* TV: the answers up on screen while phones vote */
+.ws-tv-options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1vw; width: 100%; max-width: 64vw; counter-reset: ws-o; }
+.ws-tv-options li { counter-increment: ws-o; display: flex; align-items: center; gap: 1vw; padding: 1.1vw 1.4vw; border-radius: 1.4vw; background: var(--surface); font: 750 1.7vw/1.15 var(--display); font-stretch: 88%; text-align: left; overflow-wrap: anywhere; animation: ws-deal 0.5s var(--spring) both; }
+.ws-tv-options li::before { content: counter(ws-o, upper-alpha); display: grid; place-items: center; flex: none; width: 2.4vw; height: 2.4vw; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1.2vw; }
+.ws-tv-options li:nth-child(2) { animation-delay: 60ms; }
+.ws-tv-options li:nth-child(3) { animation-delay: 120ms; }
+.ws-tv-options li:nth-child(n + 4) { animation-delay: 180ms; }
+
+.tv-surface .ws-prompt { font-size: 2vw; max-width: 50vw; }
+.tv-surface .ws-prompt.is-lead { font-size: var(--fs-title); max-width: 40vw; }
+.tv-surface .ws-card { font-size: 4vw; max-width: 64vw; padding: 2.6vw 3vw 3vw; border-radius: 2.4vw; }
+.tv-surface .ws-card::before { font-size: 6vw; top: 0.2vw; left: 1.2vw; }
+.tv-surface .ws-result .ws-card { font-size: 3vw; padding: 1.8vw 2.4vw 2vw; }
+.tv-surface .ws-headline { font-size: 5vw; }
+.tv-surface .ws-verdict { font-size: 1.6vw; padding: 0.4vw 1.4vw; }
+.tv-surface .ws-guesses li { font-size: 1.4vw; padding: 0.35vw 1.1vw 0.35vw 0.35vw; gap: 0.6vw; }
+.tv-surface .ws-rank { max-width: 56vw; gap: 0.8vw; }
+.tv-surface .ws-rank > li { padding: 1.1vw 1.6vw; border-radius: 1.6vw; gap: 0.6vw; }
+.tv-surface .ws-rank-text { font-size: 2.2vw; }
+.tv-surface .ws-rank-meta { font-size: 1.2vw; }
+.tv-surface .ws-pts { font-size: 1.3vw; }
+.tv-surface .ws-result .scores { max-width: 40vw; }
+.tv-surface .ws-result .scores li { font-size: 1.3vw; padding: 0.6vw 1.1vw; }
+.tv-surface .ws-result .scores .pts { font-size: 1.8vw; }
+.tv-surface .ws-locked strong { font-size: 2vw; }

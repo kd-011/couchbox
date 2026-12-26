@@ -1,0 +1,401 @@
+{
+  "id": "nature",
+  "title": "Wild Planet",
+  "emoji": "🌋",
+  "blurb": "Volcanoes, storms and the ocean floor. The big outdoors.",
+  "order": 120,
+  "content": {
+    "cards": [
+      {
+        "word": "Volcano",
+        "taboo": [
+          "lava",
+          "erupt",
+          "mountain",
+          "ash",
+          "hot"
+        ]
+      },
+      {
+        "word": "Waterfall",
+        "taboo": [
+          "cliff",
+          "river",
+          "cascade",
+          "plunge",
+          "rapids"
+        ]
+      },
+      {
+        "word": "Rainforest",
+        "taboo": [
+          "trees",
+          "jungle",
+          "wet",
+          "amazon",
+          "tropical"
+        ]
+      },
+      {
+        "word": "Desert",
+        "taboo": [
+          "sand",
+          "dry",
+          "hot",
+          "camel",
+          "dunes"
+        ]
+      },
+      {
+        "word": "Glacier",
+        "taboo": [
+          "ice",
+          "frozen",
+          "slow",
+          "mountain",
+          "cold"
+        ]
+      },
+      {
+        "word": "Thunderstorm",
+        "taboo": [
+          "lightning",
+          "rain",
+          "rumble",
+          "sky",
+          "loud"
+        ]
+      },
+      {
+        "word": "Tornado",
+        "taboo": [
+          "wind",
+          "spin",
+          "funnel",
+          "storm",
+          "twister"
+        ]
+      },
+      {
+        "word": "Earthquake",
+        "taboo": [
+          "shake",
+          "ground",
+          "tremor",
+          "richter",
+          "scale"
+        ]
+      },
+      {
+        "word": "Eclipse",
+        "taboo": [
+          "sun",
+          "moon",
+          "shadow",
+          "dark",
+          "solar"
+        ]
+      },
+      {
+        "word": "Coral reef",
+        "taboo": [
+          "ocean",
+          "fish",
+          "colourful",
+          "underwater",
+          "diving"
+        ]
+      },
+      {
+        "word": "Cave",
+        "taboo": [
+          "dark",
+          "underground",
+          "bats",
+          "rock",
+          "stalactite"
+        ]
+      },
+      {
+        "word": "Island",
+        "taboo": [
+          "sea",
+          "water",
+          "surrounded",
+          "palm",
+          "beach"
+        ]
+      },
+      {
+        "word": "Meadow",
+        "taboo": [
+          "grass",
+          "field",
+          "flowers",
+          "green",
+          "open"
+        ]
+      },
+      {
+        "word": "Swamp",
+        "taboo": [
+          "wet",
+          "muddy",
+          "bog",
+          "marsh",
+          "crocodile"
+        ]
+      },
+      {
+        "word": "Canyon",
+        "taboo": [
+          "valley",
+          "deep",
+          "rock",
+          "cliff",
+          "grand"
+        ]
+      },
+      {
+        "word": "Iceberg",
+        "taboo": [
+          "ice",
+          "tip",
+          "sink",
+          "floating",
+          "sea"
+        ]
+      },
+      {
+        "word": "Rainbow",
+        "taboo": [
+          "colours",
+          "sky",
+          "arc",
+          "gold",
+          "leprechaun"
+        ]
+      },
+      {
+        "word": "Sunset",
+        "taboo": [
+          "evening",
+          "sun",
+          "dusk",
+          "orange",
+          "sky"
+        ]
+      },
+      {
+        "word": "Sand dune",
+        "taboo": [
+          "desert",
+          "hill",
+          "beach",
+          "wind",
+          "dry"
+        ]
+      },
+      {
+        "word": "Milky Way",
+        "taboo": [
+          "galaxy",
+          "stars",
+          "space",
+          "night",
+          "sky"
+        ]
+      },
+      {
+        "word": "Moon",
+        "taboo": [
+          "night",
+          "orbit",
+          "full",
+          "crescent",
+          "sky"
+        ]
+      },
+      {
+        "word": "Planet",
+        "taboo": [
+          "space",
+          "orbit",
+          "earth",
+          "mars",
+          "sun"
+        ]
+      },
+      {
+        "word": "Comet",
+        "taboo": [
+          "tail",
+          "space",
+          "ice",
+          "sky",
+          "halley"
+        ]
+      },
+      {
+        "word": "Shooting star",
+        "taboo": [
+          "wish",
+          "night",
+          "sky",
+          "falling",
+          "meteor"
+        ]
+      },
+      {
+        "word": "Tide",
+        "taboo": [
+          "ocean",
+          "high",
+          "low",
+          "beach",
+          "water"
+        ]
+      },
+      {
+        "word": "Tsunami",
+        "taboo": [
+          "wave",
+          "giant",
+          "earthquake",
+          "wall",
+          "water"
+        ]
+      },
+      {
+        "word": "Hurricane",
+        "taboo": [
+          "wind",
+          "storm",
+          "cyclone",
+          "tropical",
+          "eye"
+        ]
+      },
+      {
+        "word": "Snowflake",
+        "taboo": [
+          "winter",
+          "ice",
+          "cold",
+          "crystal",
+          "falling"
+        ]
+      },
+      {
+        "word": "Avalanche",
+        "taboo": [
+          "snow",
+          "mountain",
+          "slide",
+          "ski",
+          "buried"
+        ]
+      },
+      {
+        "word": "Mushroom",
+        "taboo": [
+          "fungus",
+          "forest",
+          "toadstool",
+          "cap",
+          "pick"
+        ]
+      },
+      {
+        "word": "Cactus",
+        "taboo": [
+          "spikes",
+          "desert",
+          "prickly",
+          "plant",
+          "water"
+        ]
+      },
+      {
+        "word": "Seaweed",
+        "taboo": [
+          "ocean",
+          "green",
+          "beach",
+          "slimy",
+          "algae"
+        ]
+      },
+      {
+        "word": "Forest",
+        "taboo": [
+          "trees",
+          "woods",
+          "wild",
+          "leaves",
+          "camping"
+        ]
+      },
+      {
+        "word": "Fossil",
+        "taboo": [
+          "dinosaur",
+          "ancient",
+          "bones",
+          "rock",
+          "dig"
+        ]
+      },
+      {
+        "word": "Mountain",
+        "taboo": [
+          "climb",
+          "peak",
+          "high",
+          "summit",
+          "snow"
+        ]
+      },
+      {
+        "word": "Beehive",
+        "taboo": [
+          "bees",
+          "honey",
+          "buzz",
+          "queen",
+          "wax"
+        ]
+      },
+      {
+        "word": "Pond",
+        "taboo": [
+          "water",
+          "ducks",
+          "small",
+          "lily",
+          "frog"
+        ]
+      },
+      {
+        "word": "Savanna",
+        "taboo": [
+          "grassland",
+          "africa",
+          "lion",
+          "plains",
+          "safari"
+        ]
+      },
+      {
+        "word": "Geyser",
+        "taboo": [
+          "hot",
+          "water",
+          "erupt",
+          "steam",
+          "spring"
+        ]
+      }
+    ]
+  }
+}

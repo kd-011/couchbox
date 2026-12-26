@@ -1,0 +1,189 @@
+{
+  "id": "food-fights",
+  "title": "Food Fights",
+  "emoji": "🍕",
+  "tags": [
+    "food"
+  ],
+  "blurb": "Pineapple on pizza, soggy chips and every food argument at the table.",
+  "content": {
+    "spectrums": [
+      {
+        "left": "Crime against pizza",
+        "right": "Belongs on pizza"
+      },
+      {
+        "left": "Perfect chip",
+        "right": "Soggy chip"
+      },
+      {
+        "left": "Best part of the roast",
+        "right": "Worst part of the roast"
+      },
+      {
+        "left": "Eat it hot",
+        "right": "Eat it cold"
+      },
+      {
+        "left": "Breakfast food",
+        "right": "Dinner food"
+      },
+      {
+        "left": "Tastes like childhood",
+        "right": "Tastes like adulthood"
+      },
+      {
+        "left": "Sauce on the side",
+        "right": "Sauce all over"
+      },
+      {
+        "left": "Worth the queue",
+        "right": "Not worth the queue"
+      },
+      {
+        "left": "Dunking is genius",
+        "right": "Dunking is a crime"
+      },
+      {
+        "left": "Crunchy",
+        "right": "Chewy"
+      },
+      {
+        "left": "Ruined by too much salt",
+        "right": "Needs more salt"
+      },
+      {
+        "left": "Tastes better with butter",
+        "right": "Tastes better without"
+      },
+      {
+        "left": "Takeaway classic",
+        "right": "Home-cooked classic"
+      },
+      {
+        "left": "A proper sandwich",
+        "right": "Not a sandwich"
+      },
+      {
+        "left": "Better the next day",
+        "right": "Best fresh"
+      },
+      {
+        "left": "Served in a bowl",
+        "right": "Served on a plate"
+      },
+      {
+        "left": "Sunday roast",
+        "right": "Friday takeaway"
+      },
+      {
+        "left": "Burnt toast is fine",
+        "right": "Burnt toast is a disaster"
+      },
+      {
+        "left": "Cereal for dinner is fine",
+        "right": "Cereal for dinner is sad"
+      },
+      {
+        "left": "Cooked rare",
+        "right": "Cooked well done"
+      },
+      {
+        "left": "Salty snack",
+        "right": "Sweet snack"
+      },
+      {
+        "left": "The last slice is mine",
+        "right": "The last slice is shared"
+      },
+      {
+        "left": "Hot sauce on everything",
+        "right": "Hot sauce on nothing"
+      },
+      {
+        "left": "Pie with a fork",
+        "right": "Pie in the hand"
+      },
+      {
+        "left": "Gravy on the side",
+        "right": "Gravy on everything"
+      },
+      {
+        "left": "Worth cooking from scratch",
+        "right": "Fine from a packet"
+      },
+      {
+        "left": "A picnic favourite",
+        "right": "A party favourite"
+      },
+      {
+        "left": "Deserves a medal",
+        "right": "Deserves a warning"
+      },
+      {
+        "left": "Best ice cream flavour",
+        "right": "Worst ice cream flavour"
+      },
+      {
+        "left": "Best cuppa",
+        "right": "Worst cuppa"
+      },
+      {
+        "left": "Eat the crust first",
+        "right": "Leave the crust"
+      },
+      {
+        "left": "Tastes best at midnight",
+        "right": "Tastes best at noon"
+      },
+      {
+        "left": "Great at a barbecue",
+        "right": "Great at a fancy dinner"
+      },
+      {
+        "left": "Tinned and proud",
+        "right": "Fresh or nothing"
+      },
+      {
+        "left": "A stolen chip is forgivable",
+        "right": "A stolen chip is war"
+      },
+      {
+        "left": "Underrated vegetable",
+        "right": "Overrated vegetable"
+      },
+      {
+        "left": "Better with a sauce",
+        "right": "Better plain"
+      },
+      {
+        "left": "Lunchbox hero",
+        "right": "Lunchbox villain"
+      },
+      {
+        "left": "Dessert first",
+        "right": "Dessert last"
+      },
+      {
+        "left": "The best bit of a cooked breakfast",
+        "right": "The worst bit of a cooked breakfast"
+      },
+      {
+        "left": "Cheese: too much",
+        "right": "Cheese: never enough"
+      },
+      {
+        "left": "Leftovers are a treat",
+        "right": "Leftovers are a punishment"
+      },
+      {
+        "left": "Great for sharing",
+        "right": "Not sharing this"
+      },
+      {
+        "left": "Worth burning your mouth for",
+        "right": "Wait until it cools"
+      }
+    ]
+  }
+}

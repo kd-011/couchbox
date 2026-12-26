@@ -1,0 +1,58 @@
+{
+  "id": "lounge-room",
+  "title": "Lounge Room",
+  "emoji": "🛋️",
+  "blurb": "Couch, cushions and the TV: forfeits you can do without standing up much.",
+  "tags": [
+    "couch"
+  ],
+  "order": 10,
+  "content": {
+    "small": [
+      "Narrate the next card like a sports commentator.",
+      "Swap your seat with the person furthest from you.",
+      "Hold a cushion over your head until the next flip.",
+      "Mute yourself: no talking until the next card lands.",
+      "Do your best impression of the TV host's voice.",
+      "Pat your head and rub your tummy until the next flip.",
+      "Give the nearest person a sincere compliment.",
+      "Sit on the floor until the next card.",
+      "Say everything in a whisper for one card.",
+      "Fluff every cushion within reach, loudly and with pride.",
+      "Pull a face and hold it for ten seconds.",
+      "Name a film for every player in the room, one each.",
+      "Wave at the TV like it is a crowd of fans.",
+      "Do a drumroll on your knees for the next flip."
+    ],
+    "medium": [
+      "Re-enact the last scene you watched on TV, all the parts.",
+      "Build a cushion fort around yourself and stay in it for one card.",
+      "Do a slow motion replay of your own bust.",
+      "Rate every player's outfit out of ten, with reasons.",
+      "Hold a conversation with a cushion for thirty seconds.",
+      "Give a guided meditation to the room, in a calm voice, for half a minute.",
+      "Pitch your life as a television series, with a title.",
+      "Sit like a statue until the next flip, no matter what.",
+      "Do a dramatic remote control unboxing with an empty hand.",
+      "Describe the room as if you were a tour guide in a museum.",
+      "Let someone arrange your hair however they like.",
+      "Argue passionately that the couch is the best invention ever.",
+      "Lead the room in three jumping jacks and a cheer."
+    ],
+    "big": [
+      "Do a full soap opera scene alone, playing every part, including a cliffhanger.",
+      "Host a mock awards show: hand out a trophy to every player with a speech.",
+      "Perform an interpretive dance of the whole evening so far.",
+      "Do a thirty second weather forecast about the mood of the room.",
+      "Teach the room a made up dance and make everyone learn it.",
+      "Do your best movie trailer voice over for the next five minutes of play.",
+      "Sing the theme tune of any show, with all the actions.",
+      "Be the room's butler until the next big bust, serving drinks of water.",
+      "Give a eulogy for the card that just killed your streak.",
+      "Do a stand up routine about the couch you are sitting on.",
+      "Perform a dramatic slow motion chase scene across the lounge room.",
+      "Give each player a made up title and a one line introduction, like a royal court.",
+      "Stay in character as a dramatic film star until the next big bust."
+    ]
+  }
+}

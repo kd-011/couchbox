@@ -1,6 +1,6 @@
 // Never Have I Ever: one prompt per round, everyone secretly declares "I
 // have" or "I haven't", then the room finds out who has.
-// Phases: prompt -> reveal -> (next) prompt ... -> final -> (playAgain) prompt
+// Phases: prompt -> reveal -> (next) prompt ... -> final. Deadly adds dare rounds.
 import {
   pick, fail, addScore, leaderboard, SHOT_SIPS,
   sip, shot, isDeadly, deadlyMoment, deadlyCard, stat, gameOver,
@@ -28,7 +28,7 @@ export const meta = {
   variants: {
     standard: 'Say "I have" to a prompt and score a confession point. See who’s lived the wildest.',
     drinking: 'Everyone who says "I have" drinks 1.',
-    deadly: 'Be the only one who has: lonely confession, take a shot.',
+    deadly: 'The only one who has takes a shot. Dare rounds hand a dare to someone who has.',
   },
   options: [
     { key: 'rounds', label: 'Rounds', type: 'stepper', min: 5, max: 30, step: 1, default: 12, suffix: ' rounds' },
@@ -66,6 +66,19 @@ function pool(state, ctx) {
   return spicy.length ? [...main, ...spicy] : main;
 }
 
+// Deadly only, never the first round and never twice running: a prompt from the
+// dare pool, with its dare held back until the reveal.
+const DARE_ODDS = 0.3;
+
+function pickDare(state, ctx) {
+  const dares = ctx.content.deadly || [];
+  if (!dares.length || !isDeadly(state) || state.round < 2 || state.lastDare || ctx.rng() >= DARE_ODDS) return null;
+  const unused = dares.filter((d) => !state.used.includes(d.prompt));
+  const d = pick(unused.length ? unused : dares, ctx.rng);
+  state.used = [...state.used.slice(-120), d.prompt];
+  return d;
+}
+
 function pickPrompt(state, ctx) {
   const all = pool(state, ctx);
   const unused = all.filter((p) => !state.used.includes(p));
@@ -82,7 +95,11 @@ function deal(state, ctx) {
   }
   state.waiting = [];
   state.promptId += 1;
-  state.prompt = pickPrompt(state, ctx);
+  const dare = pickDare(state, ctx);
+  state.dare = dare ? dare.dare : null;
+  state.lastDare = !!dare;
+  state.prompt = dare ? dare.prompt : pickPrompt(state, ctx);
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
   state.votes = {};
   state.passHas = [];
   state.result = null;
@@ -99,10 +116,15 @@ export function init(ctx) {
     scores: {},
     promptId: 0,
     prompt: null,
+    dare: null,
+    lastDare: false,
+    prevScores: {},
     votes: {},
     passHas: [],
     result: null,
     final: null,
+    // Unique per game, so a once-only moment never mistakes this game's rounds for an earlier game's.
+    gameKey: String(ctx.now),
     mode: ctx.mode,
     variant: ctx.variant,
     options: ctx.options,
@@ -122,7 +144,7 @@ function namedShot(state, id, why, title, sub) {
   return e;
 }
 
-function revealRound(state) {
+function revealRound(state, ctx) {
   const everyone = ids(state);
   const hasIds = state.mode === 'pass'
     ? state.passHas.filter((id) => everyone.includes(id))
@@ -137,7 +159,11 @@ function revealRound(state) {
       ? namedShot(state, id, 'lonely confession', 'Lonely Confession', 'The only one who has: take a shot')
       : sip(state, id, 1, 'said "I have"'));
   }
-  state.result = { hasIds, lonely, drinks: drinks.filter(Boolean) };
+  // The dare goes to one of the people who has; the sip is theirs to dodge by doing it.
+  const dare = state.dare && isDeadly(state) && hasIds.length
+    ? { text: state.dare, targetId: hasIds[ctx ? Math.floor(ctx.rng() * hasIds.length) : 0], status: 'open' }
+    : null;
+  state.result = { hasIds, lonely, dare, drinks: drinks.filter(Boolean) };
   state.phase = 'reveal';
 }
 
@@ -146,7 +172,7 @@ function finish(state) {
   const drinks = [];
   const max = board.length ? board[0].score : 0;
   if (max > 0) for (const r of board) if (r.score === max) drinks.push(sip(state, r.id, 3, `most confessions (${max})`));
-  state.final = { board, drinks: drinks.filter(Boolean) };
+  state.final = { board, winners: max > 0 ? board.filter((r) => r.score === max).map((r) => r.id) : [], drinks: drinks.filter(Boolean) };
   state.phase = 'final';
   gameOver(state, board);
 }
@@ -161,7 +187,7 @@ export function act(state, a, ctx) {
       if (a.payload.promptId !== state.promptId) return; // stale tap, ignore quietly
       if (typeof a.payload.has !== 'boolean') return fail('Bad answer.');
       state.votes[a.from] = a.payload.has;
-      if (ids(state).every((id) => state.votes[id] !== undefined)) revealRound(state);
+      if (ids(state).every((id) => state.votes[id] !== undefined)) revealRound(state, ctx);
       return;
     }
     case 'markPass': {
@@ -179,8 +205,26 @@ export function act(state, a, ctx) {
     case 'reveal':
       if (!a.host) return fail('Only the host can do that.');
       if (state.phase !== 'prompt') return fail('Already revealed.');
-      revealRound(state);
+      revealRound(state, ctx);
       return;
+    case 'dare': {
+      const d = state.phase === 'reveal' && state.result ? state.result.dare : null;
+      if (!d) return fail('There is no dare to mark.');
+      if (d.status !== 'open') return fail('That dare is already marked.');
+      if (!a.host && a.from !== d.targetId) return fail('Only the person dared or the host can mark it.');
+      if (a.payload !== 'did' && a.payload !== 'skip') return fail('Mark it done or skipped.');
+      if (a.payload === 'did') {
+        addScore(state, d.targetId, 1);
+        stat(state, d.targetId, 'brave');
+        d.status = 'done';
+      } else {
+        stat(state, d.targetId, 'chicken');
+        d.status = 'skipped';
+        const e = sip(state, d.targetId, 2, 'skipped the dare');
+        if (e) state.result.drinks.push(e);
+      }
+      return;
+    }
     case 'next':
       if (!a.host) return fail('Only the host can do that.');
       if (state.phase !== 'reveal') return fail('Reveal this round first.');
@@ -194,6 +238,8 @@ export function act(state, a, ctx) {
       if (state.phase !== 'final') return fail('The game is still going.');
       state.scores = {};
       state.round = 1;
+      state.lastDare = false;
+      state.gameKey = String(ctx.now);
       deal(state, ctx);
       return;
     default:
@@ -205,13 +251,14 @@ export function addPlayer(state, player) {
   if (!inGame(state, player.id) && !state.waiting.includes(player.id)) state.waiting.push(player.id);
 }
 
-export function removePlayer(state, id) {
+export function removePlayer(state, id, ctx) {
   state.players = state.players.filter((p) => p.id !== id);
   state.waiting = state.waiting.filter((x) => x !== id);
   delete state.votes[id];
   state.passHas = state.passHas.filter((x) => x !== id);
+  if (state.result && state.result.dare && state.result.dare.targetId === id && state.result.dare.status === 'open') state.result.dare = null;
   if (state.phase === 'prompt' && state.mode === 'room' && state.players.length && ids(state).every((x) => state.votes[x] !== undefined)) {
-    revealRound(state);
+    revealRound(state, ctx);
   }
   if (state.players.length < meta.minPlayers && state.phase !== 'final') finish(state);
 }
@@ -225,9 +272,12 @@ function common(state) {
     waiting: state.waiting,
     prompt: state.prompt,
     promptId: state.promptId,
+    gameKey: state.gameKey || '',
     answered: state.mode === 'room' ? ids(state).filter((id) => state.votes[id] !== undefined) : [],
     passHas: state.mode === 'pass' ? state.passHas : [],
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
+    dareRound: state.dare !== null && state.phase === 'prompt' && isDeadly(state),
     result: state.phase === 'reveal' ? state.result : null,
     final: state.final,
   };
@@ -250,8 +300,13 @@ export function hostActions(state) {
       return state.mode === 'pass'
         ? [{ type: 'reveal', label: 'Reveal', tone: 'primary' }]
         : [{ type: 'reveal', label: 'Reveal now', tone: 'secondary', confirm: 'Reveal before everyone has answered?' }];
-    case 'reveal':
-      return [{ type: 'next', label: state.round >= state.options.rounds ? 'See the results' : 'Next prompt', tone: 'primary' }];
+    case 'reveal': {
+      const open = state.result && state.result.dare && state.result.dare.status === 'open';
+      const next = { type: 'next', label: state.round >= state.options.rounds ? 'See the results' : 'Next prompt', tone: open ? 'secondary' : 'primary' };
+      return open
+        ? [{ type: 'dare', label: 'Did the dare', payload: 'did', tone: 'primary' }, { type: 'dare', label: 'Skipped it', payload: 'skip', tone: 'secondary' }, next]
+        : [next];
+    }
     case 'final':
       return [{ type: 'playAgain', label: 'Play again', tone: 'primary' }];
     default:
@@ -272,9 +327,13 @@ export function bot(state, playerId, ctx) {
       return { type: 'markPass', payload: { promptId: state.promptId, playerId: pick(ids(state), ctx.rng) } };
     }
     const acts = hostActions(state);
-    return acts.length ? { type: pick(acts, ctx.rng).type, payload: null } : null;
+    if (!acts.length) return null;
+    const a = pick(acts, ctx.rng);
+    return { type: a.type, payload: a.payload ?? null };
   }
   if (!inGame(state, playerId)) return null;
+  const dare = state.phase === 'reveal' && state.result ? state.result.dare : null;
+  if (dare && dare.status === 'open' && dare.targetId === playerId) return { type: 'dare', payload: ctx.rng() < 0.7 ? 'did' : 'skip' };
   if (state.phase === 'prompt' && state.mode === 'room' && state.votes[playerId] === undefined) {
     return { type: 'vote', payload: { promptId: state.promptId, has: ctx.rng() < 0.5 } };
   }

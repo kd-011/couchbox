@@ -1,0 +1,202 @@
+{
+  "id": "disco-and-dance",
+  "title": "Disco and Dance Floor",
+  "emoji": "🪩",
+  "blurb": "Four on the floor, from Studio 54 to the superclub.",
+  "tags": [
+    "genre"
+  ],
+  "order": 100,
+  "content": {
+    "songs": [
+      {
+        "title": "Stayin' Alive",
+        "artist": "Bee Gees"
+      },
+      {
+        "title": "Night Fever",
+        "artist": "Bee Gees"
+      },
+      {
+        "title": "Jive Talkin'",
+        "artist": "Bee Gees"
+      },
+      {
+        "title": "Le Freak",
+        "artist": "Chic"
+      },
+      {
+        "title": "Good Times",
+        "artist": "Chic"
+      },
+      {
+        "title": "I Will Survive",
+        "artist": "Gloria Gaynor"
+      },
+      {
+        "title": "Don't Stop 'Til You Get Enough",
+        "artist": "Michael Jackson"
+      },
+      {
+        "title": "September",
+        "artist": "Earth, Wind and Fire"
+      },
+      {
+        "title": "Boogie Wonderland",
+        "artist": "Earth, Wind and Fire"
+      },
+      {
+        "title": "Let's Groove",
+        "artist": "Earth, Wind and Fire"
+      },
+      {
+        "title": "Funkytown",
+        "artist": "Lipps Inc."
+      },
+      {
+        "title": "Last Dance",
+        "artist": "Donna Summer"
+      },
+      {
+        "title": "Hot Stuff",
+        "artist": "Donna Summer"
+      },
+      {
+        "title": "I Feel Love",
+        "artist": "Donna Summer"
+      },
+      {
+        "title": "That's the Way (I Like It)",
+        "artist": "KC and the Sunshine Band"
+      },
+      {
+        "title": "Get Down Tonight",
+        "artist": "KC and the Sunshine Band"
+      },
+      {
+        "title": "In the Navy",
+        "artist": "Village People"
+      },
+      {
+        "title": "Macho Man",
+        "artist": "Village People"
+      },
+      {
+        "title": "Disco Inferno",
+        "artist": "The Trammps"
+      },
+      {
+        "title": "Car Wash",
+        "artist": "Rose Royce"
+      },
+      {
+        "title": "Celebration",
+        "artist": "Kool and the Gang"
+      },
+      {
+        "title": "Ladies' Night",
+        "artist": "Kool and the Gang"
+      },
+      {
+        "title": "Super Freak",
+        "artist": "Rick James"
+      },
+      {
+        "title": "Groove Is in the Heart",
+        "artist": "Deee-Lite"
+      },
+      {
+        "title": "Vogue",
+        "artist": "Madonna"
+      },
+      {
+        "title": "Ride on Time",
+        "artist": "Black Box"
+      },
+      {
+        "title": "Show Me Love",
+        "artist": "Robin S."
+      },
+      {
+        "title": "Insomnia",
+        "artist": "Faithless"
+      },
+      {
+        "title": "Sandstorm",
+        "artist": "Darude"
+      },
+      {
+        "title": "Around the World",
+        "artist": "Daft Punk"
+      },
+      {
+        "title": "One More Time",
+        "artist": "Daft Punk"
+      },
+      {
+        "title": "Better Off Alone",
+        "artist": "Alice Deejay"
+      },
+      {
+        "title": "Be My Lover",
+        "artist": "La Bouche"
+      },
+      {
+        "title": "The Rhythm of the Night",
+        "artist": "Corona"
+      },
+      {
+        "title": "No Limit",
+        "artist": "2 Unlimited"
+      },
+      {
+        "title": "Pump Up the Jam",
+        "artist": "Technotronic"
+      },
+      {
+        "title": "Blue Monday",
+        "artist": "New Order"
+      },
+      {
+        "title": "Don't You Want Me",
+        "artist": "The Human League"
+      },
+      {
+        "title": "Relax",
+        "artist": "Frankie Goes to Hollywood"
+      },
+      {
+        "title": "I'm Coming Out",
+        "artist": "Diana Ross"
+      },
+      {
+        "title": "Upside Down",
+        "artist": "Diana Ross"
+      },
+      {
+        "title": "Gimme! Gimme! Gimme!",
+        "artist": "ABBA"
+      },
+      {
+        "title": "Take a Chance on Me",
+        "artist": "ABBA"
+      },
+      {
+        "title": "Lady Marmalade",
+        "artist": "Labelle"
+      },
+      {
+        "title": "Turn the Beat Around",
+        "artist": "Vicki Sue Robinson"
+      },
+      {
+        "title": "Heart of Glass",
+        "artist": "Blondie"
+      },
+      {
+        "title": "Call Me",
+        "artist": "Blondie"
+      }
+    ]
+  }
+}

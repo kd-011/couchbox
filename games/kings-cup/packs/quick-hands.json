@@ -1,0 +1,152 @@
+{
+  "id": "quick-hands",
+  "title": "Quick Hands",
+  "emoji": "⚡",
+  "blurb": "Four reaction races and a fast table. Slowest phone pays up.",
+  "tags": [
+    "races"
+  ],
+  "order": 2,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Waterfall",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "race",
+        "title": "Slap",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Slap the table"
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "race",
+        "title": "Floor",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch the floor"
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "race",
+        "title": "Heaven",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Hands in the air"
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "race",
+        "title": "Nose",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch your nose"
+      },
+      {
+        "rank": "10",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Things that beep",
+      "Things you can juggle",
+      "Animals that run fast",
+      "Sports with a ball",
+      "Things that spin",
+      "Things you can catch",
+      "Fast food items",
+      "Things with a trigger",
+      "Things that go bang",
+      "Dances",
+      "Things that bounce",
+      "Words that start with Z"
+    ],
+    "rhymes": [
+      "fast",
+      "tap",
+      "hand",
+      "speed",
+      "jump",
+      "quick",
+      "clap",
+      "beat",
+      "snap",
+      "dash",
+      "race",
+      "blink"
+    ],
+    "points": [
+      "Most likely to win a footrace",
+      "Most likely to snatch the last chip",
+      "Most likely to rage quit a game",
+      "Most likely to be quickest on the draw",
+      "Most likely to blink first",
+      "Most likely to drop their phone today",
+      "Most likely to skip the queue",
+      "Most likely to win at arm wrestling",
+      "Most likely to fall off a skateboard",
+      "Most likely to press the big red button",
+      "Most likely to grab a taxi first",
+      "Most likely to say the wrong thing quickly"
+    ],
+    "traits": [
+      "I have caught something that was falling",
+      "I have lost a race to someone I should have beaten",
+      "I have been first to the buffet",
+      "I have run for a bus and missed it",
+      "I have texted back within a second",
+      "I have hit the wrong button on purpose",
+      "I have pressed an elevator button repeatedly",
+      "I have slipped on a wet floor",
+      "I have won a staring contest",
+      "I have dropped a phone on my face",
+      "I have cut in line and got away with it",
+      "I have jumped at a shadow"
+    ]
+  }
+}

@@ -37,7 +37,9 @@ function tile(view, ui, t, canTap, i) {
   const just = t.revealed && view.lastGuess && view.lastGuess.word === t.word ? 'cw-just' : '';
   const style = `${color ? `--c:${color};` : ''}--i:${i}`;
   const tappable = canTap && !t.revealed;
-  return html`<button class="cw-tile cw-${mode} ${t.revealed ? kind : ''} ${just} ${t.word.length > 10 ? 'cw-long cw-xlong' : t.word.length > 8 ? 'cw-long' : ''}" style="${style}" data-act="guess" data-arg="${t.word}" ${tappable ? '' : 'disabled'} aria-pressed="${t.revealed}">
+  // A phone's narrow tiles shrink a long word a step; the TV keeps one size and lets it wrap.
+  const size = ui.surface === 'tv' ? '' : t.word.length > 10 ? 'cw-long cw-xlong' : t.word.length > 8 ? 'cw-long' : '';
+  return html`<button class="cw-tile cw-${mode} ${t.revealed ? kind : ''} ${just} ${size}" style="${style}" data-act="guess" data-arg="${t.word}" ${tappable ? '' : 'disabled'} aria-pressed="${t.revealed}">
     <span class="cw-word">${t.word}</span>
     ${t.color === 'bomb' ? html`<span class="cw-bomb-mark">${ui.icon('skull', 18)}</span>` : ''}
   </button>`;
@@ -156,9 +158,14 @@ function teamScores(view, ui) {
   const map = byId(view);
   if (!view.scores.length) return ui.raw('');
   const top = view.scores[0].score;
-  const rows = view.scores.map((r) => html`<li class="${r.score === top && top > 0 ? 'lead' : ''}">
+  const winner = view.phase === 'final' && view.result ? view.result.winner : null;
+  const rows = view.scores.map((r) => {
+    // A game's only point goes to its winner, so that row counts up from nothing.
+    const won = r.id === winner && r.score > 0;
+    return html`<li class="${r.score === top && top > 0 ? 'lead' : ''}">
     <span class="rank">${1 + view.scores.filter((x) => x.score > r.score).length}</span>
-    ${teamBadge(map[r.id], ui, 32)}<span class="nm">${map[r.id]?.name || 'Team'}</span><span class="pts">${r.score}</span></li>`);
+    ${teamBadge(map[r.id], ui, 32)}<span class="nm">${map[r.id]?.name || 'Team'}</span>${won ? ui.scoreDelta(1, { key: `cw-${r.id}-${r.score}` }) : ui.raw('<span></span>')}<span class="pts"${won ? ui.raw(` data-fx="count" data-fx-key="count-${ui.esc(r.id)}-${r.score - 1}-${r.score}" data-count-from="${r.score - 1}"`) : ''}>${r.score}</span></li>`;
+  });
   return html`<ol class="scores">${rows}</ol>`;
 }
 
@@ -174,10 +181,12 @@ function finalScreen(view, ui) {
   const { html } = ui;
   const r = view.result || {};
   const winner = byId(view)[r.winner];
-  return html`<div class="cw-stage cw-final">
-    ${winner ? html`<div class="winner-avs">${teamBadge(winner, ui, 72)}</div>` : ''}
-    <h2 class="cw-win" style="--c:${winner ? winner.color : 'var(--text)'}" ${winner ? html`data-fx="confetti" data-fx-key="cw-win-${r.winner}-${view.tiles.slice(0, 4).map((t) => t.word).join('-')}"` : ''}>${winner ? `${winner.name} wins` : 'No winner'}</h2>
-    ${resultWhy(view) ? html`<p class="cw-why">${resultWhy(view)}</p>` : ''}
+  const key = `cw-win-${r.winner}-${view.tiles.slice(0, 4).map((t) => t.word).join('-')}`;
+  const verdict = winner
+    ? ui.winner(winner.memberIds, { title: `${winner.name} wins`, sub: resultWhy(view), key })
+    : html`<h2 class="cw-win">No winner</h2>`;
+  return html`<div class="cw-stage cw-final" style="--c:${winner ? winner.color : 'var(--text)'}">
+    ${ui.reveal(verdict, { key: `cw-verdict-${key}`, hold: 1400, label: '?' })}
     ${ui.drinks(r.drinks)}
     ${board(view, ui)}
     ${teamScores(view, ui)}

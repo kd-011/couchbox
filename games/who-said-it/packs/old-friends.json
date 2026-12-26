@@ -1,0 +1,183 @@
+{
+  "id": "old-friends",
+  "title": "Old Friends",
+  "emoji": "🥂",
+  "blurb": "Shared history, in-jokes and the stories only this group knows.",
+  "tags": [
+    "friends",
+    "memories"
+  ],
+  "order": 60,
+  "content": {
+    "prompts": [
+      {
+        "text": "My favourite memory with this group is...",
+        "spicy": false
+      },
+      {
+        "text": "The first impression I had of someone at this table was...",
+        "spicy": false
+      },
+      {
+        "text": "The trip I would do again with this group is to...",
+        "spicy": false
+      },
+      {
+        "text": "The nickname I gave someone here is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing this group always argues about is...",
+        "spicy": false
+      },
+      {
+        "text": "The funniest thing that has ever happened to us is...",
+        "spicy": false
+      },
+      {
+        "text": "The song that makes me think of this group is...",
+        "spicy": false
+      },
+      {
+        "text": "The one thing I would never let this group forget is...",
+        "spicy": false
+      },
+      {
+        "text": "The most chaotic night we have had was when...",
+        "spicy": false
+      },
+      {
+        "text": "The in-joke I would struggle to explain to anyone else is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I admire most about someone at this table is...",
+        "spicy": false
+      },
+      {
+        "text": "The place we always end up at is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would do if I won a holiday for this group is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst idea we have ever gone along with was...",
+        "spicy": false
+      },
+      {
+        "text": "The time I felt most grateful for this group was when...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have never told this group is...",
+        "spicy": false
+      },
+      {
+        "text": "If our group had a theme song it would be...",
+        "spicy": false
+      },
+      {
+        "text": "If our group was a band, I would be the one who...",
+        "spicy": false
+      },
+      {
+        "text": "If we were in a heist movie, my role would be...",
+        "spicy": false
+      },
+      {
+        "text": "The meal we always seem to end up eating together is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I ever did with this group was...",
+        "spicy": false
+      },
+      {
+        "text": "The best advice someone here ever gave me was...",
+        "spicy": false
+      },
+      {
+        "text": "The person here who would survive longest in the wild is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing someone here does that makes me smile is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would change about our group chat is...",
+        "spicy": false
+      },
+      {
+        "text": "The photo of this group I love the most is of when...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would put in a time capsule for this group is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing that always happens when we all get together is...",
+        "spicy": false
+      },
+      {
+        "text": "If I had to describe this group in three words, they would be...",
+        "spicy": false
+      },
+      {
+        "text": "The weirdest place I have ever been with this group is...",
+        "spicy": false
+      },
+      {
+        "text": "The best party we have ever thrown was...",
+        "spicy": false
+      },
+      {
+        "text": "The silliest argument we ever had was about...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I miss most about when we first met is...",
+        "spicy": false
+      },
+      {
+        "text": "The movie we should all watch together next is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I would do if everyone here moved in together is...",
+        "spicy": false
+      },
+      {
+        "text": "The most unexpected thing I have learned about someone here is...",
+        "spicy": false
+      },
+      {
+        "text": "The wildest night I have had with this group involved...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I know about someone here that they would hate me to say is...",
+        "spicy": true
+      },
+      {
+        "text": "The most scandalous thing that has happened at one of our gatherings is...",
+        "spicy": true
+      },
+      {
+        "text": "The person here I would most likely kiss on a dare is...",
+        "spicy": true
+      },
+      {
+        "text": "The biggest secret I have kept for someone here is...",
+        "spicy": true
+      },
+      {
+        "text": "The one thing I have done behind this group's back is...",
+        "spicy": true
+      }
+    ]
+  }
+}

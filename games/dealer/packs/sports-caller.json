@@ -1,0 +1,62 @@
+{
+  "id": "sports-caller",
+  "title": "Sports Commentator",
+  "emoji": "🏟️",
+  "blurb": "A breathless voice calls every card like the final.",
+  "tags": [
+    "classic"
+  ],
+  "order": 30,
+  "content": {
+    "first": [
+      "And he calls it first time! What a strike!",
+      "Straight into the top corner! The dealer is gutted!",
+      "No hint, no hesitation. That is world class!",
+      "A first-call finish! The crowd is on its feet!",
+      "You could not script it. The dealer pays!",
+      "A clinical call from the guesser!",
+      "That is a goal in anyone's language!",
+      "The dealer never saw it coming. Neither did we!"
+    ],
+    "second": [
+      "Picks up the rebound and puts it away!",
+      "Not first time, but it is in the net!",
+      "A good second effort! The dealer's run is over!",
+      "The hint has opened the defence! Finished well!",
+      "A scrappy goal, but they all count!",
+      "Recovers brilliantly after the first miss!",
+      "That is a save for the guesser's night!",
+      "Late winner! The streak is broken!"
+    ],
+    "close": [
+      "Off the post! So close, and the dealer takes the points!",
+      "Just wide! The crowd groans!",
+      "A near miss from the guesser, agonising!",
+      "Inches away. The dealer is on the board!",
+      "The keeper tipped it round the post!",
+      "A small gap, but it is the wrong side of it!",
+      "Almost. That one will haunt them.",
+      "Wide by a whisker. Hard to watch!"
+    ],
+    "wide": [
+      "That is into the stands! Row Z!",
+      "A wild swing and a long way wide!",
+      "The commentators are lost for words. Almost.",
+      "Not even on the pitch, that one!",
+      "A huge miss. The dealer is having a day!",
+      "Lost the ball and the plot!",
+      "That has not troubled the scorers, has it?",
+      "A shocker! Drink the gap!"
+    ],
+    "pass": [
+      "Three clean sheets for the dealer! Time for a substitution!",
+      "A hat trick for the dealer! Passing the armband!",
+      "Three beaten! The dealer leaves the field a hero!",
+      "The streak ends at three. Next dealer, you are up!",
+      "A perfect three! The deck changes hands!",
+      "Full time for this dealer. A masterclass!",
+      "Three in a row. The captain's armband moves on!",
+      "A dominant spell. Now the deal switches!"
+    ]
+  }
+}

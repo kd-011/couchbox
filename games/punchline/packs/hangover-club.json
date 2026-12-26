@@ -1,0 +1,193 @@
+{
+  "id": "hangover-club",
+  "title": "Hangover Club",
+  "emoji": "🥴",
+  "blurb": "The morning after, and every lie you told yourself.",
+  "tags": [
+    "drinking",
+    "morning"
+  ],
+  "order": 70,
+  "content": {
+    "prompts": [
+      {
+        "id": "hc01",
+        "text": "The worst thing to hear when you wake up on the couch"
+      },
+      {
+        "id": "hc02",
+        "text": "A terrible name for a hangover cure"
+      },
+      {
+        "id": "hc03",
+        "text": "What your head says at 7am"
+      },
+      {
+        "id": "hc04",
+        "text": "The worst food to attempt after a big night"
+      },
+      {
+        "id": "hc05",
+        "text": "A bad excuse for turning up late to brunch"
+      },
+      {
+        "id": "hc06",
+        "text": "What the group chat says the morning after"
+      },
+      {
+        "id": "hc07",
+        "text": "The worst thing to find in your bag after a party"
+      },
+      {
+        "id": "hc08",
+        "text": "A rejected slogan for a sports drink"
+      },
+      {
+        "id": "hc09",
+        "text": "What your phone says in the morning"
+      },
+      {
+        "id": "hc10",
+        "text": "The worst person to be seated next to at brunch"
+      },
+      {
+        "id": "hc11",
+        "text": "A bad way to start a Sunday"
+      },
+      {
+        "id": "hc12",
+        "text": "What the bin man thinks as he picks up your empties"
+      },
+      {
+        "id": "hc13",
+        "text": "The worst promise to make at the bar"
+      },
+      {
+        "id": "hc14",
+        "text": "A terrible name for a greasy spoon"
+      },
+      {
+        "id": "hc15",
+        "text": "What the toast says to the eggs"
+      },
+      {
+        "id": "hc16",
+        "text": "The worst thing to say to a flatmate who is awake before you"
+      },
+      {
+        "id": "hc17",
+        "text": "A terrible way to treat a headache"
+      },
+      {
+        "id": "hc18",
+        "text": "The worst moment to realise it is still Saturday"
+      },
+      {
+        "id": "hc19",
+        "text": "What you tell your boss when you are not coming in"
+      },
+      {
+        "id": "hc20",
+        "text": "A bad name for a hair of the dog bar"
+      },
+      {
+        "id": "hc21",
+        "text": "The worst thing to hear on the radio on a Sunday morning"
+      },
+      {
+        "id": "hc22",
+        "text": "What the pigeons see outside the kebab shop"
+      },
+      {
+        "id": "hc23",
+        "text": "The worst song to wake up to"
+      },
+      {
+        "id": "hc24",
+        "text": "A rejected hangover cure from your nan"
+      },
+      {
+        "id": "hc25",
+        "text": "What the taxi driver said last night"
+      },
+      {
+        "id": "hc26",
+        "text": "The worst thing to remember at 11am"
+      },
+      {
+        "id": "hc27",
+        "text": "A terrible topic for the morning-after debrief"
+      },
+      {
+        "id": "hc28",
+        "text": "What the mirror says to you at noon"
+      },
+      {
+        "id": "hc29",
+        "text": "A bad reason to cancel on Sunday plans"
+      },
+      {
+        "id": "hc30",
+        "text": "The worst thing to order at the pub for lunch"
+      },
+      {
+        "id": "hc31",
+        "text": "What the water bottle says to the beer"
+      },
+      {
+        "id": "hc32",
+        "text": "A terrible thing to promise yourself at midnight"
+      },
+      {
+        "id": "hc33",
+        "text": "What the toast does when you cannot face it"
+      },
+      {
+        "id": "hc34",
+        "text": "The worst alarm sound"
+      },
+      {
+        "id": "hc35",
+        "text": "A rejected excuse for a sick day"
+      },
+      {
+        "id": "hc36",
+        "text": "What the kebab shop owner knows about you"
+      },
+      {
+        "id": "hc37",
+        "text": "The worst thing to see in the group photo"
+      },
+      {
+        "id": "hc38",
+        "text": "The worst place to wake up next to a stranger",
+        "spicy": true
+      },
+      {
+        "id": "hc39",
+        "text": "A drunk text you will never live down",
+        "spicy": true
+      },
+      {
+        "id": "hc40",
+        "text": "What you did in the toilet at the club that you will never discuss",
+        "spicy": true
+      },
+      {
+        "id": "hc41",
+        "text": "A terrible thing to remember at 2pm about last night",
+        "spicy": true
+      },
+      {
+        "id": "hc42",
+        "text": "Something you did that the CCTV caught",
+        "spicy": true
+      },
+      {
+        "id": "hc43",
+        "text": "The worst thing to wake up and see on your own chest",
+        "spicy": true
+      }
+    ]
+  }
+}

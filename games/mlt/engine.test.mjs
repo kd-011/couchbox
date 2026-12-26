@@ -173,3 +173,34 @@ test('a leaver completing the half-way mark starts the clock, and removing the l
   const r = rt.removePlayerFrom(engine, h.state, 'p2', h.ctx());
   assert.equal(r.phase, 'reveal');
 });
+
+/* the crown shows its count, and the moments get what they need */
+
+test('the reveal carries each player\'s vote count, so the TV can show the crown with its tally', () => {
+  const h = game({ n: 4, variant: 'standard' });
+  h.act('vote', 'p1', 'p0'); h.act('vote', 'p1', 'p2'); h.act('vote', 'p1', 'p3'); h.act('vote', 'p0', 'p1');
+  assert.deepEqual(h.tv().result.counts, { p1: 3, p0: 1 });
+  assert.deepEqual(h.tv().result.winners, ['p1']);
+});
+
+test('one phone: the group calls the crown out loud, so there is no tally to show', () => {
+  const h = game({ mode: 'pass', variant: 'standard' });
+  h.act('accuse', 'p1', null, true);
+  assert.deepEqual(h.tv().result.counts, {});
+});
+
+test('the reveal carries the scores from before the round, so gains can count up', () => {
+  const h = game({ variant: 'standard' });
+  h.crown('p0'); h.next();
+  h.crown('p0');
+  assert.deepEqual(h.tv().prevScores, { p0: 1, p1: 0, p2: 0 });
+});
+
+test('the final names the people who share the lead', () => {
+  const h = game({ variant: 'standard' });
+  h.state.options.rounds = 2;
+  h.crown('p0'); h.next();
+  h.crown('p1'); h.next();
+  assert.equal(h.tv().phase, 'final');
+  assert.deepEqual(h.tv().final.winners.sort(), ['p0', 'p1']);
+});

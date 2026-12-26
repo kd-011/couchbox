@@ -1,0 +1,186 @@
+{
+  "id": "twenty-tens",
+  "title": "The 2010s and Beyond",
+  "emoji": "🎤",
+  "blurb": "Streaming-era hits, from Adele to Olivia Rodrigo.",
+  "tags": [
+    "decade"
+  ],
+  "order": 70,
+  "content": {
+    "songs": [
+      {
+        "title": "Rolling in the Deep",
+        "artist": "Adele"
+      },
+      {
+        "title": "Someone Like You",
+        "artist": "Adele"
+      },
+      {
+        "title": "Hello",
+        "artist": "Adele"
+      },
+      {
+        "title": "Easy on Me",
+        "artist": "Adele"
+      },
+      {
+        "title": "Uptown Funk",
+        "artist": "Mark Ronson"
+      },
+      {
+        "title": "Happy",
+        "artist": "Pharrell Williams"
+      },
+      {
+        "title": "Get Lucky",
+        "artist": "Daft Punk"
+      },
+      {
+        "title": "Shake It Off",
+        "artist": "Taylor Swift"
+      },
+      {
+        "title": "Blank Space",
+        "artist": "Taylor Swift"
+      },
+      {
+        "title": "Anti-Hero",
+        "artist": "Taylor Swift"
+      },
+      {
+        "title": "Cruel Summer",
+        "artist": "Taylor Swift"
+      },
+      {
+        "title": "Shape of You",
+        "artist": "Ed Sheeran"
+      },
+      {
+        "title": "Thinking Out Loud",
+        "artist": "Ed Sheeran"
+      },
+      {
+        "title": "Bad Habits",
+        "artist": "Ed Sheeran"
+      },
+      {
+        "title": "Blinding Lights",
+        "artist": "The Weeknd"
+      },
+      {
+        "title": "Can't Stop the Feeling!",
+        "artist": "Justin Timberlake"
+      },
+      {
+        "title": "Bad Guy",
+        "artist": "Billie Eilish"
+      },
+      {
+        "title": "Levitating",
+        "artist": "Dua Lipa"
+      },
+      {
+        "title": "Don't Start Now",
+        "artist": "Dua Lipa"
+      },
+      {
+        "title": "Old Town Road",
+        "artist": "Lil Nas X"
+      },
+      {
+        "title": "Despacito",
+        "artist": "Luis Fonsi"
+      },
+      {
+        "title": "Someone You Loved",
+        "artist": "Lewis Capaldi"
+      },
+      {
+        "title": "Sunflower",
+        "artist": "Post Malone"
+      },
+      {
+        "title": "Circles",
+        "artist": "Post Malone"
+      },
+      {
+        "title": "Watermelon Sugar",
+        "artist": "Harry Styles"
+      },
+      {
+        "title": "As It Was",
+        "artist": "Harry Styles"
+      },
+      {
+        "title": "drivers license",
+        "artist": "Olivia Rodrigo"
+      },
+      {
+        "title": "good 4 u",
+        "artist": "Olivia Rodrigo"
+      },
+      {
+        "title": "Flowers",
+        "artist": "Miley Cyrus"
+      },
+      {
+        "title": "Roar",
+        "artist": "Katy Perry"
+      },
+      {
+        "title": "Firework",
+        "artist": "Katy Perry"
+      },
+      {
+        "title": "Call Me Maybe",
+        "artist": "Carly Rae Jepsen"
+      },
+      {
+        "title": "Gangnam Style",
+        "artist": "Psy"
+      },
+      {
+        "title": "Counting Stars",
+        "artist": "OneRepublic"
+      },
+      {
+        "title": "Wake Me Up",
+        "artist": "Avicii"
+      },
+      {
+        "title": "Stay With Me",
+        "artist": "Sam Smith"
+      },
+      {
+        "title": "Thrift Shop",
+        "artist": "Macklemore"
+      },
+      {
+        "title": "Royals",
+        "artist": "Lorde"
+      },
+      {
+        "title": "Shallow",
+        "artist": "Lady Gaga"
+      },
+      {
+        "title": "Havana",
+        "artist": "Camila Cabello"
+      },
+      {
+        "title": "Believer",
+        "artist": "Imagine Dragons"
+      },
+      {
+        "title": "Radioactive",
+        "artist": "Imagine Dragons"
+      },
+      {
+        "title": "Espresso",
+        "artist": "Sabrina Carpenter"
+      }
+    ]
+  }
+}

@@ -35,6 +35,7 @@ export async function pass({ page, variant, h }) {
   }
   if (variant === 'deadly') await h.expectMoment(page, /Shot Roulette/i, 'deadly-takeover');
   await page.locator('.fo-result').waitFor();
+  await page.waitForTimeout(4800); // lies, then the truth under the cover
   await h.shot(page, 'result');
   if (variant !== 'standard' && !(await page.locator('.drink').count())) throw new Error('no drink prompts in the result');
   if (variant === 'deadly' && !(await page.locator('.drink-shot').count())) throw new Error('no shot in the Deadly result');
@@ -87,6 +88,7 @@ export async function room({ players, host, tv, variant, h }) {
   }
   for (const p of players) await p.locator('.fo-result').waitFor();
   await tv.locator('.fo-result').waitFor();
+  await players[0].waitForTimeout(4800);
   await h.shot(players[0], 'result');
   await tv.locator('.moment').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
   await h.shot(tv, 'tv-result');

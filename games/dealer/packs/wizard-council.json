@@ -1,0 +1,62 @@
+{
+  "id": "wizard-council",
+  "title": "Wizard Council",
+  "emoji": "🧙",
+  "blurb": "An ancient voice announces every card like a prophecy.",
+  "tags": [
+    "silly"
+  ],
+  "order": 80,
+  "content": {
+    "first": [
+      "The runes were read true! The dealer pays the price!",
+      "A prophecy fulfilled on the first casting!",
+      "No hint, no spell, only wisdom. The dealer drinks.",
+      "The council gasps. A first-call hit!",
+      "The guesser has the sight! The dealer groans!",
+      "A flawless incantation. The card is exposed.",
+      "The ancients nod. The dealer must pay tribute.",
+      "Written in the stars, and read on the first try."
+    ],
+    "second": [
+      "The omens were kind on the second casting.",
+      "A hint from the spirits, and the guess is true.",
+      "The council approves, with mild surprise.",
+      "The dealer's enchantment is broken.",
+      "Rough magic, but it works.",
+      "A second spell finds its mark.",
+      "The stars aligned late, but they aligned.",
+      "The guesser is spared the council's wrath."
+    ],
+    "close": [
+      "Nearly! The spell fizzles an inch from the target.",
+      "A small gap. The dealer's magic holds.",
+      "The runes flickered and went dark.",
+      "So close the candles trembled.",
+      "A near thing. The dealer claims the points.",
+      "The prophecy was a rank away.",
+      "An almost-spell. Pay the small price.",
+      "The council shakes its head, gently."
+    ],
+    "wide": [
+      "The spell has gone dreadfully wrong!",
+      "A casting so wild the owls flew away.",
+      "The council weeps. That was nowhere near.",
+      "The stars were misread entirely. Drink the gap.",
+      "A hex upon the guesser's counting!",
+      "The dealer's magic prevails by a mile.",
+      "Even the apprentices could do better.",
+      "A great miss, and the cauldron overflows."
+    ],
+    "pass": [
+      "Three spells defied! The dealer lays down the staff!",
+      "A perfect three. A new dealer takes the robes.",
+      "The council decrees: the deck passes on.",
+      "Three beaten! Let another take the cards.",
+      "The dealer's power wanes. The next one rises.",
+      "Three victories, and the ritual ends. Swap!",
+      "The deck is passed along, as the stars demand.",
+      "A fine reign of three. The robes move on."
+    ]
+  }
+}

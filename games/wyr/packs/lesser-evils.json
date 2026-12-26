@@ -1,0 +1,175 @@
+{
+  "id": "lesser-evils",
+  "title": "Lesser Evils",
+  "emoji": "😬",
+  "blurb": "Two bad options. Pick the one that hurts less, then defend it.",
+  "tags": [
+    "lesser evil",
+    "harsh"
+  ],
+  "order": 160,
+  "content": {
+    "pairs": [
+      {
+        "a": "Lose your phone for a week",
+        "b": "Lose your wallet for a month"
+      },
+      {
+        "a": "Wake up to 200 unread messages every day",
+        "b": "Never get a message again"
+      },
+      {
+        "a": "Always have a stone in your shoe",
+        "b": "Always have a wet sleeve"
+      },
+      {
+        "a": "Eat the same meal every day for a year",
+        "b": "Never eat out again"
+      },
+      {
+        "a": "Have every song stuck in your head for an hour",
+        "b": "Hear every song at the wrong speed"
+      },
+      {
+        "a": "Be stuck in traffic for an hour every day",
+        "b": "Be stuck in a queue for an hour every day"
+      },
+      {
+        "a": "Forget every name you hear",
+        "b": "Forget every face you see"
+      },
+      {
+        "a": "Have no wifi at home",
+        "b": "Have no phone signal at home"
+      },
+      {
+        "a": "Only be able to whisper",
+        "b": "Only be able to shout"
+      },
+      {
+        "a": "Sneeze every time you tell the truth",
+        "b": "Hiccup every time you tell a lie"
+      },
+      {
+        "a": "Always arrive an hour late",
+        "b": "Always arrive an hour early and wait outside"
+      },
+      {
+        "a": "Never sleep in again",
+        "b": "Never get a day off again"
+      },
+      {
+        "a": "Wear wet socks for a whole day",
+        "b": "Wear shoes a size too small for a week"
+      },
+      {
+        "a": "Have a loud phone alarm go off in every quiet place",
+        "b": "Have your stomach growl in every quiet place"
+      },
+      {
+        "a": "Get a paper cut on every finger",
+        "b": "Stub your toe once a day for a month"
+      },
+      {
+        "a": "Spend a week with no hot water",
+        "b": "Spend a week with no lights after dark"
+      },
+      {
+        "a": "Have to ask permission for everything you buy",
+        "b": "Have to announce everything you buy"
+      },
+      {
+        "a": "Lose one sock from every pair you own",
+        "b": "Lose one shoe from every pair you own"
+      },
+      {
+        "a": "Be unable to find anything you put down",
+        "b": "Be unable to remember where you parked"
+      },
+      {
+        "a": "Have your autocorrect change one word in every message",
+        "b": "Have your screen crack every month"
+      },
+      {
+        "a": "Always be the one who has to speak first",
+        "b": "Always be the one who has to say goodbye last"
+      },
+      {
+        "a": "Live next door to a drummer",
+        "b": "Live next door to a leaf blower"
+      },
+      {
+        "a": "Listen to your own voice recording every day",
+        "b": "Watch a video of yourself dancing every day"
+      },
+      {
+        "a": "Pay double for every coffee",
+        "b": "Wait twice as long for every coffee"
+      },
+      {
+        "a": "Only have cold showers",
+        "b": "Only have showers that last one minute"
+      },
+      {
+        "a": "Burn the toast every morning",
+        "b": "Overcook the pasta every night"
+      },
+      {
+        "a": "Be the one to carry all the shopping home",
+        "b": "Be the one to cook for twenty people"
+      },
+      {
+        "a": "Lose your keys on the way out every day",
+        "b": "Lose your charger every time you need it"
+      },
+      {
+        "a": "Always lose the TV remote",
+        "b": "Always lose the lid for the thing you are holding"
+      },
+      {
+        "a": "Have a squeaky shoe for a week",
+        "b": "Have a squeaky chair for a month"
+      },
+      {
+        "a": "Spend your birthday at work",
+        "b": "Spend your holidays at home alone"
+      },
+      {
+        "a": "Get stuck in the slowest checkout line every time",
+        "b": "Get every green light turn red as you arrive"
+      },
+      {
+        "a": "Have every email start with reply all",
+        "b": "Have every phone call begin on speaker"
+      },
+      {
+        "a": "Never find the end of the sticky tape",
+        "b": "Never find the end of the roll of bags"
+      },
+      {
+        "a": "Be handed the most awkward seat at every table",
+        "b": "Be handed the most awkward job at every event"
+      },
+      {
+        "a": "Have to sing every time you order food",
+        "b": "Have to dance every time you pay"
+      },
+      {
+        "a": "Trip on every step you climb",
+        "b": "Walk into every door you open"
+      },
+      {
+        "a": "Always say the wrong name when you meet someone",
+        "b": "Always forget your own name when asked"
+      },
+      {
+        "a": "Only be able to speak in questions",
+        "b": "Only be able to speak in the past tense"
+      },
+      {
+        "a": "Have a text you regret read aloud to a room",
+        "b": "Have a photo you regret shown to a room"
+      }
+    ]
+  }
+}

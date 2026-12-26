@@ -224,5 +224,111 @@
     "flirted with someone purely to see if I still could",
     "told a friend a version of a hookup story that wasn't quite true",
     "sent a message and immediately wished I could unsend it, for reasons I'd rather not explain"
+  ],
+  "deadly": [
+    {
+      "prompt": "laughed at a funeral or a wedding and got told off",
+      "dare": "Hold the most serious face you own for 20 seconds while the room tries to crack you."
+    },
+    {
+      "prompt": "pretended to be on the phone to dodge someone",
+      "dare": "Fake a phone call to a famous person and keep it going for 30 seconds."
+    },
+    {
+      "prompt": "sung loudly in public and thought nobody noticed",
+      "dare": "Sing one chorus of any song, as loudly as you did in public."
+    },
+    {
+      "prompt": "waved back at someone who was waving at somebody else",
+      "dare": "Wave at everyone in the room, one at a time, with a different greeting each."
+    },
+    {
+      "prompt": "walked into a glass door or a very clean window",
+      "dare": "Mime walking into a glass door in slow motion, with the sound effects."
+    },
+    {
+      "prompt": "called a teacher or a boss mum or dad",
+      "dare": "Call the person on your left Mum or Dad until the next prompt."
+    },
+    {
+      "prompt": "told a lie so long I forgot what the truth was",
+      "dare": "Tell two truths and a lie about yourself. The room finds the lie."
+    },
+    {
+      "prompt": "cried at an advert",
+      "dare": "Give your most dramatic fake cry to the room for 15 seconds."
+    },
+    {
+      "prompt": "eaten food off the floor in front of other people",
+      "dare": "Review your last meal like a food critic, 20 seconds, straight face."
+    },
+    {
+      "prompt": "gone way too far back on an old friend's profile",
+      "dare": "Do a live news report on what the person on your right got up to last weekend. Make it up."
+    },
+    {
+      "prompt": "locked myself out of my own house",
+      "dare": "Narrate how you would break into your own house, like a heist movie trailer."
+    },
+    {
+      "prompt": "pretended to know a song everyone else knew",
+      "dare": "Hum a song and let the room name it within 30 seconds. Humming only."
+    },
+    {
+      "prompt": "danced alone in the kitchen when nobody was home",
+      "dare": "Do that dance for 15 seconds, exactly as it happens in the kitchen."
+    },
+    {
+      "prompt": "said you too when a waiter said enjoy your meal",
+      "dare": "Reply you too to everything anyone says to you until the next prompt."
+    },
+    {
+      "prompt": "fallen asleep somewhere I really shouldn't have",
+      "dare": "Act out falling asleep in the most unlikely place you can think of."
+    },
+    {
+      "prompt": "sent a message to the one person it was about",
+      "dare": "Read out a one-line apology to the person on your left, as if you had just sent it by mistake."
+    },
+    {
+      "prompt": "read the last page of a book first",
+      "dare": "Tell the plot of a film backwards, ending first. The room guesses the film."
+    },
+    {
+      "prompt": "dropped my phone on my own face in bed",
+      "dare": "Lie back and act it out in slow motion, groan included."
+    },
+    {
+      "prompt": "lost a game and blamed the controller",
+      "dare": "Give a two-line apology speech to an imaginary controller."
+    },
+    {
+      "prompt": "re-gifted a present",
+      "dare": "Present the room with something you have on you, with a speech about what it means to you."
+    },
+    {
+      "prompt": "turned up on the wrong day for something",
+      "dare": "Do a 30 second impression of the most confused person at a party."
+    },
+    {
+      "prompt": "talked to myself in the mirror",
+      "dare": "Give the room a half-time pep talk, like a coach down by ten."
+    },
+    {
+      "prompt": "hit reply all by mistake",
+      "dare": "Announce something to the room in your best official email voice."
+    },
+    {
+      "prompt": "laughed at a joke I did not understand",
+      "dare": "Tell the room the worst joke you know and laugh the hardest at it yourself."
+    },
+    {
+      "prompt": "finished the last of something and put the empty box back",
+      "dare": "Give a tearful apology to the room for what you have done."
+    },
+    {
+      "prompt": "blamed the dog for something I did",
+      "dare": "Answer the next question you are asked in animal noises only."
+    }
   ]
 }

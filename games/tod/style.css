@@ -83,3 +83,11 @@
 .tv-surface .tod-headline { font-size: 6vw; }
 .tv-surface .tod-was { font-size: 1.6vw; max-width: 50vw; }
 .tv-surface .tod-next { font-size: 1.4vw; }
+
+/* the beat before the card: 2, 1 over the cover, then it lifts */
+.tod-drama { position: relative; width: 100%; max-width: 460px; margin-inline: auto; }
+.tod-drama .tod-card { animation: none; }
+.tv-surface .tod-drama { max-width: 58vw; }
+.tod-drama-count { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.tod-drama-count .mt-countin b { color: var(--accent-ink); }
+.tod-drama-count .mt-countin b.go { color: transparent; }

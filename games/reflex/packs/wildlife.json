@@ -1,0 +1,62 @@
+{
+  "id": "wildlife",
+  "title": "Wildlife Narrator",
+  "emoji": "🦁",
+  "blurb": "A hushed voice watching the animal kingdom of the sofa.",
+  "tags": [
+    "silly"
+  ],
+  "order": 50,
+  "content": {
+    "win": [
+      "And here, the faster of the two claims the territory.",
+      "The hunter strikes with remarkable precision.",
+      "A swift and decisive victory in the wild.",
+      "Nature favours the quick, and so does this duel.",
+      "The young challenger shows astonishing reflexes.",
+      "In the wild, hesitation is fatal. Not here.",
+      "A masterful display of instinct over thought.",
+      "And so the pecking order shifts, ever so slightly."
+    ],
+    "photo": [
+      "Two predators, one signal, and a heartbeat between them.",
+      "Remarkably, they struck almost at once.",
+      "The margin is slimmer than a gazelle at dusk.",
+      "A rare and wonderful close contest.",
+      "Both creatures reacted. One a little sooner.",
+      "The elders watch in stunned silence.",
+      "It came down to a fraction of a second. Extraordinary.",
+      "Nature rarely shows a finish this close."
+    ],
+    "foul": [
+      "Overcome by instinct, it lunged far too soon.",
+      "The impatient one strikes at nothing at all.",
+      "A rookie mistake, and the herd looks on.",
+      "Eagerness, as ever, is the downfall of the young.",
+      "It pounced before the prey had even appeared.",
+      "A moment of weakness, and the moment is lost.",
+      "The signal had not been given. It acted anyway.",
+      "Patience in the wild means survival."
+    ],
+    "slow": [
+      "Both creatures stared into the middle distance.",
+      "A moment of quiet. Neither stirs.",
+      "The opportunity passes, as such things do.",
+      "They seem to have forgotten why they came.",
+      "In the wild, this is called a missed meal.",
+      "Neither reacts. The savannah is unimpressed.",
+      "Even the vultures lose interest.",
+      "A rare day when nothing happens at all."
+    ],
+    "crown": [
+      "The alpha has been decided. The pride bows.",
+      "A new ruler of the savannah emerges at last.",
+      "Having outlasted all, it rests atop the hill.",
+      "The great contest is over. A true champion stands.",
+      "Rarely do we see such dominance in one season.",
+      "The pack falls in line behind the new leader.",
+      "And so the cycle of life begins anew.",
+      "The king of the beasts is crowned once more."
+    ]
+  }
+}

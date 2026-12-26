@@ -1,0 +1,214 @@
+{
+  "id": "dating",
+  "title": "Situationship",
+  "emoji": "💘",
+  "blurb": "First dates, red flags and the unread text.",
+  "tags": [
+    "dating"
+  ],
+  "order": 120,
+  "content": {
+    "themes": [
+      {
+        "topic": "First date locations",
+        "low": "Disaster",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Text replies",
+        "low": "Dry",
+        "high": "Lovely"
+      },
+      {
+        "topic": "Red flags",
+        "low": "Mild",
+        "high": "Run"
+      },
+      {
+        "topic": "Green flags",
+        "low": "Meh",
+        "high": "Marry them"
+      },
+      {
+        "topic": "Gifts for a first date",
+        "low": "Weird",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Dating app bios",
+        "low": "Cringe",
+        "high": "Irresistible"
+      },
+      {
+        "topic": "Date outfits",
+        "low": "Try hard",
+        "high": "Effortless"
+      },
+      {
+        "topic": "Date night meals",
+        "low": "Awkward",
+        "high": "Romantic"
+      },
+      {
+        "topic": "Compliments",
+        "low": "Cheesy",
+        "high": "Heartfelt"
+      },
+      {
+        "topic": "Things to say on a first date",
+        "low": "Mortifying",
+        "high": "Charming"
+      },
+      {
+        "topic": "Ways to say goodnight",
+        "low": "Awkward",
+        "high": "Smooth"
+      },
+      {
+        "topic": "Flirting moves",
+        "low": "Cringe",
+        "high": "Smooth"
+      },
+      {
+        "topic": "Surprise dates",
+        "low": "Disaster",
+        "high": "Dream"
+      },
+      {
+        "topic": "Dating rules",
+        "low": "Tyranny",
+        "high": "Fair"
+      },
+      {
+        "topic": "Couple names",
+        "low": "Cringe",
+        "high": "Iconic"
+      },
+      {
+        "topic": "Meeting the parents",
+        "low": "Terrifying",
+        "high": "Easy"
+      },
+      {
+        "topic": "Love songs",
+        "low": "Cheesy",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Ways to break up",
+        "low": "Cruel",
+        "high": "Kind"
+      },
+      {
+        "topic": "Relationship milestones",
+        "low": "Early",
+        "high": "On time"
+      },
+      {
+        "topic": "Anniversary gifts",
+        "low": "Wrong",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Couples habits",
+        "low": "Annoying",
+        "high": "Adorable"
+      },
+      {
+        "topic": "Cute nicknames",
+        "low": "Awful",
+        "high": "Sweet"
+      },
+      {
+        "topic": "Date night activities",
+        "low": "Dull",
+        "high": "Magical"
+      },
+      {
+        "topic": "Relationship advice",
+        "low": "Awful",
+        "high": "Wise"
+      },
+      {
+        "topic": "Proposal ideas",
+        "low": "Cringe",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Wedding venues",
+        "low": "Tacky",
+        "high": "Dream"
+      },
+      {
+        "topic": "Honeymoon plans",
+        "low": "Dull",
+        "high": "Dream"
+      },
+      {
+        "topic": "Flowers",
+        "low": "Wilting",
+        "high": "Fresh"
+      },
+      {
+        "topic": "Couples photos",
+        "low": "Awkward",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Love letters",
+        "low": "Dull",
+        "high": "Poetry"
+      },
+      {
+        "topic": "Ghosting reasons",
+        "low": "Fair",
+        "high": "Cruel"
+      },
+      {
+        "topic": "Texts at midnight",
+        "low": "Welcome",
+        "high": "Alarming"
+      },
+      {
+        "topic": "Double dates",
+        "low": "Painful",
+        "high": "Fun"
+      },
+      {
+        "topic": "Couples quarrels",
+        "low": "Silly",
+        "high": "Epic"
+      },
+      {
+        "topic": "Dating disasters",
+        "low": "Funny",
+        "high": "Dreadful"
+      },
+      {
+        "topic": "Valentine's gifts",
+        "low": "Lazy",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Third wheel moments",
+        "low": "Mild",
+        "high": "Painful"
+      },
+      {
+        "topic": "Ex encounters",
+        "low": "Brief",
+        "high": "Terrible"
+      },
+      {
+        "topic": "Romantic gestures",
+        "low": "Weak",
+        "high": "Epic"
+      },
+      {
+        "topic": "Dance floor couples",
+        "low": "Awkward",
+        "high": "Smooth"
+      }
+    ]
+  }
+}

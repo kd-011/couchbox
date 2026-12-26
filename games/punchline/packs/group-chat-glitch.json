@@ -1,0 +1,175 @@
+{
+  "id": "group-chat-glitch",
+  "title": "Group Chat Glitch",
+  "emoji": "📱",
+  "blurb": "Autocorrect, screen time and the wrong recipient.",
+  "tags": [
+    "tech",
+    "phones"
+  ],
+  "order": 110,
+  "content": {
+    "prompts": [
+      {
+        "id": "gc01",
+        "text": "The worst autocorrect fail to send to your boss"
+      },
+      {
+        "id": "gc02",
+        "text": "A terrible name for a smart fridge"
+      },
+      {
+        "id": "gc03",
+        "text": "What your phone says about your screen time"
+      },
+      {
+        "id": "gc04",
+        "text": "The worst thing to post at 3am"
+      },
+      {
+        "id": "gc05",
+        "text": "A rejected app idea"
+      },
+      {
+        "id": "gc06",
+        "text": "The worst thing to see on your phone in front of your mother"
+      },
+      {
+        "id": "gc07",
+        "text": "What the smart speaker is really listening for"
+      },
+      {
+        "id": "gc08",
+        "text": "A terrible password"
+      },
+      {
+        "id": "gc09",
+        "text": "The worst thing to say on a video call when you think you are muted"
+      },
+      {
+        "id": "gc10",
+        "text": "What the group chat is called when everyone is angry at one person"
+      },
+      {
+        "id": "gc11",
+        "text": "A bad emoji to send in a work chat"
+      },
+      {
+        "id": "gc12",
+        "text": "The worst notification to get during a date"
+      },
+      {
+        "id": "gc13",
+        "text": "Something to put on a very honest dating profile"
+      },
+      {
+        "id": "gc14",
+        "text": "What the browser history says about your week"
+      },
+      {
+        "id": "gc15",
+        "text": "The worst name for a podcast"
+      },
+      {
+        "id": "gc16",
+        "text": "A rejected tech startup slogan"
+      },
+      {
+        "id": "gc17",
+        "text": "The worst thing to say to tech support"
+      },
+      {
+        "id": "gc18",
+        "text": "A terrible username for your first email address"
+      },
+      {
+        "id": "gc19",
+        "text": "What the cloud really stores"
+      },
+      {
+        "id": "gc20",
+        "text": "The worst time for your phone to die"
+      },
+      {
+        "id": "gc21",
+        "text": "A bad name for a smartwatch"
+      },
+      {
+        "id": "gc22",
+        "text": "What your last text to your ex really meant"
+      },
+      {
+        "id": "gc23",
+        "text": "The worst filter to use in a job interview video call"
+      },
+      {
+        "id": "gc24",
+        "text": "Something not to share in the family group chat"
+      },
+      {
+        "id": "gc25",
+        "text": "A rejected feature for a new phone"
+      },
+      {
+        "id": "gc26",
+        "text": "What the robot vacuum is thinking"
+      },
+      {
+        "id": "gc27",
+        "text": "The worst name for a social media influencer"
+      },
+      {
+        "id": "gc28",
+        "text": "A terrible app to put on your home screen"
+      },
+      {
+        "id": "gc29",
+        "text": "What the algorithm thinks you want to watch"
+      },
+      {
+        "id": "gc30",
+        "text": "The worst thing to hear from the Wi-Fi router"
+      },
+      {
+        "id": "gc31",
+        "text": "A bad idea for a viral video"
+      },
+      {
+        "id": "gc32",
+        "text": "The worst thing to screenshot"
+      },
+      {
+        "id": "gc33",
+        "text": "What the typing bubble does to your anxiety"
+      },
+      {
+        "id": "gc34",
+        "text": "A terrible ringtone for a funeral"
+      },
+      {
+        "id": "gc35",
+        "text": "The worst thing to like by accident"
+      },
+      {
+        "id": "gc36",
+        "text": "A rejected name for a search engine"
+      },
+      {
+        "id": "gc37",
+        "text": "What your battery percentage says about your life"
+      },
+      {
+        "id": "gc38",
+        "text": "The worst response to a read receipt"
+      },
+      {
+        "id": "gc39",
+        "text": "A bad time to get an update notification"
+      },
+      {
+        "id": "gc40",
+        "text": "Something you should never say to a voice assistant"
+      }
+    ]
+  }
+}

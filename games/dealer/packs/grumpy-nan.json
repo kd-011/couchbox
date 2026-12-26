@@ -1,0 +1,62 @@
+{
+  "id": "grumpy-nan",
+  "title": "Grumpy Nan",
+  "emoji": "🧶",
+  "blurb": "Unimpressed commentary from the comfy chair.",
+  "tags": [
+    "silly"
+  ],
+  "order": 50,
+  "content": {
+    "first": [
+      "Well, look at you. First go. Dealer, drink up.",
+      "In my day we had to work for it. Lucky you.",
+      "Hm. First call. Don't let it go to your head.",
+      "The dealer should have chosen a better card.",
+      "Right first time. Suspicious, that is.",
+      "Don't gloat, dear. It's unbecoming.",
+      "Well I never. Dealer, have a sip and a sit.",
+      "That's what I call a lucky guess. Drink, dealer."
+    ],
+    "second": [
+      "Got there, did you? Took your time.",
+      "A hint helped, didn't it? Hm.",
+      "Right at last. Don't expect a biscuit.",
+      "Second go. Back in my day, we needed no hints.",
+      "Well done, dear. The dealer's streak is over.",
+      "Good enough, I suppose.",
+      "You got there. Slowly, but you got there.",
+      "A second chance, and you used it. Fair enough."
+    ],
+    "close": [
+      "Nearly. Nearly is for people who gave up.",
+      "So close, dear. Not close enough, mind.",
+      "Hm. A little more thought next time.",
+      "Almost doesn't count. Dealer gets the points.",
+      "Tut tut. Within a hair's breadth, and still wrong.",
+      "A near miss. I've had worse at bingo.",
+      "That's a shame. Drink your little sip.",
+      "So near. Your knitting would have been tidier."
+    ],
+    "wide": [
+      "Oh, for goodness' sake. That was nowhere near.",
+      "Honestly. What were you thinking, dear?",
+      "A big miss. Use the board, it's right there.",
+      "That guess wanted its head read.",
+      "Well that was a waste of a go.",
+      "Drink up, and think next time.",
+      "I've seen better guesses from the cat.",
+      "Disappointing. Truly. Have some water after."
+    ],
+    "pass": [
+      "Three in a row, dealer. Pleased with yourself, are you?",
+      "That's enough dealing for you. Pass it on.",
+      "Three beaten. Let someone else have a turn, dear.",
+      "A fine run. Now share the deck, please.",
+      "Three down. Next dealer, don't make a mess.",
+      "Don't be greedy. Hand over the cards.",
+      "Well done, dear. Now give someone else a go.",
+      "Three is plenty. Pass them along."
+    ]
+  }
+}

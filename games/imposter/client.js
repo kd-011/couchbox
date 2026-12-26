@@ -58,7 +58,20 @@ function peek(view, ui) {
   </button>`;
 }
 
-function outcome(view, ui) {
+// Who goes first: "You" on their own phone, the name everywhere else.
+function firstLine(view, ui) {
+  const { html } = ui;
+  const me = ui.surface === 'player' && view.me === view.firstSpeaker;
+  return html`<p class="lead-line big">${ui.avatar(view.firstSpeaker, 44)} <span>${me ? html`<b>You</b> go first` : html`<b>${ui.name(view.firstSpeaker)}</b> goes first`}</span></p>`;
+}
+
+function winnerMoment(view, ui) {
+  const top = view.scores.length ? view.scores[0].score : 0;
+  if (!view.over || !top) return '';
+  return ui.winner(view.scores.filter((r) => r.score === top).map((r) => r.id), { sub: ui.plural(top, 'point'), key: `imp-over-${view.round}-${view.scores[0].id}` });
+}
+
+function outcome(view, ui, { board = true } = {}) {
   const { html } = ui;
   const r = view.result;
   const many = r.imposters.length > 1;
@@ -68,18 +81,19 @@ function outcome(view, ui) {
     ? `${ui.name(r.accused)} was ${many ? 'an' : 'the'} imposter.`
     : r.accused ? `${ui.name(r.accused)} was innocent. ${names} got away with it.` : `${names} got away with it.`;
   const votes = Object.entries(r.votes || {});
-  // The platform throws confetti at game over; a caught imposter mid-game is ours.
-  const fx = r.crewWin && !view.over ? fxKey('caught', view.round, r.word, r.accused) : '';
-  return html`<div class="imp-result ${r.crewWin ? 'win' : 'lose'}">
-    <h2 class="imp-headline" ${fx ? ui.raw(`data-fx="confetti" data-fx-key="${fx}"`) : ''}>${headline}</h2>
+  // The verdict and the word sit under the shared cover, so nobody reads it early.
+  const verdict = html`<h2 class="imp-headline">${headline}</h2>
     <p class="imp-sub">${sub}</p>
     <div class="imp-reveal">
       <div class="imp-reveal-word"><span>The word</span><strong>${r.word}</strong></div>
       <div class="imp-reveal-who"><span>Imposter${many ? 's' : ''}</span><strong class="imp-who">${r.imposters.map((id) => html`<span>${ui.avatar(id, 44)} ${ui.name(id)}</span>`)}</strong></div>
-    </div>
+    </div>`;
+  return html`<div class="imp-result ${r.crewWin ? 'win' : 'lose'}">
+    ${ui.reveal(verdict, { key: fxKey('verdict', view.round, r.word, r.accused), hold: 1400, label: 'Who?' })}
     ${votes.length ? html`<ul class="imp-votes">${votes.map(([v, t]) => html`<li>${ui.avatar(v, 24)}<span>${ui.name(v)}</span>${ui.icon('back', 14)}<span class="${r.imposters.includes(t) ? 'hit' : 'miss'}">${ui.name(t)}</span></li>`)}</ul>` : ''}
     ${ui.drinks(r.drinks)}
-    ${view.scores ? html`<h3 class="sec">${view.over ? `Final scores after ${view.round} rounds` : `Scores after round ${view.round} of ${view.rounds}`}</h3>${ui.scores(view.scores)}` : ''}
+    ${winnerMoment(view, ui)}
+    ${board && view.scores ? html`<h3 class="sec">${view.over ? `Final scores after ${view.round} rounds` : `Scores after round ${view.round} of ${view.rounds}`}</h3>${ui.scores(view.scores, { prev: view.prevScores })}` : ''}
     ${ui.surface === 'tv' && !view.over ? html`<p class="waiting-line">Next round when the host is ready</p>` : ''}
   </div>`;
 }
@@ -112,7 +126,7 @@ export function player(view, ui) {
     case 'discuss':
       return html`<div class="imp-stage">
         ${ui.countdown(view.timer, { ring: true, size: 240 })}
-        <p class="lead-line big">${ui.avatar(view.firstSpeaker, 44)} <span><b>${ui.name(view.firstSpeaker)}</b> goes first</span></p>
+        ${firstLine(view, ui)}
         ${peek(view, ui)}
       </div>`;
     case 'vote':
@@ -135,7 +149,7 @@ export function player(view, ui) {
 
 export function tv(view, ui) {
   const { html } = ui;
-  const scores = view.scores && ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
+  const scores = view.scores && ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8, prev: view.phase === 'result' ? view.prevScores : null })}</aside>` : '';
   switch (view.phase) {
     case 'reveal':
       return html`<div class="tv-stage">
@@ -146,7 +160,7 @@ export function tv(view, ui) {
     case 'discuss':
       return html`<div class="tv-stage">
         ${ui.countdown(view.timer, { ring: true, size: ui.surface === 'tv' ? 360 : 220 })}
-        <p class="lead-line big">${ui.avatar(view.firstSpeaker, 44)} <span><b>${ui.name(view.firstSpeaker)}</b> goes first</span></p>
+        ${firstLine(view, ui)}
         <p class="tv-sub">${view.category} · one word each, round the circle</p>
       </div>${scores}`;
     case 'vote':
@@ -166,7 +180,7 @@ export function tv(view, ui) {
         ${ui.deadlyNote('Vote out the imposter and they take a shot')}
       </div>${scores}`;
     case 'result':
-      return html`<div class="tv-stage tv-result">${outcome({ ...view, scores: ui.surface === 'tv' ? null : view.scores }, ui)}</div>${scores}`;
+      return html`<div class="tv-stage tv-result">${outcome(view, ui, { board: ui.surface !== 'tv' })}</div>${scores}`;
     default:
       return '';
   }

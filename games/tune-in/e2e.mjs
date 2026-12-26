@@ -45,6 +45,7 @@ export async function pass({ page, variant, h }) {
   await h.hostClick(page, 'Lock it in');
   if (variant === 'deadly') await h.expectMoment(page, /takes a shot/i, 'deadly-takeover');
   await page.locator('.ti-band').waitFor();
+  await page.waitForTimeout(2800); // needle, dots and the cover all settle
   await h.shot(page, 'result');
   if (variant === 'deadly' && !(await page.locator('.drink-shot').count())) throw new Error('no shot for the wild miss');
   if (!(await page.locator('.scores').count())) throw new Error('no scores in the result');
@@ -99,7 +100,10 @@ export async function room({ players, host, tv, variant, h }) {
     h.log(`  TV takeover: ${(await tv.locator('.moment').innerText()).replace(/\s+/g, ' ')}`);
     await h.expectMoment(psychicPage, /takes a shot/i, 'deadly-takeover');
   }
+  await tv.waitForTimeout(2800);
+  await h.shot(host, 'result');
   await h.shot(tv, 'tv-result');
+  if (!(await tv.locator('.ti-dot').count())) throw new Error('the reveal shows no per-player guess dots');
   if (!(await host.locator('.scores').count())) throw new Error('no scores in the result');
   if (variant === 'deadly' && !(await host.locator('.drink-shot').count())) throw new Error('no shot in the deadly result');
 }

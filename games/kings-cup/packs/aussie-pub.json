@@ -1,0 +1,150 @@
+{
+  "id": "aussie-pub",
+  "title": "Aussie Pub",
+  "emoji": "🦘",
+  "blurb": "Servos, snags and footy. A classic layout with a counter-meal attitude.",
+  "tags": [
+    "aussie"
+  ],
+  "order": 7,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Esky Run",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "race",
+        "title": "Duck",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Duck under the table"
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "race",
+        "title": "Salute",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Salute"
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Good Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King Brown",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Meat pie fillings",
+      "Things at a servo",
+      "Footy teams",
+      "Things in a ute",
+      "Aussie slang words",
+      "Things at a barbie",
+      "Things in an esky",
+      "Beach items",
+      "Things at Bunnings",
+      "Native animals",
+      "Things on a sausage sizzle",
+      "Things you throw on the barbie"
+    ],
+    "rhymes": [
+      "mate",
+      "snag",
+      "ute",
+      "beer",
+      "sheila",
+      "swag",
+      "tinnie",
+      "roo",
+      "bush",
+      "smoko",
+      "durry",
+      "chook"
+    ],
+    "points": [
+      "Most likely to say \"no worries\" during a crisis",
+      "Most likely to hit a roo",
+      "Most likely to burn the snags",
+      "Most likely to wear thongs in winter",
+      "Most likely to sink a pot in one go",
+      "Most likely to have a mullet",
+      "Most likely to chuck a sickie",
+      "Most likely to get sunburnt on a cloudy day",
+      "Most likely to win at two-up",
+      "Most likely to fall off a surfboard",
+      "Most likely to talk about the footy all night",
+      "Most likely to give the dog a snag"
+    ],
+    "traits": [
+      "I have worn thongs somewhere I should not have",
+      "I have put sauce on a pie that did not need it",
+      "I have chucked a sickie for a sunny day",
+      "I have eaten a meat pie for breakfast",
+      "I have been swooped by a magpie",
+      "I have been burnt on the beach",
+      "I have gone to a servo just for the pie",
+      "I have dropped my snag in the dirt and eaten it",
+      "I have said \"yeah nah\" and meant yes",
+      "I have lost my thongs at the beach",
+      "I have gone to a footy match and left early",
+      "I have been bitten by a mozzie at a barbie"
+    ]
+  }
+}

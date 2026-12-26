@@ -1,0 +1,401 @@
+{
+  "id": "tech",
+  "title": "Gadget Drawer",
+  "emoji": "📱",
+  "blurb": "Chargers, passwords and the one cable nobody can name.",
+  "order": 100,
+  "content": {
+    "cards": [
+      {
+        "word": "Password",
+        "taboo": [
+          "secret",
+          "login",
+          "forgot",
+          "account",
+          "letters"
+        ]
+      },
+      {
+        "word": "Selfie",
+        "taboo": [
+          "photo",
+          "phone",
+          "camera",
+          "yourself",
+          "face"
+        ]
+      },
+      {
+        "word": "Charger",
+        "taboo": [
+          "cable",
+          "battery",
+          "plug",
+          "phone",
+          "power"
+        ]
+      },
+      {
+        "word": "Wi-Fi",
+        "taboo": [
+          "internet",
+          "router",
+          "connect",
+          "wireless",
+          "password"
+        ]
+      },
+      {
+        "word": "Screenshot",
+        "taboo": [
+          "capture",
+          "image",
+          "phone",
+          "save",
+          "snap"
+        ]
+      },
+      {
+        "word": "Emoji",
+        "taboo": [
+          "face",
+          "text",
+          "smiley",
+          "icon",
+          "message"
+        ]
+      },
+      {
+        "word": "Hashtag",
+        "taboo": [
+          "social",
+          "tweet",
+          "pound",
+          "post",
+          "trending"
+        ]
+      },
+      {
+        "word": "Podcast",
+        "taboo": [
+          "listen",
+          "episode",
+          "host",
+          "audio",
+          "download"
+        ]
+      },
+      {
+        "word": "Drone",
+        "taboo": [
+          "fly",
+          "camera",
+          "remote",
+          "propellers",
+          "aerial"
+        ]
+      },
+      {
+        "word": "Laptop",
+        "taboo": [
+          "computer",
+          "portable",
+          "screen",
+          "keyboard",
+          "lap"
+        ]
+      },
+      {
+        "word": "Printer",
+        "taboo": [
+          "paper",
+          "ink",
+          "copy",
+          "document",
+          "jam"
+        ]
+      },
+      {
+        "word": "Headphones",
+        "taboo": [
+          "ears",
+          "listen",
+          "wireless",
+          "music",
+          "wear"
+        ]
+      },
+      {
+        "word": "Remote control",
+        "taboo": [
+          "television",
+          "buttons",
+          "channel",
+          "batteries",
+          "couch"
+        ]
+      },
+      {
+        "word": "Video call",
+        "taboo": [
+          "camera",
+          "meeting",
+          "screen",
+          "face",
+          "online"
+        ]
+      },
+      {
+        "word": "Smartwatch",
+        "taboo": [
+          "wrist",
+          "time",
+          "steps",
+          "wear",
+          "notifications"
+        ]
+      },
+      {
+        "word": "Robot",
+        "taboo": [
+          "machine",
+          "metal",
+          "automatic",
+          "android",
+          "beep"
+        ]
+      },
+      {
+        "word": "Virtual reality",
+        "taboo": [
+          "headset",
+          "game",
+          "goggles",
+          "world",
+          "immersive"
+        ]
+      },
+      {
+        "word": "Battery",
+        "taboo": [
+          "power",
+          "charge",
+          "flat",
+          "aa",
+          "energy"
+        ]
+      },
+      {
+        "word": "Search engine",
+        "taboo": [
+          "internet",
+          "ask",
+          "find",
+          "type",
+          "results"
+        ]
+      },
+      {
+        "word": "Inbox",
+        "taboo": [
+          "email",
+          "messages",
+          "mail",
+          "unread",
+          "folder"
+        ]
+      },
+      {
+        "word": "Spam",
+        "taboo": [
+          "junk",
+          "email",
+          "unwanted",
+          "filter",
+          "mail"
+        ]
+      },
+      {
+        "word": "Memory stick",
+        "taboo": [
+          "usb",
+          "storage",
+          "data",
+          "files",
+          "small"
+        ]
+      },
+      {
+        "word": "Touch screen",
+        "taboo": [
+          "finger",
+          "tap",
+          "swipe",
+          "phone",
+          "glass"
+        ]
+      },
+      {
+        "word": "Cloud",
+        "taboo": [
+          "storage",
+          "online",
+          "upload",
+          "internet",
+          "saved"
+        ]
+      },
+      {
+        "word": "Hacker",
+        "taboo": [
+          "computer",
+          "break",
+          "password",
+          "security",
+          "criminal"
+        ]
+      },
+      {
+        "word": "Loading",
+        "taboo": [
+          "wait",
+          "bar",
+          "buffering",
+          "circle",
+          "spinner"
+        ]
+      },
+      {
+        "word": "Video game",
+        "taboo": [
+          "console",
+          "play",
+          "controller",
+          "screen",
+          "joystick"
+        ]
+      },
+      {
+        "word": "Webcam",
+        "taboo": [
+          "camera",
+          "video",
+          "computer",
+          "call",
+          "lens"
+        ]
+      },
+      {
+        "word": "Bluetooth",
+        "taboo": [
+          "wireless",
+          "pair",
+          "connect",
+          "speaker",
+          "device"
+        ]
+      },
+      {
+        "word": "Autocorrect",
+        "taboo": [
+          "spelling",
+          "phone",
+          "typo",
+          "fix",
+          "wrong"
+        ]
+      },
+      {
+        "word": "Voicemail",
+        "taboo": [
+          "message",
+          "phone",
+          "leave",
+          "listen",
+          "recorded"
+        ]
+      },
+      {
+        "word": "Calculator",
+        "taboo": [
+          "numbers",
+          "add",
+          "maths",
+          "buttons",
+          "sum"
+        ]
+      },
+      {
+        "word": "Alarm",
+        "taboo": [
+          "wake",
+          "clock",
+          "ring",
+          "snooze",
+          "phone"
+        ]
+      },
+      {
+        "word": "Satnav",
+        "taboo": [
+          "directions",
+          "car",
+          "route",
+          "voice",
+          "navigate"
+        ]
+      },
+      {
+        "word": "Camera",
+        "taboo": [
+          "photo",
+          "lens",
+          "flash",
+          "picture",
+          "click"
+        ]
+      },
+      {
+        "word": "Dial-up",
+        "taboo": [
+          "modem",
+          "internet",
+          "old",
+          "screech",
+          "phone"
+        ]
+      },
+      {
+        "word": "Console",
+        "taboo": [
+          "game",
+          "controller",
+          "television",
+          "gamer",
+          "joystick"
+        ]
+      },
+      {
+        "word": "Chat room",
+        "taboo": [
+          "internet",
+          "talk",
+          "online",
+          "messages",
+          "group"
+        ]
+      },
+      {
+        "word": "Update",
+        "taboo": [
+          "install",
+          "new",
+          "version",
+          "software",
+          "download"
+        ]
+      }
+    ]
+  }
+}

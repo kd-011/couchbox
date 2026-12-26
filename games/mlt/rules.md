@@ -4,7 +4,7 @@ A prompt is read out, like "Most likely to become famous" or "Most likely to sle
 
 1. **Read the prompt.** It's on the shared screen (or each phone, in a room).
 2. **Vote.** On your own phones, pick who fits it best; your pick stays secret until everyone's in, and you can change your mind until then. Once half the table has voted, the rest get 30 seconds, then the votes cast decide it (a locked phone never holds up the room). On one phone, the group calls it out loud and the host taps the winner.
-3. **Reveal.** The most-voted player (or players, on a tie) gets crowned for the round. In a room, you'll also see who voted for whom.
+3. **Reveal.** A two-second countdown, then the cover lifts on the crown. The most-voted player (or players, on a tie) is crowned for the round. In a room, you'll also see the tally and who voted for whom.
 4. **Next prompt.** The host moves on. After the set number of rounds, the final crown count decides the game.
 
 **Scores (every tier):** the crowned player scores a point each round (everyone tied for the crown scores). Most crowns at the end wins.

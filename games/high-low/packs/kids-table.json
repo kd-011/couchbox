@@ -1,0 +1,58 @@
+{
+  "id": "kids-table",
+  "title": "Kids' Table",
+  "emoji": "🧸",
+  "blurb": "Silly, soft and a bit childish: forfeits for a very grown up evening.",
+  "tags": [
+    "silly"
+  ],
+  "order": 70,
+  "content": {
+    "small": [
+      "Say the whole next sentence in a baby voice.",
+      "Make an animal noise of the group's choosing.",
+      "Skip across the room and back.",
+      "Play peekaboo with the person on your left.",
+      "Do your best monster roar.",
+      "Say \"are we there yet\" every thirty seconds until the next flip.",
+      "Pretend to be a teapot and pour yourself out.",
+      "Walk like a penguin to the other side of the room.",
+      "Hold your breath and puff your cheeks for ten seconds.",
+      "Count to ten in a squeaky voice.",
+      "Spin around three times and say \"wheee\".",
+      "Give a very serious hug to a cushion.",
+      "Pretend your hands are puppets and introduce them.",
+      "Do the bunny hop to the end of the room."
+    ],
+    "medium": [
+      "Tell a bedtime story in a whisper that makes no sense.",
+      "Be a dinosaur until the next flip, with no speaking, only roaring.",
+      "Pretend to be a toddler who has been told no.",
+      "Sing a made up lullaby to the nearest player.",
+      "Do a puppet show with your hands and a made up plot.",
+      "Draw a face on your hand and have a chat with it.",
+      "Tell a joke that a five year old would tell, with the punchline.",
+      "Act out a tantrum about not wanting to go to bed.",
+      "Play pretend teacher and give the room homework.",
+      "Do the voice of a talking cartoon animal for the next card.",
+      "Show everyone your best cartwheel, or the move that comes closest.",
+      "Be a fairy godmother and grant one tiny wish.",
+      "Announce to the room that you saw a very big spider, with feeling."
+    ],
+    "big": [
+      "Perform a whole children's party show: magic trick, balloon animal and song.",
+      "Narrate an entire bedtime story with a dragon, a knight and a twist.",
+      "Be the room's toddler for three cards, until someone gives you a snack.",
+      "Do a dramatic fairy tale where every character is you.",
+      "Do a puppet show with two socks or hands and a proper ending.",
+      "Lead a game of musical statues, with you as the music.",
+      "Give a royal speech as the king or queen of the kids table.",
+      "Teach the room a made up clapping game and get everyone to learn it.",
+      "Perform an animal safari in the lounge room, every animal in turn.",
+      "Do a very sad tale of a lost sock, with a tearful ending.",
+      "Be a superhero with a silly power, and save the room from a threat.",
+      "Do a full tea party with imaginary cups and a very fussy guest.",
+      "Make up and sing a nursery rhyme about the person who just busted."
+    ]
+  }
+}

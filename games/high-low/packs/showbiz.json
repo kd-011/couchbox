@@ -1,0 +1,58 @@
+{
+  "id": "showbiz",
+  "title": "Showbiz",
+  "emoji": "🎤",
+  "blurb": "Spotlights, standing ovations and a lot of jazz hands.",
+  "tags": [
+    "stage"
+  ],
+  "order": 50,
+  "content": {
+    "small": [
+      "Take a bow after every sentence until the next flip.",
+      "Strike a pose and freeze for ten seconds.",
+      "Introduce yourself as a famous star.",
+      "Blow a kiss to the crowd.",
+      "Do jazz hands whenever you speak for one card.",
+      "Say hello in a dramatic theatre voice.",
+      "Hum a fanfare as the next card flips.",
+      "Do a red carpet walk across the room.",
+      "Wave like you are on a parade float.",
+      "Give the room your best fake autograph signing.",
+      "Pretend to be interviewed on a talk show for ten seconds.",
+      "Say \"thank you, you're too kind\" to the next compliment.",
+      "Do a dramatic gasp whenever a card flips.",
+      "Do an air guitar solo, ten seconds."
+    ],
+    "medium": [
+      "Perform the first minute of a one person play about your bust.",
+      "Do a talk show interview with yourself, both parts.",
+      "Give a tearful awards speech thanking everyone in the room.",
+      "Do a lip sync of any song you can name, with full commitment.",
+      "Do a magic trick with nothing, and take a huge bow.",
+      "Perform a dramatic death scene from a famous kind of film.",
+      "Do an impression of a judge on a singing show, harsh and funny.",
+      "Perform a short mime show about a very bad day.",
+      "Be the host of a game show for one card, and announce the prizes.",
+      "Do a dramatic slow clap for yourself until someone joins in.",
+      "Perform an emotional speech from a movie you invent right now.",
+      "Tell the story of your busted streak like a theatre review.",
+      "Do a stand up bit about the thing nearest to you."
+    ],
+    "big": [
+      "Perform a whole musical number about your bust, with choreography.",
+      "Do a one person show of a famous love story, every part, in one minute.",
+      "Host a mock talent show where you play every act and the judges.",
+      "Perform an epic movie trailer about the next card.",
+      "Give a full farewell tour speech, with an encore.",
+      "Direct the room in a short film scene and act in it too.",
+      "Perform a dramatic monologue to a plant, a cushion or a lamp.",
+      "Do a full impression of every player, one after the other.",
+      "Do a stand up special in front of the room for ninety seconds.",
+      "Stage a dramatic breakup scene with a cushion.",
+      "Perform a serious ballet about a seagull, with feeling.",
+      "Be the room's director until the next big bust, shouting \"action\" and \"cut\".",
+      "Do a gala speech for the winner of the whole night, with a toast."
+    ]
+  }
+}

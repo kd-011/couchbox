@@ -1,0 +1,197 @@
+{
+  "id": "bad-decisions",
+  "title": "Bad Decisions",
+  "emoji": "🎲",
+  "blurb": "Dares, regrets and things that seemed like a good idea.",
+  "tags": [
+    "drinking",
+    "chaos"
+  ],
+  "order": 30,
+  "content": {
+    "prompts": [
+      {
+        "id": "bd01",
+        "text": "The worst thing to say at the start of 'hold my drink'"
+      },
+      {
+        "id": "bd02",
+        "text": "A terrible idea that sounds great after midnight"
+      },
+      {
+        "id": "bd03",
+        "text": "What the tattoo says when you are twenty and invincible"
+      },
+      {
+        "id": "bd04",
+        "text": "The worst dare to accept at a wedding"
+      },
+      {
+        "id": "bd05",
+        "text": "A rejected plan for a stag do"
+      },
+      {
+        "id": "bd06",
+        "text": "The worst thing to impulse buy at 2am"
+      },
+      {
+        "id": "bd07",
+        "text": "What your drunk self orders on the phone"
+      },
+      {
+        "id": "bd08",
+        "text": "A bad name for a drinking game"
+      },
+      {
+        "id": "bd09",
+        "text": "The worst thing to say to the group before a long road trip"
+      },
+      {
+        "id": "bd10",
+        "text": "What your future self says to your present self at a party"
+      },
+      {
+        "id": "bd11",
+        "text": "Something that seems like a great idea until it is not"
+      },
+      {
+        "id": "bd12",
+        "text": "The worst thing to dye your hair"
+      },
+      {
+        "id": "bd13",
+        "text": "A bad idea for a tattoo"
+      },
+      {
+        "id": "bd14",
+        "text": "What the group chat said before the bad idea happened"
+      },
+      {
+        "id": "bd15",
+        "text": "The worst thing to sign up for at a charity auction"
+      },
+      {
+        "id": "bd16",
+        "text": "A terrible haircut story"
+      },
+      {
+        "id": "bd17",
+        "text": "What the passerby saw"
+      },
+      {
+        "id": "bd18",
+        "text": "The worst way to get kicked out of a bar"
+      },
+      {
+        "id": "bd19",
+        "text": "Something you promised yourself you would never do again"
+      },
+      {
+        "id": "bd20",
+        "text": "The worst thing to borrow from a friend"
+      },
+      {
+        "id": "bd21",
+        "text": "A rejected dare from a game show"
+      },
+      {
+        "id": "bd22",
+        "text": "The worst thing to do on a bucket list"
+      },
+      {
+        "id": "bd23",
+        "text": "What your phone shows in the morning after a big night"
+      },
+      {
+        "id": "bd24",
+        "text": "A bad business idea you had at a party"
+      },
+      {
+        "id": "bd25",
+        "text": "The worst thing to bet on"
+      },
+      {
+        "id": "bd26",
+        "text": "What the worst advice from a friend was"
+      },
+      {
+        "id": "bd27",
+        "text": "A terrible way to start a Tuesday"
+      },
+      {
+        "id": "bd28",
+        "text": "The worst thing to jump off"
+      },
+      {
+        "id": "bd29",
+        "text": "What the neighbours saw through the window"
+      },
+      {
+        "id": "bd30",
+        "text": "A bad reason to climb on the roof"
+      },
+      {
+        "id": "bd31",
+        "text": "The worst thing to do with a gift card at midnight"
+      },
+      {
+        "id": "bd32",
+        "text": "What the shop assistant said when you returned it"
+      },
+      {
+        "id": "bd33",
+        "text": "A terrible thing to get a group discount on"
+      },
+      {
+        "id": "bd34",
+        "text": "The worst video to find on your camera roll"
+      },
+      {
+        "id": "bd35",
+        "text": "What you should never do with a megaphone"
+      },
+      {
+        "id": "bd36",
+        "text": "A bad time to learn how to ride a motorbike"
+      },
+      {
+        "id": "bd37",
+        "text": "Something you did for a dare that you tell everyone about now"
+      },
+      {
+        "id": "bd38",
+        "text": "The worst response to 'what could go wrong'"
+      },
+      {
+        "id": "bd39",
+        "text": "The worst place to wake up with no pants on",
+        "spicy": true
+      },
+      {
+        "id": "bd40",
+        "text": "A dare that ends with a call to your ex",
+        "spicy": true
+      },
+      {
+        "id": "bd41",
+        "text": "What you did last New Year's Eve that your friends still bring up",
+        "spicy": true
+      },
+      {
+        "id": "bd42",
+        "text": "Something you did naked that you should not have",
+        "spicy": true
+      },
+      {
+        "id": "bd43",
+        "text": "A terrible thing to say to a stranger after six shots",
+        "spicy": true
+      },
+      {
+        "id": "bd44",
+        "text": "The most regrettable thing to send at 3am",
+        "spicy": true
+      }
+    ]
+  }
+}

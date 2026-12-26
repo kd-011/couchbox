@@ -20,6 +20,12 @@ function crownNote(view, ui) {
   return ui.deadlyNote(ui.mode === 'pass' ? 'Crowned by the whole table: take a shot' : 'Every vote for one player: they take a shot');
 }
 
+// Two, one, then the cover lifts on the crown. Votes, drinks and scores sit under it too: a +1 or a
+// sip would give the crown away.
+function drama(ui, key, body) {
+  return ui.html`<div class="mlt-drama">${ui.reveal(body, { key, hold: 2000, label: ' ' })}<div class="mlt-drama-count" aria-hidden="true">${ui.countIn({ from: 2, go: ' ', key })}</div></div>`;
+}
+
 function teamBoard(view, ui, board) {
   const { html } = ui;
   if (!board) return '';
@@ -45,7 +51,12 @@ function outcome(view, ui) {
     : winners.length === 1
       ? `${ui.name(winners[0])} is crowned${crownedTeam ? `, unanimously: all of ${crownedTeam.name} drinks` : r.unanimous ? ', unanimously' : ''}`
       : `${winners.map((id) => ui.name(id)).join(' and ')} tie`;
-  return html`<div class="mlt-result">
+  const counts = r.counts || {};
+  const top = winners.length ? counts[winners[0]] : 0;
+  const tally = !top ? '' : winners.length > 1
+    ? html`<p class="mlt-tally">${ui.plural(top, 'vote')} each</p>`
+    : html`<p class="mlt-tally">${top} of ${votes.length} votes</p>`;
+  const body = html`<div class="mlt-body">
     <p class="mlt-prompt">${view.prompt}</p>
     <div class="mlt-crowned">
       ${winners.length
@@ -53,19 +64,22 @@ function outcome(view, ui) {
         : ''}
     </div>
     <h2 class="mlt-headline ${headline.length > 28 ? 'mlt-long' : ''}">${headline}</h2>
+    ${tally}
     ${votes.length ? html`<ul class="mlt-votes">${votes.map(([v, t]) => html`<li>${ui.avatar(v, 24)}<span>${ui.name(v)}</span>${ui.icon('back', 14)}<span class="${winners.includes(t) ? 'hit' : 'miss'}">${ui.name(t)}</span></li>`)}</ul>` : ''}
     ${ui.drinks(r.drinks)}
-    <h3 class="sec">Crowns</h3>${ui.scores(view.scores)}
+    <h3 class="sec">Crowns</h3>${ui.scores(view.scores, { prev: view.prevScores })}
   </div>`;
+  return html`<div class="mlt-result">${drama(ui, `mlt-${view.gameKey}-${view.round}`, body)}</div>`;
 }
 
 function finalScreen(view, ui) {
   const { html } = ui;
   const board = (view.final && view.final.board) || view.scores;
-  const top = board && board.length ? board[0] : null;
+  const winners = (view.final && view.final.winners) || [];
   return html`<div class="mlt-final">
-    ${top && top.score > 0 ? html`<div class="mlt-hero"><span class="mlt-crown">${ui.icon('crown', 44)}</span>${ui.avatar(top.id, 104)}</div>` : ui.icon('crown', 36)}
-    <h2 class="mlt-headline">${top && top.score > 0 ? `${ui.name(top.id)} wins the crown` : 'Game over'}</h2>
+    ${winners.length
+    ? ui.winner(winners, { title: 'Wears the crown', sub: ui.plural(board[0].score, 'crown'), key: `mlt-${view.gameKey}` })
+    : html`${ui.icon('crown', 36)}<h2 class="mlt-headline">Game over</h2>`}
     <p class="mlt-sub">Most crowns after ${view.roundsTotal} round${view.roundsTotal === 1 ? '' : 's'}</p>
     ${ui.scores(board)}
     ${teamBoard(view, ui, view.final && view.final.teamBoard)}

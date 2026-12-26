@@ -1,0 +1,214 @@
+{
+  "id": "tech",
+  "title": "Tech Trouble",
+  "emoji": "📱",
+  "blurb": "Passwords, group chats and cursed devices.",
+  "tags": [
+    "tech"
+  ],
+  "order": 100,
+  "content": {
+    "themes": [
+      {
+        "topic": "Phone cases",
+        "low": "Cracked",
+        "high": "Armoured"
+      },
+      {
+        "topic": "Wi-Fi speeds",
+        "low": "Dial up",
+        "high": "Lightning"
+      },
+      {
+        "topic": "Password ideas",
+        "low": "Weak",
+        "high": "Fort Knox"
+      },
+      {
+        "topic": "Group chat names",
+        "low": "Boring",
+        "high": "Iconic"
+      },
+      {
+        "topic": "Autocorrect fails",
+        "low": "Mild",
+        "high": "Mortifying"
+      },
+      {
+        "topic": "Emoji choices",
+        "low": "Cringe",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Battery levels",
+        "low": "Dead",
+        "high": "Full"
+      },
+      {
+        "topic": "Notification sounds",
+        "low": "Annoying",
+        "high": "Soothing"
+      },
+      {
+        "topic": "Screen savers",
+        "low": "Dull",
+        "high": "Hypnotic"
+      },
+      {
+        "topic": "Video call moments",
+        "low": "Disaster",
+        "high": "Legend"
+      },
+      {
+        "topic": "Online reviews",
+        "low": "Cruel",
+        "high": "Kind"
+      },
+      {
+        "topic": "Computer crashes",
+        "low": "Mild",
+        "high": "Devastating"
+      },
+      {
+        "topic": "Phone ringtones",
+        "low": "Cringe",
+        "high": "Classic"
+      },
+      {
+        "topic": "Cables",
+        "low": "Tangled",
+        "high": "Neat"
+      },
+      {
+        "topic": "Charging spots",
+        "low": "Far away",
+        "high": "Within reach"
+      },
+      {
+        "topic": "Browser tabs",
+        "low": "Few",
+        "high": "Hundreds"
+      },
+      {
+        "topic": "Voice assistant replies",
+        "low": "Useless",
+        "high": "Hilarious"
+      },
+      {
+        "topic": "Selfie angles",
+        "low": "Awful",
+        "high": "Glam"
+      },
+      {
+        "topic": "Ways to take a photo",
+        "low": "Blurry",
+        "high": "Studio"
+      },
+      {
+        "topic": "Software updates",
+        "low": "Pointless",
+        "high": "Essential"
+      },
+      {
+        "topic": "Gaming chairs",
+        "low": "Rubbish",
+        "high": "Throne"
+      },
+      {
+        "topic": "Smart home gadgets",
+        "low": "Gimmick",
+        "high": "Genius"
+      },
+      {
+        "topic": "Spam emails",
+        "low": "Obvious",
+        "high": "Clever"
+      },
+      {
+        "topic": "Usernames",
+        "low": "Embarrassing",
+        "high": "Legendary"
+      },
+      {
+        "topic": "Memes",
+        "low": "Dead",
+        "high": "Fresh"
+      },
+      {
+        "topic": "Social media posts",
+        "low": "Cringe",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Streaming binges",
+        "low": "Short",
+        "high": "Endless"
+      },
+      {
+        "topic": "Phone alarms",
+        "low": "Gentle",
+        "high": "Menacing"
+      },
+      {
+        "topic": "Keyboard noises",
+        "low": "Annoying",
+        "high": "Satisfying"
+      },
+      {
+        "topic": "Robot vacuum behaviour",
+        "low": "Dumb",
+        "high": "Smart"
+      },
+      {
+        "topic": "Printer jams",
+        "low": "Rare",
+        "high": "Constant"
+      },
+      {
+        "topic": "Online passwords reused",
+        "low": "Safe",
+        "high": "Doomed"
+      },
+      {
+        "topic": "Delivery notifications",
+        "low": "Late",
+        "high": "Early"
+      },
+      {
+        "topic": "Auto reply texts",
+        "low": "Cold",
+        "high": "Warm"
+      },
+      {
+        "topic": "Pop up ads",
+        "low": "Annoying",
+        "high": "Weirdly relevant"
+      },
+      {
+        "topic": "Phone wallpapers",
+        "low": "Bland",
+        "high": "Personal"
+      },
+      {
+        "topic": "Loading screens",
+        "low": "Quick",
+        "high": "Eternal"
+      },
+      {
+        "topic": "Game rage",
+        "low": "Calm",
+        "high": "Volcano"
+      },
+      {
+        "topic": "Cloud storage",
+        "low": "Empty",
+        "high": "Full"
+      },
+      {
+        "topic": "Tech support calls",
+        "low": "Easy",
+        "high": "Torture"
+      }
+    ]
+  }
+}

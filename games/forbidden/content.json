@@ -1,0 +1,434 @@
+{
+  "cards": [
+    {
+      "word": "Alarm clock",
+      "taboo": [
+        "wake",
+        "morning",
+        "ring",
+        "sleep",
+        "snooze"
+      ]
+    },
+    {
+      "word": "Umbrella",
+      "taboo": [
+        "rain",
+        "wet",
+        "open",
+        "handle",
+        "shade"
+      ]
+    },
+    {
+      "word": "Toothbrush",
+      "taboo": [
+        "teeth",
+        "paste",
+        "clean",
+        "mouth",
+        "bristles"
+      ]
+    },
+    {
+      "word": "Bicycle",
+      "taboo": [
+        "pedal",
+        "wheels",
+        "ride",
+        "helmet",
+        "chain"
+      ]
+    },
+    {
+      "word": "Pillow",
+      "taboo": [
+        "bed",
+        "head",
+        "soft",
+        "sleep",
+        "feather"
+      ]
+    },
+    {
+      "word": "Mirror",
+      "taboo": [
+        "reflection",
+        "glass",
+        "face",
+        "look",
+        "bathroom"
+      ]
+    },
+    {
+      "word": "Backpack",
+      "taboo": [
+        "school",
+        "straps",
+        "carry",
+        "bag",
+        "shoulders"
+      ]
+    },
+    {
+      "word": "Candle",
+      "taboo": [
+        "wax",
+        "flame",
+        "wick",
+        "light",
+        "birthday"
+      ]
+    },
+    {
+      "word": "Scissors",
+      "taboo": [
+        "cut",
+        "paper",
+        "blades",
+        "snip",
+        "hair"
+      ]
+    },
+    {
+      "word": "Elevator",
+      "taboo": [
+        "lift",
+        "floor",
+        "button",
+        "building",
+        "stairs"
+      ]
+    },
+    {
+      "word": "Sunglasses",
+      "taboo": [
+        "sun",
+        "eyes",
+        "shades",
+        "lenses",
+        "cool"
+      ]
+    },
+    {
+      "word": "Passport",
+      "taboo": [
+        "travel",
+        "airport",
+        "stamp",
+        "country",
+        "photo"
+      ]
+    },
+    {
+      "word": "Wallet",
+      "taboo": [
+        "money",
+        "cash",
+        "cards",
+        "pocket",
+        "leather"
+      ]
+    },
+    {
+      "word": "Ladder",
+      "taboo": [
+        "climb",
+        "steps",
+        "rungs",
+        "roof",
+        "high"
+      ]
+    },
+    {
+      "word": "Hammer",
+      "taboo": [
+        "nail",
+        "tool",
+        "hit",
+        "wood",
+        "builder"
+      ]
+    },
+    {
+      "word": "Balloon",
+      "taboo": [
+        "air",
+        "party",
+        "float",
+        "pop",
+        "helium"
+      ]
+    },
+    {
+      "word": "Birthday",
+      "taboo": [
+        "cake",
+        "candles",
+        "present",
+        "age",
+        "party"
+      ]
+    },
+    {
+      "word": "Roller coaster",
+      "taboo": [
+        "ride",
+        "fast",
+        "loops",
+        "theme park",
+        "scream"
+      ]
+    },
+    {
+      "word": "Suitcase",
+      "taboo": [
+        "pack",
+        "luggage",
+        "travel",
+        "holiday",
+        "wheels"
+      ]
+    },
+    {
+      "word": "Telescope",
+      "taboo": [
+        "stars",
+        "lens",
+        "space",
+        "look",
+        "moon"
+      ]
+    },
+    {
+      "word": "Traffic jam",
+      "taboo": [
+        "cars",
+        "stuck",
+        "road",
+        "queue",
+        "slow"
+      ]
+    },
+    {
+      "word": "Shopping trolley",
+      "taboo": [
+        "supermarket",
+        "push",
+        "wheels",
+        "groceries",
+        "basket"
+      ]
+    },
+    {
+      "word": "Lighthouse",
+      "taboo": [
+        "ship",
+        "coast",
+        "beam",
+        "tower",
+        "sea"
+      ]
+    },
+    {
+      "word": "Fireworks",
+      "taboo": [
+        "bang",
+        "sky",
+        "night",
+        "sparkle",
+        "explosion"
+      ]
+    },
+    {
+      "word": "Vacuum cleaner",
+      "taboo": [
+        "dust",
+        "suck",
+        "floor",
+        "carpet",
+        "suction"
+      ]
+    },
+    {
+      "word": "Sandwich",
+      "taboo": [
+        "bread",
+        "lunch",
+        "filling",
+        "cheese",
+        "slice"
+      ]
+    },
+    {
+      "word": "Campfire",
+      "taboo": [
+        "marshmallow",
+        "wood",
+        "flames",
+        "tent",
+        "night"
+      ]
+    },
+    {
+      "word": "Stopwatch",
+      "taboo": [
+        "time",
+        "race",
+        "seconds",
+        "button",
+        "clock"
+      ]
+    },
+    {
+      "word": "Doorbell",
+      "taboo": [
+        "ring",
+        "front",
+        "visitor",
+        "press",
+        "chime"
+      ]
+    },
+    {
+      "word": "Haircut",
+      "taboo": [
+        "barber",
+        "salon",
+        "scissors",
+        "trim",
+        "style"
+      ]
+    },
+    {
+      "word": "Treasure map",
+      "taboo": [
+        "pirate",
+        "island",
+        "buried",
+        "gold",
+        "cross"
+      ]
+    },
+    {
+      "word": "Rainbow",
+      "taboo": [
+        "colours",
+        "sky",
+        "arc",
+        "gold",
+        "leprechaun"
+      ]
+    },
+    {
+      "word": "Boomerang",
+      "taboo": [
+        "throw",
+        "return",
+        "curved",
+        "aussie",
+        "fly"
+      ]
+    },
+    {
+      "word": "Piggy bank",
+      "taboo": [
+        "coins",
+        "save",
+        "pig",
+        "money",
+        "slot"
+      ]
+    },
+    {
+      "word": "Snowman",
+      "taboo": [
+        "carrot",
+        "coal",
+        "winter",
+        "build",
+        "scarf"
+      ]
+    },
+    {
+      "word": "Ice cream",
+      "taboo": [
+        "cone",
+        "scoop",
+        "cold",
+        "flavour",
+        "summer"
+      ]
+    },
+    {
+      "word": "Calendar",
+      "taboo": [
+        "dates",
+        "month",
+        "year",
+        "days",
+        "wall"
+      ]
+    },
+    {
+      "word": "Lawn mower",
+      "taboo": [
+        "grass",
+        "cut",
+        "garden",
+        "engine",
+        "push"
+      ]
+    },
+    {
+      "word": "Raincoat",
+      "taboo": [
+        "wet",
+        "jacket",
+        "hood",
+        "storm",
+        "waterproof"
+      ]
+    },
+    {
+      "word": "Parachute",
+      "taboo": [
+        "jump",
+        "plane",
+        "sky",
+        "fall",
+        "silk"
+      ]
+    },
+    {
+      "word": "Anchor",
+      "taboo": [
+        "ship",
+        "boat",
+        "sea",
+        "heavy",
+        "sail"
+      ]
+    },
+    {
+      "word": "Keyboard",
+      "taboo": [
+        "type",
+        "letters",
+        "computer",
+        "keys",
+        "piano"
+      ]
+    },
+    {
+      "word": "Wheelbarrow",
+      "taboo": [
+        "garden",
+        "push",
+        "dirt",
+        "tyre",
+        "load"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "office",
+  "title": "Office Life",
+  "emoji": "💼",
+  "blurb": "Meetings, deadlines and the kitchen fridge.",
+  "tags": [
+    "work"
+  ],
+  "order": 20,
+  "content": {
+    "themes": [
+      {
+        "topic": "Things to say in a meeting",
+        "low": "Career ending",
+        "high": "Promotion bound"
+      },
+      {
+        "topic": "Office fridge items",
+        "low": "Biohazard",
+        "high": "Gift from above"
+      },
+      {
+        "topic": "Reply all emails",
+        "low": "Disaster",
+        "high": "Legend"
+      },
+      {
+        "topic": "Excuses for missing a deadline",
+        "low": "Pathetic",
+        "high": "Believable"
+      },
+      {
+        "topic": "Team building activities",
+        "low": "Torture",
+        "high": "Surprisingly fun"
+      },
+      {
+        "topic": "Desk decorations",
+        "low": "Sad",
+        "high": "Inspirational"
+      },
+      {
+        "topic": "Lunch at your desk",
+        "low": "Offensive",
+        "high": "Elite"
+      },
+      {
+        "topic": "Coworker habits",
+        "low": "Unforgivable",
+        "high": "Adorable"
+      },
+      {
+        "topic": "Ways to end an email",
+        "low": "Cold",
+        "high": "Warm"
+      },
+      {
+        "topic": "Things to bring to the Christmas party",
+        "low": "Banned",
+        "high": "Beloved"
+      },
+      {
+        "topic": "Zoom backgrounds",
+        "low": "Cringe",
+        "high": "Smooth"
+      },
+      {
+        "topic": "Printer behaviours",
+        "low": "Devil",
+        "high": "Angel"
+      },
+      {
+        "topic": "Boss catchphrases",
+        "low": "Eye roll",
+        "high": "Genuine motivation"
+      },
+      {
+        "topic": "Meeting snacks",
+        "low": "Dry",
+        "high": "Reason to attend"
+      },
+      {
+        "topic": "Sick day reasons",
+        "low": "Obvious lie",
+        "high": "Fair"
+      },
+      {
+        "topic": "Coffee orders",
+        "low": "Outrageous",
+        "high": "Respectable"
+      },
+      {
+        "topic": "Office chairs",
+        "low": "Torture device",
+        "high": "Throne"
+      },
+      {
+        "topic": "Job titles",
+        "low": "Made up",
+        "high": "Meaningful"
+      },
+      {
+        "topic": "Things to say to your manager",
+        "low": "Fired",
+        "high": "Promoted"
+      },
+      {
+        "topic": "Office noises",
+        "low": "Unbearable",
+        "high": "Soothing"
+      },
+      {
+        "topic": "Work trips",
+        "low": "Punishment",
+        "high": "Reward"
+      },
+      {
+        "topic": "Presentation openers",
+        "low": "Painful",
+        "high": "Gripping"
+      },
+      {
+        "topic": "Passive aggressive notes",
+        "low": "Mild",
+        "high": "Savage"
+      },
+      {
+        "topic": "Lunch break lengths",
+        "low": "Insulting",
+        "high": "Luxurious"
+      },
+      {
+        "topic": "Out of office replies",
+        "low": "Rude",
+        "high": "Charming"
+      },
+      {
+        "topic": "Desk lunches smell",
+        "low": "Fine",
+        "high": "Evacuate"
+      },
+      {
+        "topic": "Performance review phrases",
+        "low": "Devastating",
+        "high": "Glowing"
+      },
+      {
+        "topic": "Work friendships",
+        "low": "Fake",
+        "high": "Real"
+      },
+      {
+        "topic": "Ways to leave a job",
+        "low": "Burn bridges",
+        "high": "Standing ovation"
+      },
+      {
+        "topic": "Commutes",
+        "low": "Hell",
+        "high": "Peaceful"
+      },
+      {
+        "topic": "Work from home distractions",
+        "low": "Productive",
+        "high": "Fatal"
+      },
+      {
+        "topic": "Secret Santa gifts",
+        "low": "Insulting",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Retirement speeches",
+        "low": "Painful",
+        "high": "Teary"
+      },
+      {
+        "topic": "Spreadsheet formulas",
+        "low": "Chaos",
+        "high": "Art"
+      },
+      {
+        "topic": "Awkward lift conversations",
+        "low": "Silent",
+        "high": "Dangerous"
+      },
+      {
+        "topic": "Business buzzwords",
+        "low": "Nonsense",
+        "high": "Useful"
+      },
+      {
+        "topic": "Staff room politics",
+        "low": "Peaceful",
+        "high": "Warzone"
+      },
+      {
+        "topic": "Lunch order mistakes",
+        "low": "Funny",
+        "high": "Fireable"
+      },
+      {
+        "topic": "New starter nerves",
+        "low": "Mild",
+        "high": "Total meltdown"
+      },
+      {
+        "topic": "Last day of the week",
+        "low": "Slow",
+        "high": "Glorious"
+      }
+    ]
+  }
+}

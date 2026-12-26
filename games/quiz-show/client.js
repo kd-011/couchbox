@@ -49,15 +49,22 @@ function byId(view) {
   return Object.fromEntries(view.contestants.map((c) => [c.id, c]));
 }
 
-function scoreboard(view, ui) {
+// prev: the scores before this round, so a row that gained counts up and shows
+// its "+n" (the same chip ui.scores gives a room of single players).
+function scoreboard(view, ui, prev = null) {
   const { html } = ui;
-  if (!view.teamsOn) return ui.scores(view.scores, { always: true });
+  if (!view.teamsOn) return ui.scores(view.scores, { always: true, prev });
   const map = byId(view);
   if (!view.scores.length) return ui.raw('');
   const top = view.scores[0].score;
-  const rows = view.scores.map((r) => html`<li class="${r.score === top && top > 0 ? 'lead' : ''}">
+  const rows = view.scores.map((r) => {
+    const before = prev && Number.isFinite(prev[r.id]) ? prev[r.id] : r.score;
+    const gain = r.score - before;
+    const count = gain ? ui.raw(` data-fx="count" data-fx-key="count-${ui.esc(r.id)}-${before}-${r.score}" data-count-from="${before}"`) : '';
+    return html`<li class="${r.score === top && top > 0 ? 'lead' : ''}">
     <span class="rank">${1 + view.scores.filter((x) => x.score > r.score).length}</span>
-    ${teamAvatar(map[r.id], ui, 32)}<span class="nm">${map[r.id]?.name || 'Team'}</span><span class="pts">${r.score}</span></li>`);
+    ${teamAvatar(map[r.id], ui, 32)}<span class="nm">${map[r.id]?.name || 'Team'}</span>${gain ? ui.scoreDelta(gain, { key: `${r.id}-${before}-${r.score}` }) : ui.raw('<span></span>')}<span class="pts"${count}>${r.score}</span></li>`;
+  });
   return html`<ol class="scores">${rows}</ol>`;
 }
 
@@ -167,6 +174,17 @@ function questionAnswerArea(view, ui) {
   return optionTiles(r.options, ui, { tf, mode: 'pick', act: 'answer', chosen: r.myAnswer });
 }
 
+// Go: the tile is public, the question is not. Everyone looks up at the same moment.
+function countInView(view, ui) {
+  const { html } = ui;
+  const r = view.round;
+  return html`<div class="qs-stage qs-countin">
+    <p class="qs-kicker">${r.categoryLabel} · ${TYPE_LABEL[r.type]}</p>
+    ${ui.countIn({ key: `qs-${view.boardLeft}-${r.categoryLabel}-${r.type}` })}
+    ${donNote(view, ui)}
+  </div>`;
+}
+
 function questionView(view, ui) {
   const { html } = ui;
   const r = view.round;
@@ -241,17 +259,19 @@ function revealView(view, ui) {
   const fx = mine && mine.points > 0 ? fxKey('right', r.text, view.myContestantId, view.boardLeft) : '';
   const correct = r.options && r.correctText !== null ? r.options.indexOf(r.correctText) : -1;
   return html`<div class="qs-stage qs-reveal">
-    ${mine ? html`<p class="qs-mine ${mine.points > 0 ? 'hit' : 'miss'}" ${fx ? ui.raw(`data-fx="confetti" data-fx-key="${fx}"`) : ''}>${mine.points > 0 ? html`${view.teamsOn ? 'Your team got it' : 'You got it'} <b>+${mine.points}</b>` : 'Not this time'}</p>` : ''}
     <p class="qs-kicker">${r.categoryLabel}</p>
     ${r.type === 'emoji' ? html`<div class="qs-emoji sm">${r.text}</div>` : html`<h2 class="q">${r.text}</h2>`}
-    ${r.type !== 'buzzer' && correct >= 0
-      ? optionTiles(r.options, ui, { tf: r.type === 'truefalse', mode: 'reveal', correct })
-      : r.correctText ? html`<p class="qs-answer">${r.correctText}</p>` : ''}
-    ${r.type === 'buzzer' ? html`<p class="lead-line big">${r.winner ? html`${contestantAvatar(map[r.winner], ui, view.teamsOn, 40)} <span><b>${contestantName(map[r.winner], ui, view.teamsOn)}</b> got it</span>` : 'Nobody got it'}</p>` : ''}
-    <ul class="qs-results">${r.results.map((res) => html`<li class="${res.points > 0 ? 'hit' : 'miss'}">
-      ${contestantAvatar(map[res.id], ui, view.teamsOn, 32)}<span>${contestantName(map[res.id], ui, view.teamsOn)}${resultTag(view, r, res.id, ui)}</span>
-      <strong>${res.points > 0 ? `+${res.points}` : '0'}</strong></li>`)}</ul>
-    ${ui.drinks(r.drinks)}
+    ${ui.reveal(html`<div class="qs-reveal-body">
+      ${mine ? html`<p class="qs-mine ${mine.points > 0 ? 'hit' : 'miss'}" ${fx ? ui.raw(`data-fx="confetti" data-fx-key="${fx}"`) : ''}>${mine.points > 0 ? html`${view.teamsOn ? 'Your team got it' : 'You got it'} <b>+${mine.points}</b>` : 'Not this time'}</p>` : ''}
+      ${r.type !== 'buzzer' && correct >= 0
+    ? optionTiles(r.options, ui, { tf: r.type === 'truefalse', mode: 'reveal', correct })
+    : r.correctText ? html`<p class="qs-answer">${r.correctText}</p>` : ''}
+      ${r.type === 'buzzer' ? html`<p class="lead-line big">${r.winner ? html`${contestantAvatar(map[r.winner], ui, view.teamsOn, 40)} <span><b>${contestantName(map[r.winner], ui, view.teamsOn)}</b> got it</span>` : 'Nobody got it'}</p>` : ''}
+      <ul class="qs-results">${r.results.map((res) => html`<li class="${res.points > 0 ? 'hit' : 'miss'}">
+        ${contestantAvatar(map[res.id], ui, view.teamsOn, 32)}<span>${contestantName(map[res.id], ui, view.teamsOn)}${resultTag(view, r, res.id, ui)}</span>
+        <strong>${res.points > 0 ? `+${res.points}` : '0'}</strong></li>`)}</ul>
+      ${ui.drinks(r.drinks)}
+    </div>`, { key: fxKey('reveal', r.text, view.boardLeft), hold: 1100 })}
   </div>`;
 }
 
@@ -259,7 +279,7 @@ function leaderboardView(view, ui) {
   const { html } = ui;
   return html`<div class="qs-stage qs-standings">
     <h2 class="q">Standings</h2>
-    ${scoreboard(view, ui)}
+    ${scoreboard(view, ui, view.prevScores)}
     ${donNote(view, ui)}
     <p class="waiting-line">${view.boardLeft > 0 ? `${view.boardLeft} tile${view.boardLeft === 1 ? '' : 's'} left on the board` : 'The final wager is next'}</p>
   </div>`;
@@ -329,11 +349,13 @@ function finalView(view, ui) {
   const tops = board.filter((r) => r.score === best);
   const map = byId(view);
   const headline = best <= 0 ? 'Game over' : tops.length === 1 ? `${contestantName(map[tops[0].id], ui, view.teamsOn)} wins` : 'Tied at the top';
+  const spotlight = best > 0 && !view.teamsOn;
   return html`<div class="qs-stage qs-final">
+    ${spotlight ? ui.winner(tops.map((r) => r.id), { sub: ui.plural(best, 'point'), key: `qs-final-${tops.map((r) => r.id).join('-')}-${best}` }) : html`
     ${best > 0 ? html`<div class="qs-champ">${ui.icon('crown', 40)}<div class="winner-avs">${tops.map((r) => contestantAvatar(map[r.id], ui, view.teamsOn, 88))}</div></div>` : ''}
     <h2 class="qs-headline">${headline}</h2>
-    ${best > 0 ? html`<p class="qs-final-pts">${best} points</p>` : ''}
-    ${scoreboard(view, ui)}
+    ${best > 0 ? html`<p class="qs-final-pts">${best} points</p>` : ''}`}
+    ${scoreboard(view, ui, view.prevScores)}
     ${ui.drinks(view.final.drinks)}
   </div>`;
 }
@@ -342,6 +364,7 @@ function renderPhase(view, ui) {
   switch (view.phase) {
     case 'teams': return teamsView(view, ui);
     case 'board': return boardView(view, ui);
+    case 'countIn': return countInView(view, ui);
     case 'question': return questionView(view, ui);
     case 'buzzer': return buzzerView(view, ui);
     case 'reveal': return revealView(view, ui);
@@ -403,6 +426,7 @@ export function now(view, ui) {
   if (p === 'final') {
     return host ? { text: 'Game over. Play again or see the standings', tone: 'act' } : { text: 'Game over. Host picks what\'s next', tone: 'watch' };
   }
+  if (p === 'countIn') return { text: 'Get ready. The question appears at Go', tone: 'watch' };
   if (shared) {
     switch (p) {
       case 'teams': return { text: 'Check the teams, then tap Start the quiz', tone: 'act' };

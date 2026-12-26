@@ -1,0 +1,58 @@
+{
+  "id": "whisper-network",
+  "title": "Whisper Network",
+  "emoji": "🤫",
+  "blurb": "Twins, a sidekick and an owl: everyone knows something and nobody can prove it.",
+  "tags": [
+    "clues"
+  ],
+  "order": 12,
+  "content": {
+    "rolePool": [
+      {
+        "role": "wolf",
+        "n": 2
+      },
+      {
+        "role": "twin",
+        "n": 2
+      },
+      {
+        "role": "sidekick",
+        "n": 1
+      },
+      {
+        "role": "oracle",
+        "n": 1
+      },
+      {
+        "role": "night-owl",
+        "n": 1
+      },
+      {
+        "role": "villager",
+        "n": 4
+      },
+      {
+        "role": "avenger",
+        "n": 1
+      },
+      {
+        "role": "pickpocket",
+        "n": 1
+      },
+      {
+        "role": "jester",
+        "n": 1
+      },
+      {
+        "role": "prankster",
+        "n": 1
+      },
+      {
+        "role": "sleepwalker",
+        "n": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "id": "travel",
+  "title": "Away We Go",
+  "emoji": "✈️",
+  "blurb": "Boarding passes, jetlag and the long queue at customs.",
+  "order": 80,
+  "content": {
+    "cards": [
+      {
+        "word": "Passport",
+        "taboo": [
+          "stamp",
+          "travel",
+          "border",
+          "photo",
+          "country"
+        ]
+      },
+      {
+        "word": "Airport",
+        "taboo": [
+          "planes",
+          "flight",
+          "terminal",
+          "gate",
+          "luggage"
+        ]
+      },
+      {
+        "word": "Suitcase",
+        "taboo": [
+          "pack",
+          "bag",
+          "wheels",
+          "holiday",
+          "handle"
+        ]
+      },
+      {
+        "word": "Hotel",
+        "taboo": [
+          "room",
+          "stay",
+          "bed",
+          "reception",
+          "night"
+        ]
+      },
+      {
+        "word": "Souvenir",
+        "taboo": [
+          "gift",
+          "memory",
+          "shop",
+          "trip",
+          "keepsake"
+        ]
+      },
+      {
+        "word": "Jet lag",
+        "taboo": [
+          "tired",
+          "flight",
+          "timezone",
+          "sleepy",
+          "travel"
+        ]
+      },
+      {
+        "word": "Boarding pass",
+        "taboo": [
+          "ticket",
+          "gate",
+          "flight",
+          "seat",
+          "airport"
+        ]
+      },
+      {
+        "word": "Tourist",
+        "taboo": [
+          "visit",
+          "sightseeing",
+          "camera",
+          "holiday",
+          "trip"
+        ]
+      },
+      {
+        "word": "Cruise",
+        "taboo": [
+          "ship",
+          "boat",
+          "sea",
+          "deck",
+          "ocean"
+        ]
+      },
+      {
+        "word": "Backpacker",
+        "taboo": [
+          "hostel",
+          "rucksack",
+          "travel",
+          "budget",
+          "gap"
+        ]
+      },
+      {
+        "word": "Road trip",
+        "taboo": [
+          "car",
+          "drive",
+          "highway",
+          "snacks",
+          "journey"
+        ]
+      },
+      {
+        "word": "Camping",
+        "taboo": [
+          "tent",
+          "sleeping",
+          "outdoors",
+          "campfire",
+          "bag"
+        ]
+      },
+      {
+        "word": "Map",
+        "taboo": [
+          "directions",
+          "paper",
+          "route",
+          "atlas",
+          "lost"
+        ]
+      },
+      {
+        "word": "Sunburn",
+        "taboo": [
+          "red",
+          "skin",
+          "beach",
+          "peeling",
+          "hot"
+        ]
+      },
+      {
+        "word": "Beach",
+        "taboo": [
+          "sand",
+          "waves",
+          "sea",
+          "towel",
+          "swim"
+        ]
+      },
+      {
+        "word": "Tent",
+        "taboo": [
+          "camp",
+          "canvas",
+          "pegs",
+          "sleep",
+          "outdoors"
+        ]
+      },
+      {
+        "word": "Hostel",
+        "taboo": [
+          "dorm",
+          "cheap",
+          "bunk",
+          "backpacker",
+          "stay"
+        ]
+      },
+      {
+        "word": "Customs",
+        "taboo": [
+          "border",
+          "declare",
+          "officer",
+          "airport",
+          "bags"
+        ]
+      },
+      {
+        "word": "Window seat",
+        "taboo": [
+          "plane",
+          "view",
+          "flight",
+          "aisle",
+          "clouds"
+        ]
+      },
+      {
+        "word": "Gondola",
+        "taboo": [
+          "venice",
+          "canal",
+          "boat",
+          "italian",
+          "rower"
+        ]
+      },
+      {
+        "word": "Pyramid",
+        "taboo": [
+          "egypt",
+          "ancient",
+          "triangle",
+          "desert",
+          "tomb"
+        ]
+      },
+      {
+        "word": "Skyscraper",
+        "taboo": [
+          "tall",
+          "building",
+          "city",
+          "floors",
+          "tower"
+        ]
+      },
+      {
+        "word": "Volcano",
+        "taboo": [
+          "lava",
+          "erupt",
+          "mountain",
+          "ash",
+          "hot"
+        ]
+      },
+      {
+        "word": "Safari",
+        "taboo": [
+          "africa",
+          "animals",
+          "jeep",
+          "lions",
+          "wildlife"
+        ]
+      },
+      {
+        "word": "Ski resort",
+        "taboo": [
+          "snow",
+          "slopes",
+          "lift",
+          "winter",
+          "mountain"
+        ]
+      },
+      {
+        "word": "Postcard",
+        "taboo": [
+          "stamp",
+          "send",
+          "holiday",
+          "picture",
+          "mail"
+        ]
+      },
+      {
+        "word": "Taxi",
+        "taboo": [
+          "cab",
+          "driver",
+          "fare",
+          "hail",
+          "meter"
+        ]
+      },
+      {
+        "word": "Train station",
+        "taboo": [
+          "platform",
+          "tracks",
+          "ticket",
+          "rail",
+          "carriage"
+        ]
+      },
+      {
+        "word": "Ferry",
+        "taboo": [
+          "boat",
+          "crossing",
+          "passengers",
+          "cars",
+          "water"
+        ]
+      },
+      {
+        "word": "Visa",
+        "taboo": [
+          "permit",
+          "passport",
+          "entry",
+          "stamp",
+          "apply"
+        ]
+      },
+      {
+        "word": "Compass",
+        "taboo": [
+          "north",
+          "direction",
+          "needle",
+          "navigate",
+          "lost"
+        ]
+      },
+      {
+        "word": "Sleeper train",
+        "taboo": [
+          "bunk",
+          "overnight",
+          "rail",
+          "night",
+          "carriage"
+        ]
+      },
+      {
+        "word": "Layover",
+        "taboo": [
+          "stopover",
+          "connecting",
+          "wait",
+          "airport",
+          "flight"
+        ]
+      },
+      {
+        "word": "Tour guide",
+        "taboo": [
+          "show",
+          "group",
+          "leader",
+          "sights",
+          "flag"
+        ]
+      },
+      {
+        "word": "Currency",
+        "taboo": [
+          "money",
+          "exchange",
+          "notes",
+          "coins",
+          "rate"
+        ]
+      },
+      {
+        "word": "Snorkel",
+        "taboo": [
+          "mask",
+          "reef",
+          "swim",
+          "tube",
+          "fish"
+        ]
+      },
+      {
+        "word": "Carry-on",
+        "taboo": [
+          "hand",
+          "luggage",
+          "plane",
+          "cabin",
+          "small"
+        ]
+      },
+      {
+        "word": "Itinerary",
+        "taboo": [
+          "plan",
+          "schedule",
+          "trip",
+          "list",
+          "days"
+        ]
+      },
+      {
+        "word": "Duty free",
+        "taboo": [
+          "airport",
+          "tax",
+          "perfume",
+          "shop",
+          "cheap"
+        ]
+      }
+    ]
+  }
+}

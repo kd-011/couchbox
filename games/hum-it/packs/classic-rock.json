@@ -1,0 +1,186 @@
+{
+  "id": "classic-rock",
+  "title": "Classic Rock Legends",
+  "emoji": "🎸",
+  "blurb": "Riffs you can hum in your sleep, from Queen to Metallica.",
+  "tags": [
+    "genre"
+  ],
+  "order": 120,
+  "content": {
+    "songs": [
+      {
+        "title": "We Will Rock You",
+        "artist": "Queen"
+      },
+      {
+        "title": "Another One Bites the Dust",
+        "artist": "Queen"
+      },
+      {
+        "title": "Under Pressure",
+        "artist": "Queen"
+      },
+      {
+        "title": "Stairway to Heaven",
+        "artist": "Led Zeppelin"
+      },
+      {
+        "title": "Whole Lotta Love",
+        "artist": "Led Zeppelin"
+      },
+      {
+        "title": "Black Dog",
+        "artist": "Led Zeppelin"
+      },
+      {
+        "title": "Immigrant Song",
+        "artist": "Led Zeppelin"
+      },
+      {
+        "title": "Smoke on the Water",
+        "artist": "Deep Purple"
+      },
+      {
+        "title": "Paranoid",
+        "artist": "Black Sabbath"
+      },
+      {
+        "title": "Iron Man",
+        "artist": "Black Sabbath"
+      },
+      {
+        "title": "Enter Sandman",
+        "artist": "Metallica"
+      },
+      {
+        "title": "Nothing Else Matters",
+        "artist": "Metallica"
+      },
+      {
+        "title": "Welcome to the Jungle",
+        "artist": "Guns N' Roses"
+      },
+      {
+        "title": "Paradise City",
+        "artist": "Guns N' Roses"
+      },
+      {
+        "title": "November Rain",
+        "artist": "Guns N' Roses"
+      },
+      {
+        "title": "Sweet Home Alabama",
+        "artist": "Lynyrd Skynyrd"
+      },
+      {
+        "title": "Free Bird",
+        "artist": "Lynyrd Skynyrd"
+      },
+      {
+        "title": "Money for Nothing",
+        "artist": "Dire Straits"
+      },
+      {
+        "title": "Sultans of Swing",
+        "artist": "Dire Straits"
+      },
+      {
+        "title": "Comfortably Numb",
+        "artist": "Pink Floyd"
+      },
+      {
+        "title": "Wish You Were Here",
+        "artist": "Pink Floyd"
+      },
+      {
+        "title": "Another Brick in the Wall",
+        "artist": "Pink Floyd"
+      },
+      {
+        "title": "Money",
+        "artist": "Pink Floyd"
+      },
+      {
+        "title": "Purple Haze",
+        "artist": "Jimi Hendrix"
+      },
+      {
+        "title": "All Along the Watchtower",
+        "artist": "Jimi Hendrix"
+      },
+      {
+        "title": "Layla",
+        "artist": "Derek and the Dominos"
+      },
+      {
+        "title": "You Give Love a Bad Name",
+        "artist": "Bon Jovi"
+      },
+      {
+        "title": "Crazy Train",
+        "artist": "Ozzy Osbourne"
+      },
+      {
+        "title": "Ace of Spades",
+        "artist": "Motorhead"
+      },
+      {
+        "title": "Rock You Like a Hurricane",
+        "artist": "Scorpions"
+      },
+      {
+        "title": "Wind of Change",
+        "artist": "Scorpions"
+      },
+      {
+        "title": "More Than a Feeling",
+        "artist": "Boston"
+      },
+      {
+        "title": "Carry On Wayward Son",
+        "artist": "Kansas"
+      },
+      {
+        "title": "Radar Love",
+        "artist": "Golden Earring"
+      },
+      {
+        "title": "La Grange",
+        "artist": "ZZ Top"
+      },
+      {
+        "title": "Sharp Dressed Man",
+        "artist": "ZZ Top"
+      },
+      {
+        "title": "Sweet Emotion",
+        "artist": "Aerosmith"
+      },
+      {
+        "title": "Dream On",
+        "artist": "Aerosmith"
+      },
+      {
+        "title": "Walk This Way",
+        "artist": "Aerosmith"
+      },
+      {
+        "title": "Don't Fear the Reaper",
+        "artist": "Blue Oyster Cult"
+      },
+      {
+        "title": "Gimme Shelter",
+        "artist": "The Rolling Stones"
+      },
+      {
+        "title": "Whole Lotta Rosie",
+        "artist": "AC/DC"
+      },
+      {
+        "title": "Hold the Line",
+        "artist": "Toto"
+      }
+    ]
+  }
+}

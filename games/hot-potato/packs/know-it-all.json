@@ -1,0 +1,44 @@
+{
+  "id": "know-it-all",
+  "title": "Know It All",
+  "emoji": "🧠",
+  "blurb": "General knowledge, fast. Wrong answers get a groan.",
+  "tags": [
+    "medium"
+  ],
+  "order": 60,
+  "content": {
+    "categories": [
+      "Countries in Europe",
+      "Planets and moons",
+      "Capital cities",
+      "Famous scientists",
+      "Things that are in the sky",
+      "Types of dinosaur",
+      "Languages spoken around the world",
+      "Currencies",
+      "Rivers of the world",
+      "Famous inventions",
+      "Things measured in kilograms",
+      "Famous painters",
+      "Musical instruments",
+      "Things in the human body",
+      "Elements in the periodic table",
+      "Famous bridges",
+      "Mountains and mountain ranges",
+      "Famous explorers",
+      "Famous islands",
+      "Types of cloud or weather",
+      "Things with a number in their name",
+      "Oceans, seas and lakes",
+      "Types of tree",
+      "Famous buildings",
+      "Greek and Roman gods",
+      "Famous authors",
+      "Things you learn in school",
+      "Shapes",
+      "Famous songs with a colour in the title",
+      "Types of fish"
+    ]
+  }
+}

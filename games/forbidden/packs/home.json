@@ -1,0 +1,391 @@
+{
+  "id": "home",
+  "title": "Home and Garden",
+  "emoji": "🏡",
+  "blurb": "Sofas, sheds and sprinklers. The stuff behind your own front door.",
+  "order": 40,
+  "content": {
+    "cards": [
+      {
+        "word": "Sofa",
+        "taboo": [
+          "couch",
+          "sit",
+          "cushions",
+          "lounge",
+          "television"
+        ]
+      },
+      {
+        "word": "Doormat",
+        "taboo": [
+          "welcome",
+          "feet",
+          "front",
+          "wipe",
+          "entrance"
+        ]
+      },
+      {
+        "word": "Wardrobe",
+        "taboo": [
+          "clothes",
+          "hang",
+          "bedroom",
+          "door",
+          "closet"
+        ]
+      },
+      {
+        "word": "Curtains",
+        "taboo": [
+          "window",
+          "close",
+          "fabric",
+          "drape",
+          "rail"
+        ]
+      },
+      {
+        "word": "Bathtub",
+        "taboo": [
+          "soak",
+          "bubbles",
+          "water",
+          "tap",
+          "bathroom"
+        ]
+      },
+      {
+        "word": "Shower",
+        "taboo": [
+          "wash",
+          "water",
+          "soap",
+          "head",
+          "bathroom"
+        ]
+      },
+      {
+        "word": "Letterbox",
+        "taboo": [
+          "post",
+          "mail",
+          "front",
+          "envelope",
+          "flag"
+        ]
+      },
+      {
+        "word": "Garden shed",
+        "taboo": [
+          "tools",
+          "backyard",
+          "wooden",
+          "storage",
+          "mower"
+        ]
+      },
+      {
+        "word": "Sprinkler",
+        "taboo": [
+          "water",
+          "lawn",
+          "garden",
+          "spray",
+          "hose"
+        ]
+      },
+      {
+        "word": "Hammock",
+        "taboo": [
+          "swing",
+          "lazy",
+          "trees",
+          "lie",
+          "rope"
+        ]
+      },
+      {
+        "word": "Chimney",
+        "taboo": [
+          "smoke",
+          "fire",
+          "roof",
+          "santa",
+          "bricks"
+        ]
+      },
+      {
+        "word": "Fireplace",
+        "taboo": [
+          "logs",
+          "warm",
+          "flames",
+          "hearth",
+          "winter"
+        ]
+      },
+      {
+        "word": "Clothesline",
+        "taboo": [
+          "washing",
+          "peg",
+          "dry",
+          "hang",
+          "backyard"
+        ]
+      },
+      {
+        "word": "Washing machine",
+        "taboo": [
+          "clothes",
+          "spin",
+          "laundry",
+          "soap",
+          "cycle"
+        ]
+      },
+      {
+        "word": "Dishwasher",
+        "taboo": [
+          "plates",
+          "dirty",
+          "clean",
+          "soap",
+          "kitchen"
+        ]
+      },
+      {
+        "word": "Bookshelf",
+        "taboo": [
+          "novels",
+          "shelves",
+          "library",
+          "read",
+          "wall"
+        ]
+      },
+      {
+        "word": "Wallpaper",
+        "taboo": [
+          "room",
+          "pattern",
+          "paste",
+          "decorate",
+          "roll"
+        ]
+      },
+      {
+        "word": "Dining table",
+        "taboo": [
+          "eat",
+          "chairs",
+          "dinner",
+          "meal",
+          "family"
+        ]
+      },
+      {
+        "word": "Bunk bed",
+        "taboo": [
+          "kids",
+          "top",
+          "sleep",
+          "ladder",
+          "siblings"
+        ]
+      },
+      {
+        "word": "Bedside lamp",
+        "taboo": [
+          "light",
+          "night",
+          "bed",
+          "table",
+          "switch"
+        ]
+      },
+      {
+        "word": "Welcome mat",
+        "taboo": [
+          "door",
+          "front",
+          "step",
+          "visitors",
+          "wipe"
+        ]
+      },
+      {
+        "word": "Fence",
+        "taboo": [
+          "backyard",
+          "boundary",
+          "wood",
+          "neighbour",
+          "gate"
+        ]
+      },
+      {
+        "word": "Swimming pool",
+        "taboo": [
+          "water",
+          "dive",
+          "backyard",
+          "laps",
+          "splash"
+        ]
+      },
+      {
+        "word": "Trampoline",
+        "taboo": [
+          "bounce",
+          "jump",
+          "net",
+          "kids",
+          "springs"
+        ]
+      },
+      {
+        "word": "Garage",
+        "taboo": [
+          "car",
+          "park",
+          "door",
+          "tools",
+          "house"
+        ]
+      },
+      {
+        "word": "Vegie patch",
+        "taboo": [
+          "tomatoes",
+          "garden",
+          "dirt",
+          "grow",
+          "plants"
+        ]
+      },
+      {
+        "word": "Compost",
+        "taboo": [
+          "scraps",
+          "rotting",
+          "garden",
+          "bin",
+          "soil"
+        ]
+      },
+      {
+        "word": "Doorknob",
+        "taboo": [
+          "turn",
+          "handle",
+          "open",
+          "round",
+          "brass"
+        ]
+      },
+      {
+        "word": "Welcome home",
+        "taboo": [
+          "back",
+          "return",
+          "arrive",
+          "door",
+          "house"
+        ]
+      },
+      {
+        "word": "Skylight",
+        "taboo": [
+          "roof",
+          "window",
+          "ceiling",
+          "sun",
+          "glass"
+        ]
+      },
+      {
+        "word": "Rug",
+        "taboo": [
+          "floor",
+          "carpet",
+          "woven",
+          "mat",
+          "living"
+        ]
+      },
+      {
+        "word": "Spare room",
+        "taboo": [
+          "guest",
+          "extra",
+          "bed",
+          "visitors",
+          "stay"
+        ]
+      },
+      {
+        "word": "Pot plant",
+        "taboo": [
+          "leaves",
+          "soil",
+          "indoor",
+          "water",
+          "green"
+        ]
+      },
+      {
+        "word": "Light switch",
+        "taboo": [
+          "flick",
+          "wall",
+          "on",
+          "off",
+          "electricity"
+        ]
+      },
+      {
+        "word": "Toilet paper",
+        "taboo": [
+          "roll",
+          "bathroom",
+          "white",
+          "tissue",
+          "wipe"
+        ]
+      },
+      {
+        "word": "Bean bag",
+        "taboo": [
+          "seat",
+          "floppy",
+          "beads",
+          "lounge",
+          "comfy"
+        ]
+      },
+      {
+        "word": "Cuckoo clock",
+        "taboo": [
+          "bird",
+          "swiss",
+          "hour",
+          "wooden",
+          "chime"
+        ]
+      },
+      {
+        "word": "Front porch",
+        "taboo": [
+          "verandah",
+          "steps",
+          "house",
+          "rocking",
+          "chair"
+        ]
+      }
+    ]
+  }
+}

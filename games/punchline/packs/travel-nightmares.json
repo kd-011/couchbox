@@ -1,0 +1,174 @@
+{
+  "id": "travel-nightmares",
+  "title": "Travel Nightmares",
+  "emoji": "✈️",
+  "blurb": "Delays, dodgy hostels and the wrong airport.",
+  "tags": [
+    "travel"
+  ],
+  "order": 120,
+  "content": {
+    "prompts": [
+      {
+        "id": "tr01",
+        "text": "The worst announcement to hear at the airport"
+      },
+      {
+        "id": "tr02",
+        "text": "A terrible name for an airline"
+      },
+      {
+        "id": "tr03",
+        "text": "What the pilot says when the engine makes a funny noise"
+      },
+      {
+        "id": "tr04",
+        "text": "The worst thing to find in your hotel room"
+      },
+      {
+        "id": "tr05",
+        "text": "A bad name for a hostel"
+      },
+      {
+        "id": "tr06",
+        "text": "The worst person to sit next to on a long flight"
+      },
+      {
+        "id": "tr07",
+        "text": "Something you should never say to customs"
+      },
+      {
+        "id": "tr08",
+        "text": "What the sat nav says when you are lost in a foreign country"
+      },
+      {
+        "id": "tr09",
+        "text": "The worst souvenir to bring home"
+      },
+      {
+        "id": "tr10",
+        "text": "A rejected tourist slogan for a very boring town"
+      },
+      {
+        "id": "tr11",
+        "text": "The worst thing to do on a packed train"
+      },
+      {
+        "id": "tr12",
+        "text": "A terrible travel tip from a stranger"
+      },
+      {
+        "id": "tr13",
+        "text": "What your luggage does while you are not looking"
+      },
+      {
+        "id": "tr14",
+        "text": "The worst reason to miss a flight"
+      },
+      {
+        "id": "tr15",
+        "text": "A bad name for a cruise ship"
+      },
+      {
+        "id": "tr16",
+        "text": "What the tour guide says when he has run out of facts"
+      },
+      {
+        "id": "tr17",
+        "text": "The worst thing to get stuck in during a delay"
+      },
+      {
+        "id": "tr18",
+        "text": "Something not to say to a taxi driver in a new city"
+      },
+      {
+        "id": "tr19",
+        "text": "A very suspicious item in your carry-on"
+      },
+      {
+        "id": "tr20",
+        "text": "The worst thing to hear from the hotel front desk at 2am"
+      },
+      {
+        "id": "tr21",
+        "text": "A rejected theme for a theme park"
+      },
+      {
+        "id": "tr22",
+        "text": "What the other passengers are thinking when your toddler screams"
+      },
+      {
+        "id": "tr23",
+        "text": "The worst food you can try on holiday"
+      },
+      {
+        "id": "tr24",
+        "text": "A bad way to announce you have lost your passport"
+      },
+      {
+        "id": "tr25",
+        "text": "The worst place to get lost on honeymoon"
+      },
+      {
+        "id": "tr26",
+        "text": "What the camel said to the tourist"
+      },
+      {
+        "id": "tr27",
+        "text": "A terrible view from your hotel balcony"
+      },
+      {
+        "id": "tr28",
+        "text": "The worst thing to do on the first night of a road trip"
+      },
+      {
+        "id": "tr29",
+        "text": "What the caravan park manager says to every new arrival"
+      },
+      {
+        "id": "tr30",
+        "text": "The least helpful phrase in a foreign phrasebook"
+      },
+      {
+        "id": "tr31",
+        "text": "Something that should never be on a hotel buffet"
+      },
+      {
+        "id": "tr32",
+        "text": "The worst time to realise you left the oven on"
+      },
+      {
+        "id": "tr33",
+        "text": "A bad name for a roadside diner"
+      },
+      {
+        "id": "tr34",
+        "text": "What the airline staff really mean by 'complimentary snack'"
+      },
+      {
+        "id": "tr35",
+        "text": "The worst pet to bring on holiday"
+      },
+      {
+        "id": "tr36",
+        "text": "A terrible idea for a tourist attraction"
+      },
+      {
+        "id": "tr37",
+        "text": "The worst thing to hear from the person next to you at the window seat"
+      },
+      {
+        "id": "tr38",
+        "text": "What the beach vendor says when you walk past for the tenth time"
+      },
+      {
+        "id": "tr39",
+        "text": "A bad review for a sunset"
+      },
+      {
+        "id": "tr40",
+        "text": "The worst place to ask for directions"
+      }
+    ]
+  }
+}

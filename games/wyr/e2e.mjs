@@ -6,6 +6,13 @@
 
 const WOLF = /lone wolf/i;
 
+// The cover lifts after its countdown. A shot of the reveal waits for that, and the wait doubles as a
+// guard that the cover can never stick.
+const lifted = (p) => p.waitForFunction(() => {
+  const c = document.querySelector('.mt-reveal-cover');
+  return !c || getComputedStyle(c).opacity === '0';
+}, null, { timeout: 8000 });
+
 export async function pass({ page, variant, h }) {
   await page.locator('.wyr-fork-assign').waitFor();
   await h.shot(page, 'assign');
@@ -19,6 +26,7 @@ export async function pass({ page, variant, h }) {
   await h.hostClick(page, 'Reveal');
   if (variant === 'deadly') await h.expectMoment(page, WOLF, 'deadly-takeover');
   await page.locator('.wyr-fork-reveal').waitFor();
+  await lifted(page);
   await h.shot(page, 'reveal');
   if (variant !== 'standard' && !(await page.locator('.drink').count())) throw new Error('no drink prompt for the minority');
   if (variant === 'deadly' && !(await page.locator('.drink-shot').count())) throw new Error('no shot for the lone wolf');
@@ -61,8 +69,10 @@ export async function room({ players, host, tv, variant, h }) {
     await h.expectMoment(players[0], WOLF, 'deadly-takeover');
   }
   for (const p of [...players, tv]) await p.locator('.wyr-fork-reveal').waitFor();
+  await lifted(players[0]);
   await h.shot(players[0], 'reveal');
   await tv.locator('.moment').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+  await lifted(tv);
   await h.shot(tv, 'tv-reveal');
   if (variant !== 'standard' && !(await players[0].locator('.drink').count()) && !(await tv.locator('.drink').count())) {
     throw new Error('no drink prompt for the minority');

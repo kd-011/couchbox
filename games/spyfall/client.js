@@ -45,7 +45,13 @@ function locationGrid(view, ui) {
   </div>`;
 }
 
-function outcome(view, ui) {
+function winnerMoment(view, ui) {
+  const top = view.scores.length ? view.scores[0].score : 0;
+  if (!view.over || !top) return '';
+  return ui.winner(view.scores.filter((r) => r.score === top).map((r) => r.id), { sub: ui.plural(top, 'point'), key: `sf-over-${view.round}-${view.scores[0].id}` });
+}
+
+function outcome(view, ui, { board = true } = {}) {
   const { html } = ui;
   const r = view.result;
   const spyName = ui.name(r.spyId);
@@ -58,19 +64,19 @@ function outcome(view, ui) {
     lastChanceWrong: `${spyName} couldn't name the location in time.`,
   };
   const roleRows = Object.entries(r.roles || {});
-  // One burst per moment: the game ending, else the crew catching the spy.
-  const fxKey = `sf-${view.over ? 'over' : 'caught'}-${view.round}-${r.spyId}-${r.location.key}`;
-  const fx = view.over || !r.spyWins ? html` data-fx="confetti" data-fx-key="${fxKey}"` : '';
-  return html`<div class="sf-result ${r.spyWins ? 'lose' : 'win'}">
-    <h2 class="sf-headline"${fx}>${headline}</h2>
+  // The verdict, the place and the spy sit under the shared cover, so nobody reads it early.
+  const verdict = html`<h2 class="sf-headline">${headline}</h2>
     <p class="sf-sub2">${subs[r.reason] || ''}</p>
     <div class="sf-reveal">
       <div><span>The location</span><strong>${r.location.label}</strong></div>
       <div><span>The spy</span><strong class="sf-who">${ui.avatar(r.spyId, 28)} ${spyName}</strong></div>
-    </div>
+    </div>`;
+  return html`<div class="sf-result ${r.spyWins ? 'lose' : 'win'}">
+    ${ui.reveal(verdict, { key: `sf-verdict-${view.round}-${r.spyId}-${r.location.key}`, hold: 1400, label: 'Who?' })}
     ${roleRows.length ? html`<ul class="sf-roles">${roleRows.map(([id, role], i) => html`<li style="--i:${i}">${ui.avatar(id, 24)}<span>${ui.name(id)}</span><span class="role">${role}</span></li>`)}</ul>` : ''}
     ${ui.drinks(r.drinks)}
-    ${view.scores ? html`<h3 class="sec">${view.over ? `Final scores after ${view.round} rounds` : `Scores after round ${view.round} of ${view.rounds}`}</h3>${ui.scores(view.scores)}` : ''}
+    ${winnerMoment(view, ui)}
+    ${board && view.scores ? html`<h3 class="sec">${view.over ? `Final scores after ${view.round} rounds` : `Scores after round ${view.round} of ${view.rounds}`}</h3>${ui.scores(view.scores, { prev: view.prevScores })}` : ''}
   </div>`;
 }
 
@@ -91,6 +97,11 @@ export function player(view, ui) {
           ? html`<div class="waiting-line">${ui.icon('check', 18)} ${view.seen.length} of ${view.players.length} ready</div>
                  ${ui.mode === 'room' ? ui.roster(view.players, { mark: view.seen, size: 28 }) : ''}`
           : html`<button class="btn btn-primary btn-xl" data-act="seen">${ui.mode === 'pass' ? 'Got it, hide my card' : 'Got it'}</button>`}
+      </div>`;
+    case 'go':
+      return html`<div class="sf-stage">
+        ${ui.countIn({ key: `sf-go-${view.round}` })}
+        ${peek(view, ui)}
       </div>`;
     case 'discuss': {
       const isSpy = view.card.role === 'spy';
@@ -124,13 +135,14 @@ export function player(view, ui) {
     case 'spyLastChance': {
       if (view.card.role === 'spy') {
         return html`<div class="sf-stage">
-          <h2 class="sf-last">Caught. Last chance</h2>
+          <h2 class="sf-last">Caught. Only you can guess</h2>
           ${ui.countdown(view.timer, { ring: true, size: 150 })}
           ${locationGrid(view, ui)}
         </div>`;
       }
       return html`<div class="sf-stage">
         <h2 class="sf-last">${ui.name(view.accused)} was the spy</h2>
+        <p class="lead-line">Only ${ui.name(view.accused)} can guess now</p>
         ${ui.countdown(view.timer, { ring: true, size: 180 })}
         ${ui.deadlyNote('Guess wrong and the spy takes a shot')}
       </div>`;
@@ -144,13 +156,18 @@ export function player(view, ui) {
 
 export function tv(view, ui) {
   const { html } = ui;
-  const scores = view.scores && view.scores.some((x) => x.score) && ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
+  const scores = view.scores && view.scores.some((x) => x.score) && ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8, prev: view.phase === 'result' ? view.prevScores : null })}</aside>` : '';
   switch (view.phase) {
     case 'reveal':
       return html`<div class="tv-stage">
         <h2 class="tv-big">Check your phone</h2>
         <p class="tv-sub">Round ${view.round} of ${view.rounds}</p>
         ${ui.roster(view.players, { mark: view.seen })}
+      </div>${scores}`;
+    case 'go':
+      return html`<div class="tv-stage">
+        ${ui.countIn({ key: `sf-go-${view.round}` })}
+        ${ui.surface === 'tv' ? html`<p class="tv-sub">Round ${view.round} of ${view.rounds}. Ask questions in character</p>` : ''}
       </div>${scores}`;
     case 'discuss':
       return html`<div class="tv-stage">
@@ -178,11 +195,11 @@ export function tv(view, ui) {
       return html`<div class="tv-stage">
         <h2 class="sf-last">${ui.name(view.accused)} was the spy</h2>
         ${ui.countdown(view.timer, { ring: true, size: ui.surface === 'tv' ? 320 : 200 })}
-        ${ui.surface === 'tv' ? html`<p class="tv-sub">One last guess at the location</p>` : ''}
+        <p class="${ui.surface === 'tv' ? 'tv-sub' : 'lead-line'}">Only ${ui.name(view.accused)} can guess the location now</p>
         ${ui.deadlyNote('Guess wrong and the spy takes a shot')}
       </div>${scores}`;
     case 'result':
-      return html`<div class="tv-stage tv-result">${outcome({ ...view, scores: ui.surface === 'tv' ? null : view.scores }, ui)}</div>${scores}`;
+      return html`<div class="tv-stage tv-result">${outcome(view, ui, { board: ui.surface !== 'tv' })}</div>${scores}`;
     default:
       return '';
   }
@@ -246,6 +263,7 @@ export function now(view, ui) {
   if (ui.surface === 'shared') {
     switch (view.phase) {
       case 'reveal': return { text: 'Pass the phone round to check cards', tone: 'act' };
+      case 'go': return { text: 'Get ready. Questions start now', tone: 'watch' };
       case 'discuss': return { text: 'Ask each other questions out loud', tone: 'watch' };
       case 'vote': return { text: 'Vote out loud, then tap who went out', tone: 'act' };
       case 'spyLastChance': return { text: `Hand the phone to ${ui.name(view.accused)}`, tone: 'act' };
@@ -258,6 +276,8 @@ export function now(view, ui) {
     case 'reveal':
       if (!view.seenMe) return { text: 'Flip your card, then tap Got it', tone: 'act' };
       return { text: waitingFor(view.players.filter((id) => !view.seen.includes(id)), ui), tone: 'wait' };
+    case 'go':
+      return { text: 'Get ready. Questions start now', tone: 'watch' };
     case 'discuss':
       return { text: 'Ask each other questions out loud', tone: 'watch' };
     case 'vote':

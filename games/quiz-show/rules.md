@@ -3,11 +3,11 @@
 A full quiz night with a board, a buzzer and a final wager.
 
 1. **Pick a tile.** The host picks a tile off the board. Each tile is a category and a round type: multiple choice, a buzzer round, an emoji round or true-or-false.
-2. **Play the round.**
+2. **Play the round.** A 3, 2, 1, Go count-in shows the tile first. The question and its clock go up at Go, so speed scoring is fair.
    - *Multiple choice* and *true-or-false*: answer against the clock. Faster correct answers score more.
    - *Emoji round*: guess what the emoji clue means, from four options.
    - *Buzzer round*: first to buzz gets to answer. Get it wrong and the buzzer reopens for everyone else. On your own phone, type your answer and it is judged automatically. On one phone, the quizmaster holding it hears the answer out loud and taps Correct or Wrong.
-3. **Reveal, then standings.** The correct answer is revealed, points are added, and the leaderboard updates before the next tile.
+3. **Reveal, then standings.** The correct answer comes out from under a cover, points are added, and the leaderboard counts each gain up before the next tile. Phones and the TV always show the same points.
 4. **Final wager.** Once the board is empty, everyone wagers any amount up to their score, then answers one last question. Get it right and you gain the wager; get it wrong and you lose it.
 
 **Pass and play:** everyone is split into two teams. Whoever is holding the phone reads the questions aloud and taps on behalf of each team, like a quizmaster running the show.

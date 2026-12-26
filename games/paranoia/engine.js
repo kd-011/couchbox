@@ -5,7 +5,7 @@
 // Phases: ask -> target -> answer -> result -> (nextRound) ask ...
 import {
   shuffle, pick, fail, addScore, leaderboard,
-  sip, shot, isDeadly, deadlyCard, gameOver,
+  sip, shot, isDeadly, deadlyCard, stat, gameOver,
 } from '../_kit/kit.js';
 
 export const meta = {
@@ -22,13 +22,14 @@ export const meta = {
   minutes: [10, 20],
   vibes: ['silly'],
   modes: ['pass', 'room'],
+  remote: false,  // a question whispered across the table
   howto: [
     'The Asker reads a secret question and whispers it to one player',
     'That player answers out loud with a name from the table',
     'A coin flip decides if the question gets read out to everyone',
   ],
   variants: {
-    standard: 'Revealed or kept secret, the Asker always scores a point for keeping the game moving.',
+    standard: 'Whoever gets named scores a point. Most names after the last round wins.',
     drinking: 'If the coin reveals it, the named player sips 2.',
     deadly: 'If the coin reveals it, the named player takes a shot.',
   },
@@ -74,6 +75,7 @@ function deal(state, ctx) {
   state.targetId = null;
   state.namedId = null;
   state.result = null;
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
   state.phase = 'ask';
 }
 
@@ -86,6 +88,9 @@ export function init(ctx) {
     turnIndex: 0,
     used: [],
     scores: {},
+    prevScores: {},
+    named: {},
+    gameKey: String(ctx.now),
     question: null,
     askerId: null,
     targetId: null,
@@ -100,7 +105,8 @@ export function init(ctx) {
 }
 
 // The coin flip happens right here, the instant the answer is recorded: no
-// separate host "flip" step. Always keep score, even when the mystery wins.
+// separate host "flip" step. The player named scores, so the board says who
+// the table keeps pointing at; the Asker's reward is the coin.
 function resolveAnswer(state, ctx) {
   const revealed = ctx.rng() < 0.5;
   const drinks = [];
@@ -108,9 +114,12 @@ function resolveAnswer(state, ctx) {
     const why = 'the coin revealed it';
     drinks.push(isDeadly(state) ? shot(state, state.namedId, why) : sip(state, state.namedId, 2, why));
   }
-  addScore(state, state.askerId, 1);
+  addScore(state, state.namedId, 1);
+  state.named[state.namedId] = (state.named[state.namedId] || 0) + 1;
+  stat(state, state.namedId, 'guilty');
   state.result = {
-    question: state.question, targetId: state.targetId, namedId: state.namedId, revealed, drinks: drinks.filter(Boolean),
+    question: state.question, targetId: state.targetId, namedId: state.namedId, namedCount: state.named[state.namedId],
+    revealed, drinks: drinks.filter(Boolean),
   };
   state.phase = 'result';
   if (state.round >= (state.options.rounds || 8)) gameOver(state);
@@ -183,6 +192,7 @@ function resultView(state) {
   return {
     targetId: r.targetId,
     namedId: r.namedId,
+    namedCount: r.namedCount,
     revealed: r.revealed,
     question: r.revealed ? r.question : null,
     drinks: r.drinks,
@@ -190,16 +200,21 @@ function resultView(state) {
 }
 
 function common(state) {
+  const board = leaderboard(state, ids(state));
+  const best = board.length ? board[0].score : 0;
   return {
     phase: state.phase,
     round: state.round,
     rounds: state.options.rounds || 8,
+    gameKey: state.gameKey || '',
     over: !!state.$over,
     players: ids(state),
     askerId: state.askerId,
     targetId: state.targetId,
     namedId: state.namedId,
-    scores: leaderboard(state, ids(state)),
+    scores: board,
+    prevScores: state.prevScores,
+    winners: state.$over && best > 0 ? board.filter((r) => r.score === best).map((r) => r.id) : [],
     result: resultView(state),
   };
 }

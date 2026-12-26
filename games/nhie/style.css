@@ -27,8 +27,6 @@
 
 /* the final */
 .nhie-final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.nhie-champ { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: nhie-count 0.6s var(--spring) both; }
-.nhie-champ span { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 800 16px var(--display); }
 .nhie-headline { font: 800 clamp(40px, 12vw, 58px)/0.96 var(--display); font-stretch: 78%; letter-spacing: -0.03em; max-width: 14ch; animation: nhie-in 0.5s var(--spring) 0.15s both; }
 
 /* the TV */
@@ -41,8 +39,24 @@
 .tv-surface .nhie-reveal .roster li { font-size: 1.6vw; }
 .tv-surface .nhie-lonely { font-size: 1.4vw; padding: 0.6vw 1.4vw; }
 .tv-surface .nhie-headline { font-size: 6vw; max-width: 60vw; }
-.tv-surface .nhie-champ span { font-size: 1.6vw; }
-.tv-surface .nhie-champ .av { --s: 9vw !important; }
 .tv-surface .nhie-final .scores { max-width: 42vw; }
 .tv-surface .nhie-final .scores li { font-size: 1.4vw; padding: 0.7vw 1.2vw; }
 .tv-surface .nhie-final .scores .pts { font-size: 2vw; }
+
+/* the beat before the split: 2, 1 over the cover, then it lifts */
+.nhie-drama { position: relative; width: 100%; }
+.nhie-drama-count { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.nhie-drama-count .mt-countin b { color: var(--accent-ink); }
+.nhie-drama-count .mt-countin b.go { color: transparent; }
+.nhie-body { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.nhie-body .mt-delta { animation-delay: var(--hold, 0ms); }
+
+/* the Deadly dare */
+.nhie-dare { width: 100%; max-width: 460px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; border-radius: 22px; background: var(--surface-2); }
+.nhie-dare-for { display: inline-flex; align-items: center; gap: 8px; color: var(--deadly); font: 800 14px var(--display); font-stretch: 84%; letter-spacing: 0.06em; text-transform: uppercase; }
+.nhie-dare-text { font: 800 22px/1.1 var(--display); font-stretch: 84%; letter-spacing: -0.02em; }
+.nhie-dare-pick { width: 100%; display: grid; gap: 10px; }
+.nhie-dare.is-done .nhie-dare-text, .nhie-dare.is-skipped .nhie-dare-text { color: var(--dim); }
+.tv-surface .nhie-dare { max-width: 44vw; padding: 1.4vw; }
+.tv-surface .nhie-dare-for { font-size: 1.2vw; }
+.tv-surface .nhie-dare-text { font-size: 2.2vw; }

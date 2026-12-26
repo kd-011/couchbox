@@ -5,6 +5,13 @@
 
 const SECOND = /second skip/i;
 
+// The cover lifts after its countdown. A shot of the reveal waits for that, and the wait doubles as a
+// guard that the cover can never stick.
+const lifted = (p) => p.waitForFunction(() => {
+  const c = document.querySelector('.mt-reveal-cover');
+  return !c || getComputedStyle(c).opacity === '0';
+}, null, { timeout: 8000 });
+
 export async function pass({ page, variant, h }) {
   // Pass and play has no private step here: the shared screen (tv()) is
   // read-only, exactly like a room TV, and every move goes through the
@@ -21,8 +28,11 @@ export async function pass({ page, variant, h }) {
         .catch(() => { throw new Error('second skip not telegraphed on the prompt'); });
       await h.shot(page, 'deadly-note');
     } else if (await page.locator('.deadly-note').count()) throw new Error(`turn ${t}: skip warning shown before a first skip`);
-    if (t === 1) await h.shot(page, 'reveal');
-    await h.hostClick(page, 'Skipped');
+    if (t === 1) { await lifted(page); await h.shot(page, 'reveal'); }
+    const price = variant === 'standard' ? 'Skip it' : t === 4 && variant === 'deadly' ? 'Skip, take a shot' : 'Skip, drink 2';
+    await page.locator('.hostbar .btn', { hasText: price }).waitFor({ timeout: 3000 })
+      .catch(() => { throw new Error(`skip button does not read "${price}"`); });
+    await h.hostClick(page, price);
     if (variant === 'deadly' && t === 4) await h.expectMoment(page, SECOND, 'deadly-takeover');
     await page.locator('.tod-result').waitFor();
     if (last) {
@@ -57,11 +67,16 @@ export async function room({ players, host, tv, variant, h }) {
       await h.shot(tv, 'tv-deadly-note');
     }
     if (t === 1) {
+      await lifted(players[0]);
       await h.shot(players[0], 'reveal');
+      await lifted(tv);
       await h.shot(tv, 'tv-reveal');
       if ((await tv.content()).includes('data-act="resolve"')) throw new Error('TV should not carry its own action buttons');
     }
-    await h.hostClick(host, 'Skipped');
+    const price = variant === 'standard' ? 'Skip it' : t === 4 && variant === 'deadly' ? 'Skip, take a shot' : 'Skip, drink 2';
+    await host.locator('.hostbar .btn', { hasText: price }).waitFor({ timeout: 3000 })
+      .catch(() => { throw new Error(`skip button does not read "${price}"`); });
+    await h.hostClick(host, price);
     if (variant === 'deadly' && t === 4) {
       await tv.locator('.moment.revealed').waitFor({ timeout: 8000 });
       await h.shot(tv, 'tv-deadly-takeover');

@@ -24,5 +24,5 @@ Only `main`.
 ## What is not
 
 - Problems that need the Node port exposed directly to the internet, because the `CF-Connecting-IP` header can then be spoofed (the README says not to do this)
-- Findings in OpenRouter, Kokoro or any other third-party service
+- Findings in OpenRouter or any other third-party service
 - Your own deployment's proxy or firewall configuration

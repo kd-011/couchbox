@@ -1,0 +1,214 @@
+{
+  "id": "island",
+  "title": "Castaway",
+  "emoji": "🏝️",
+  "blurb": "Survival, strandings and very poor rescue plans.",
+  "tags": [
+    "travel"
+  ],
+  "order": 10,
+  "content": {
+    "themes": [
+      {
+        "topic": "Things to wash up on the beach",
+        "low": "Heartbreaking",
+        "high": "Jackpot"
+      },
+      {
+        "topic": "Ways to signal a passing plane",
+        "low": "Embarrassing",
+        "high": "Instantly rescued"
+      },
+      {
+        "topic": "Coconut uses",
+        "low": "Pointless",
+        "high": "Miracle"
+      },
+      {
+        "topic": "Island neighbours",
+        "low": "Terrifying",
+        "high": "Lovely"
+      },
+      {
+        "topic": "Rescue boat captains",
+        "low": "Will leave you there",
+        "high": "Will give you a snack"
+      },
+      {
+        "topic": "Things to build out of driftwood",
+        "low": "Death trap",
+        "high": "Five star resort"
+      },
+      {
+        "topic": "Fishing techniques",
+        "low": "Starve in a week",
+        "high": "Eat like royalty"
+      },
+      {
+        "topic": "Emergency rations",
+        "low": "Grim",
+        "high": "Gourmet"
+      },
+      {
+        "topic": "Things to carve in a tree",
+        "low": "Sad",
+        "high": "Legendary"
+      },
+      {
+        "topic": "Island rules",
+        "low": "Tyranny",
+        "high": "Paradise"
+      },
+      {
+        "topic": "Shelters",
+        "low": "Sleeps with the crabs",
+        "high": "Sleeps like a king"
+      },
+      {
+        "topic": "Things to wave at a helicopter",
+        "low": "Unhelpful",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Lifeboat passengers",
+        "low": "Let them swim",
+        "high": "Save them first"
+      },
+      {
+        "topic": "Messages in a bottle",
+        "low": "Spam",
+        "high": "Love letter"
+      },
+      {
+        "topic": "Crab encounters",
+        "low": "Peaceful",
+        "high": "Extremely personal"
+      },
+      {
+        "topic": "Names for your island",
+        "low": "Depressing",
+        "high": "Holiday brochure"
+      },
+      {
+        "topic": "Ways to light a fire",
+        "low": "Burn yourself",
+        "high": "Boy scout champion"
+      },
+      {
+        "topic": "Things to say to a volleyball",
+        "low": "Concerning",
+        "high": "Therapeutic"
+      },
+      {
+        "topic": "Sunburn levels",
+        "low": "Mild",
+        "high": "Medical emergency"
+      },
+      {
+        "topic": "Drinks on the beach",
+        "low": "Warm and flat",
+        "high": "Sunset perfection"
+      },
+      {
+        "topic": "Things to do on day three",
+        "low": "Panic",
+        "high": "Pure bliss"
+      },
+      {
+        "topic": "Beach birds",
+        "low": "Thieves",
+        "high": "Friends"
+      },
+      {
+        "topic": "Maps to buried treasure",
+        "low": "Obvious fake",
+        "high": "Real thing"
+      },
+      {
+        "topic": "Rafts",
+        "low": "Sinks",
+        "high": "Sails"
+      },
+      {
+        "topic": "Things to find in a cave",
+        "low": "Run",
+        "high": "Move in"
+      },
+      {
+        "topic": "Tides",
+        "low": "Annoying",
+        "high": "Magical"
+      },
+      {
+        "topic": "Island food chain positions",
+        "low": "Bottom of it",
+        "high": "Top of it"
+      },
+      {
+        "topic": "Plane crash survivors",
+        "low": "First to go",
+        "high": "Last to go"
+      },
+      {
+        "topic": "Palm trees",
+        "low": "Tragic",
+        "high": "Majestic"
+      },
+      {
+        "topic": "Footprints in the sand",
+        "low": "Mine",
+        "high": "Someone else's"
+      },
+      {
+        "topic": "Things to yell into the ocean",
+        "low": "Pointless",
+        "high": "Therapeutic"
+      },
+      {
+        "topic": "Campfire songs",
+        "low": "Tragic",
+        "high": "Triumphant"
+      },
+      {
+        "topic": "Hammock quality",
+        "low": "Back breaker",
+        "high": "Cloud"
+      },
+      {
+        "topic": "Bugs",
+        "low": "Fine",
+        "high": "Absolutely not"
+      },
+      {
+        "topic": "Treasure chest contents",
+        "low": "Rubbish",
+        "high": "Fortune"
+      },
+      {
+        "topic": "Ways to count the days",
+        "low": "Insane",
+        "high": "Organised"
+      },
+      {
+        "topic": "Island weather",
+        "low": "Nightmare",
+        "high": "Postcard"
+      },
+      {
+        "topic": "Jellyfish encounters",
+        "low": "Brief",
+        "high": "Lasting"
+      },
+      {
+        "topic": "Lighthouses",
+        "low": "Gloomy",
+        "high": "Hopeful"
+      },
+      {
+        "topic": "Rescue day feelings",
+        "low": "Awkward",
+        "high": "Overjoyed"
+      }
+    ]
+  }
+}

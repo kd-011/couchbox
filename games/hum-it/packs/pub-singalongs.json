@@ -1,0 +1,182 @@
+{
+  "id": "pub-singalongs",
+  "title": "Pub Singalongs",
+  "emoji": "🍻",
+  "blurb": "The songs everyone knows the chorus to, whether they like it or not.",
+  "tags": [
+    "genre"
+  ],
+  "order": 80,
+  "content": {
+    "songs": [
+      {
+        "title": "Sweet Caroline",
+        "artist": "Neil Diamond"
+      },
+      {
+        "title": "American Pie",
+        "artist": "Don McLean"
+      },
+      {
+        "title": "Take Me Home, Country Roads",
+        "artist": "John Denver"
+      },
+      {
+        "title": "Rockin' All Over the World",
+        "artist": "Status Quo"
+      },
+      {
+        "title": "Daydream Believer",
+        "artist": "The Monkees"
+      },
+      {
+        "title": "I'm a Believer",
+        "artist": "The Monkees"
+      },
+      {
+        "title": "Delilah",
+        "artist": "Tom Jones"
+      },
+      {
+        "title": "Sex Bomb",
+        "artist": "Tom Jones"
+      },
+      {
+        "title": "It's Not Unusual",
+        "artist": "Tom Jones"
+      },
+      {
+        "title": "Proud Mary",
+        "artist": "Creedence Clearwater Revival"
+      },
+      {
+        "title": "Bad Moon Rising",
+        "artist": "Creedence Clearwater Revival"
+      },
+      {
+        "title": "Have You Ever Seen the Rain?",
+        "artist": "Creedence Clearwater Revival"
+      },
+      {
+        "title": "Twist and Shout",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "Brown Eyed Girl",
+        "artist": "Van Morrison"
+      },
+      {
+        "title": "Wagon Wheel",
+        "artist": "Old Crow Medicine Show"
+      },
+      {
+        "title": "Mustang Sally",
+        "artist": "Wilson Pickett"
+      },
+      {
+        "title": "Hit the Road Jack",
+        "artist": "Ray Charles"
+      },
+      {
+        "title": "Build Me Up Buttercup",
+        "artist": "The Foundations"
+      },
+      {
+        "title": "Is This the Way to Amarillo",
+        "artist": "Tony Christie"
+      },
+      {
+        "title": "Hi Ho Silver Lining",
+        "artist": "Jeff Beck"
+      },
+      {
+        "title": "Y.M.C.A.",
+        "artist": "Village People"
+      },
+      {
+        "title": "Living Next Door to Alice",
+        "artist": "Smokie"
+      },
+      {
+        "title": "Mony Mony",
+        "artist": "Billy Idol"
+      },
+      {
+        "title": "Black Betty",
+        "artist": "Ram Jam"
+      },
+      {
+        "title": "Rock Around the Clock",
+        "artist": "Bill Haley and His Comets"
+      },
+      {
+        "title": "Great Balls of Fire",
+        "artist": "Jerry Lee Lewis"
+      },
+      {
+        "title": "Let's Twist Again",
+        "artist": "Chubby Checker"
+      },
+      {
+        "title": "Splish Splash",
+        "artist": "Bobby Darin"
+      },
+      {
+        "title": "Walking on Sunshine",
+        "artist": "Katrina and the Waves"
+      },
+      {
+        "title": "Dancing in the Dark",
+        "artist": "Bruce Springsteen"
+      },
+      {
+        "title": "Born to Run",
+        "artist": "Bruce Springsteen"
+      },
+      {
+        "title": "Summer of '69",
+        "artist": "Bryan Adams"
+      },
+      {
+        "title": "(Everything I Do) I Do It for You",
+        "artist": "Bryan Adams"
+      },
+      {
+        "title": "Pinball Wizard",
+        "artist": "The Who"
+      },
+      {
+        "title": "Hey Soul Sister",
+        "artist": "Train"
+      },
+      {
+        "title": "Don't Stop Me Now",
+        "artist": "Queen"
+      },
+      {
+        "title": "I'm Gonna Be (500 Miles)",
+        "artist": "The Proclaimers"
+      },
+      {
+        "title": "Bohemian Rhapsody",
+        "artist": "Queen"
+      },
+      {
+        "title": "We Are the Champions",
+        "artist": "Queen"
+      },
+      {
+        "title": "Love Shack",
+        "artist": "The B-52's"
+      },
+      {
+        "title": "Roll Out the Barrel",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Danny Boy",
+        "artist": "Traditional"
+      }
+    ]
+  }
+}

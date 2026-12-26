@@ -1,0 +1,183 @@
+{
+  "id": "money-talk",
+  "title": "Money Talk",
+  "emoji": "💸",
+  "blurb": "Splurges, bargains and the purchases you would rather not explain.",
+  "tags": [
+    "money",
+    "spending"
+  ],
+  "order": 80,
+  "content": {
+    "prompts": [
+      {
+        "text": "The best thing I have ever bought is...",
+        "spicy": false
+      },
+      {
+        "text": "The biggest waste of money I have ever made was...",
+        "spicy": false
+      },
+      {
+        "text": "If I won a million dollars tomorrow, I would first buy...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always spend too much on is...",
+        "spicy": false
+      },
+      {
+        "text": "The cheapest thing I refuse to compromise on is...",
+        "spicy": false
+      },
+      {
+        "text": "The last thing I bought that I did not need was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would love to own but cannot justify is...",
+        "spicy": false
+      },
+      {
+        "text": "The most I have ever spent on a night out was for...",
+        "spicy": false
+      },
+      {
+        "text": "The subscription I forgot to cancel was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would never spend money on is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have bought three times because I keep losing it is...",
+        "spicy": false
+      },
+      {
+        "text": "My weakness in the supermarket is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I bought on a whim that I use every day is...",
+        "spicy": false
+      },
+      {
+        "text": "The best bargain I have ever found was...",
+        "spicy": false
+      },
+      {
+        "text": "The most I have spent on a gift is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I save up for that people find silly is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I buy every payday is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I ever bought with my own money was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would sell if I needed fast cash is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I borrowed and never gave back is...",
+        "spicy": false
+      },
+      {
+        "text": "If I had a free personal shopper for a day, I would shop for...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have rented or hired once and never again is...",
+        "spicy": false
+      },
+      {
+        "text": "The way I waste money without noticing is...",
+        "spicy": false
+      },
+      {
+        "text": "The way I save money that other people find odd is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would pay a lot to never do again is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I bought for a hobby I gave up on was...",
+        "spicy": false
+      },
+      {
+        "text": "If I could fix one bill in my life, it would be...",
+        "spicy": false
+      },
+      {
+        "text": "The most expensive thing I have ever broken was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I treat myself to when I have had a bad week is...",
+        "spicy": false
+      },
+      {
+        "text": "The last time I paid too much for something simple was for...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would invest in if I knew it would work is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing in my cart right now that I should not buy is...",
+        "spicy": false
+      },
+      {
+        "text": "The impulse buy I made at the checkout this month was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I tell myself is an investment but is not is...",
+        "spicy": false
+      },
+      {
+        "text": "The most useless thing I have ever won or been given is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would give up to save a lot of money is...",
+        "spicy": false
+      },
+      {
+        "text": "The most I have lost on a bet is...",
+        "spicy": true
+      },
+      {
+        "text": "The most expensive night out I regret was spent on...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I have paid for to impress a date is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I have lied to a partner about spending is...",
+        "spicy": true
+      },
+      {
+        "text": "The strangest thing I have ever been paid to do is...",
+        "spicy": true
+      },
+      {
+        "text": "The most I have spent on a single drink or round is...",
+        "spicy": true
+      }
+    ]
+  }
+}

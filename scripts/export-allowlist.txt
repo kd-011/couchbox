@@ -1,7 +1,7 @@
 # Images the export may add or change without a human opening them. One exact path per line: no
 # directories, no globs. Only list pictures a script draws with no real session in them: the README
 # shots from scripts/screenshots.mjs, the gameplay GIF from scripts/demo-gif.mjs, the share card from scripts/og-image.mjs and the social preview
-# made from them. Icons, splash screens and fonts stay off the list on purpose. scripts/export-public.mjs
+# made from them. Icons, splash screens and fonts stay off the list, except the 15 game icons at the end, approved on 2026-12-27. scripts/export-public.mjs
 # reads this file at the ref it exports and stops on any other new or changed image or binary.
 .github/social-preview.png
 docs/screenshots/desktop-home.png
@@ -10,3 +10,18 @@ docs/screenshots/desktop-setup.png
 docs/screenshots/phone-home.png
 docs/screenshots/phone-setup.png
 public/og-image.png
+games/categories/icon.svg
+games/charades/icon.svg
+games/dealer/icon.svg
+games/forbidden/icon.svg
+games/high-low/icon.svg
+games/hot-potato/icon.svg
+games/hum-it/icon.svg
+games/kings-cup/icon.svg
+games/mashup/icon.svg
+games/missions/icon.svg
+games/one-night/icon.svg
+games/pecking-order/icon.svg
+games/punchline/icon.svg
+games/reflex/icon.svg
+games/who-said-it/icon.svg

@@ -1,0 +1,58 @@
+{
+  "id": "sporty",
+  "title": "Sporty",
+  "emoji": "🏉",
+  "blurb": "Whistles, warm-ups and the grand final: forfeits for the sports mad.",
+  "tags": [
+    "sport"
+  ],
+  "order": 60,
+  "content": {
+    "small": [
+      "Do ten jumping jacks and count them out loud.",
+      "Hold a wall sit for ten seconds.",
+      "Blow an imaginary whistle every time a card flips.",
+      "Do a victory lap of the couch.",
+      "Stretch dramatically before every sentence, for one card.",
+      "Do your best goal celebration, knee slide optional.",
+      "Shout \"play on\" after everything anyone says for one card.",
+      "Do a slow motion replay of your last move.",
+      "Give a high five to every player in the room.",
+      "Jog on the spot until the next card is called.",
+      "Take a pretend penalty and describe the miss.",
+      "Do the warm-up chant of a team you invent.",
+      "Call the next card in a sports commentator voice.",
+      "Sit like a player on the bench, towel over the head."
+    ],
+    "medium": [
+      "Commentate the next full round like a grand final, all of it.",
+      "Give a half time team talk to the room, as a very intense coach.",
+      "Do a dramatic slow motion run to the end of the room and back.",
+      "Do ten push ups, or twenty if you dare, out loud.",
+      "Interview yourself after a big loss, in the press room.",
+      "Invent a team chant and get everyone to join in.",
+      "Demonstrate your best move in a sport you have never played.",
+      "Be the referee for one full card and make a dramatic call.",
+      "Do the victory speech of a champion who just lost.",
+      "Act out a team sport using only your face.",
+      "Perform a pre match warm-up chant of your own invention, with a straight face.",
+      "Give a heartfelt apology to the ball.",
+      "Demonstrate your signature goal celebration, with an instant replay."
+    ],
+    "big": [
+      "Run a full post match press conference, asking and answering every question.",
+      "Do a wrestling style entrance, with a name and a theme song.",
+      "Call a whole imaginary match between two players, with commentary and a winner.",
+      "Do a full gym routine in thirty seconds with exaggerated effort and sound.",
+      "Be the room's coach until the next big bust, giving a speech at every card.",
+      "Give a retirement speech as an athlete who is not ready to leave.",
+      "Stage a slow motion race across the room against another player.",
+      "Perform a dramatic documentary about a comeback, narrated by you.",
+      "Lead the room in a victory lap and a team song, with a big finish.",
+      "Do a tearful speech as a captain saying goodbye to the team.",
+      "Teach the room a trick shot, then fail at it spectacularly.",
+      "Read half an hour of local sports news in one minute.",
+      "Present a trophy to a player of your choosing, with a long and emotional speech."
+    ]
+  }
+}

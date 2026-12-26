@@ -74,32 +74,7 @@ export function passTurn(state, ctx)               // optional, pass and play
 export function deadline(state)                    // optional, timers
 export function addPlayer(state, player, ctx)      // optional, late joiners
 export function removePlayer(state, playerId, ctx) // optional, leavers/kicks
-export function boxButton(state, ctx)              // optional, Host Box (see below)
 ```
-
-### boxButton: claiming the Host Box's one arcade button
-
-A paired Deadly Host Box (docs/HOSTBOX-PROTOCOL.md) always has a button that
-does *something*: by default the platform fires whichever of your
-`hostActions()` has `tone: 'primary'` and no `confirm`, run as the host, with
-no code of yours required. Export `boxButton` only when a game wants the
-button to mean something else, as Quiz Show does for its buzzer:
-
-```js
-export function boxButton(state, ctx) {
-  if (state.mode === 'room' && state.phase === 'buzzer' && !state.round.buzzActive) {
-    return { mode: 'buzzer', label: 'Buzz in', action: { type: 'buzz', payload: null }, asHost: false };
-  }
-  return null; // fall back to the default primary-action button
-}
-```
-
-Return `{ mode, label, action: { type, payload }, asHost }` or `null`.
-`asHost: false` (the default) runs `action` as the box's *assigned* player
-(an otherwise ordinary room player the host picks when pairing the box; a
-physical stand-in for whoever is closest to the table's buzzer), so write
-your `act()` case exactly as you would for that player's own phone. Only set
-`asHost: true` for a genuine host-only move.
 
 ### meta
 
@@ -126,6 +101,7 @@ export const meta = {
     'Most rounds won takes the game',
   ],
   modes: ['pass', 'room'],     // drop one if the game truly cannot work that way
+  remote: false,               // optional: leave it out unless the game needs everyone in one room (see "Remote players")
   variants: {                  // one line each, shown when picking the tier
     standard: 'Highest card scores a point.',
     drinking: 'Lowest card drinks 2.',
@@ -328,6 +304,35 @@ deadlyReady(state)                          // Deadly tier and no moment in the 
 
 The platform shows the one-time 18+ confirm (and a Deadly one that spells
 out the rails). Do not add your own. Keep amounts sane: single-digit sips.
+
+### Remote players
+
+Anyone in a room can say they cannot see the TV ("I can't see the TV" when
+joining, or in the room menu any time). The server then sends that player the
+`tvView` along with their `playerView`, and their page shows the TV's
+`client.tv()` output as a "Shared screen" next to their own controls (a tab on
+a phone, side by side from 900px wide). Your game does nothing for this: it
+renders in every game that allows it, from the same two views, which is one more
+reason a secret must never be in `tvView`. The shared pane draws `tv()` at phone
+width, the way pass and play does, with `ui.surface === 'tv'` and
+`ui.interactive === false`.
+
+`meta.remote` defaults to `true`. Set `remote: false` when the game only works
+with everyone in one room: something is acted out, whispered or done in front
+of the group, or a result is decided by milliseconds that a slow link would
+decide instead. A comment on the line says which. The lobby then tells everyone
+who is remote that the game needs the room, and the server refuses to start it
+(`start`, `restart` and a Party Night `next`) while a remote player is seated,
+so nothing breaks mid-round. It is exposed as `remote` in `/games/index.json`.
+The call per game is pinned in `test/remote.test.mjs` and recorded in
+`docs/DECISIONS.md`.
+
+Timers stay the server's. While a remote player is connected the server holds a
+deadline for their latency (a quarter of a second plus their reported round
+trip, capped at three seconds) before firing it, so a tap that left on time
+still lands, and every phone's countdown uses a clock corrected for its own
+round trip. A game needs nothing for this either: keep using `deadline()` and
+never compare a client time with `ctx.now` inside `act()`.
 
 ### Teams and audience
 
@@ -564,9 +569,25 @@ game:
 | Truth or Dare | any of `mild`, `spicy`, `wild` (each with `truth` and `dare`) | the levels it leaves out |
 | Sketchy | all of `easy`, `medium`, `hard` (required) | nothing |
 | Spyfall | its own `locations` (10 or more, 8 roles each) | nothing |
+| Categories | its own `categories` (40 or more), optionally `spicy` | `spicy`, if the pack has none |
+| Charades | `words` (40 or more) and the `style` they are played in | nothing |
+| Dealer | the dealer's voice: `first`, `second`, `close`, `wide` and `pass`, 8 or more lines each | nothing |
+| Forbidden | `cards`: a target word and five forbidden words | nothing |
+| High Low | forfeits in three sizes: `small`, `medium`, `big` (12 or more each) | nothing |
+| Hot Potato | `categories`, the things to name before the fuse goes (30 or more) | nothing |
+| Hum It | `songs`: a title and an artist, never lyrics (40 or more) | nothing |
+| Kings Cup | the `rules` layout plus `categories`, `rhymes`, `points`, `traits` and `forfeits` | nothing |
+| Mashup | `lines` and `things` to combine (20 or more each), plus the house ones | nothing |
+| One Night | its own `rolePool`: the mix of roles for the table | nothing |
+| Pecking Order | `themes`: a topic with a low and a high end (40 or more) | nothing |
+| Punchline | `prompts` (40 or more, some marked `spicy`) and `standIns` | nothing |
+| Reflex | the commentator's voice: `win`, `photo`, `foul`, `slow` and `crown`, 8 or more lines each | nothing |
+| Who Said It | `prompts` (40 or more, some marked `spicy`) | nothing |
 
-Salad Bowl and Werewolf have no deck (players write their own clues; roles
-only), so they have no packs.
+Salad Bowl, Werewolf and Missions have no deck (players write their own
+clues, or it is roles only), so they have no packs. Salad Bowl's starter
+bowls live in `starters.js` in its folder. Never Have I Ever also keeps a
+built-in `deadly` list of prompt-and-dare pairs that a pack does not bring.
 
 The `curated` export is optional. A game needs no code to take curated
 packs, but it can export `curated` from `engine.js` to tune them:
@@ -648,6 +669,42 @@ this device. Cover every phase, results and game over included.
 - The platform already plays a fanfare and confetti when `$over` turns true,
   a stage wipe and whoosh on the TV/shared screen when `view.phase` changes,
   and the last five seconds of any countdown beep on the TV/shared screen.
+  On the TV and the shared one-phone screen `$over` also floods the screen in
+  the game's colour for a few seconds, naming the winner when the view has a
+  `scores` (or `board`) list of `{ id, score }` with player ids, else "That's
+  the game". Confetti and fanfare are shared (`fx.celebrate`, once per four
+  seconds), so a game that also calls `ui.winner` at game over does not double up.
+
+### Moments: reveal, count-in, score change, winner
+
+Four pieces of markup for the big beats. Call them from `player()` and `tv()`
+like any other piece; each returns `ui.html` markup, so nest it freely. They are
+pure: the sound, haptic and confetti fire once per `key` per device, on the
+render that first shows them, and never on a fresh page load. Give each a key
+that is unique to the moment (round number, player id), not to the game.
+
+```js
+ui.reveal(ui.html`<p class="q">The imposter was ${ui.name(id)}</p>`, { key: `imp-${view.round}`, hold: 1200 })
+ui.countIn({ key: `go-${view.round}` })                 // 3, 2, 1, Go
+ui.scores(view.scores, { prev: view.prevScores })        // rows that gained count up and show "+2"
+ui.winner(view.winners, { sub: ui.plural(top, 'point'), key: 'over' })
+```
+
+- `ui.reveal` covers its content with a slab in the game's colour for `hold` ms
+  (900), then lifts it with a thump. The content is in the DOM from the start,
+  so only wrap what is public. A drumroll plays on the TV and shared phone.
+- `ui.countIn` shows one number a second in hero type, then Go. A beat sounds on
+  the stage and ticks in the hand on a phone. It leaves its space blank after Go;
+  swap to the next phase when the round starts.
+- `ui.scoreDelta(n, { key })` is the "+n" chip on its own (nothing for 0). `ui.scores`
+  uses it for you when you pass `prev`, a map of each player's score before.
+- `ui.winner(ids, { title, sub, key })` is a spotlight, their faces and names in
+  hero type, confetti and the fanfare. `ids` are player ids; ties are welcome.
+
+Under reduced motion the cover never shows, count-in shows "Go", and chips and
+counters sit still. On the TV every size follows the type tokens (`--fs-hero`,
+`--fs-title`, `--fs-head`), so a moment is right on a phone and on a TV with no
+`tv-surface` override.
 
 Render functions are pure: view in, HTML string out. They run on every
 state update; the platform skips the DOM write when the HTML is unchanged.
@@ -697,7 +754,11 @@ fields arrive as a `{ name: value }` payload.
 | `ui.countdown(timer, { ring, size })` | live countdown (ring = progress ring) |
 | `ui.drinks(list)` | drink entries from the drink API (skips nulls) |
 | `ui.deadlyNote(text)` | a pulsing "Deadly: ..." pill that telegraphs your Deadly rule; empty outside Deadly |
-| `ui.scores(board, { limit })` | leaderboard from `leaderboard()` |
+| `ui.scores(board, { limit, prev })` | leaderboard from `leaderboard()`; `prev` is `{ id: scoreBefore }` and makes gains count up |
+| `ui.reveal(content, { key, hold, label })` | the answer under a cover that lifts with a drumroll (Moments) |
+| `ui.countIn({ from, go, key })` | 3, 2, 1, Go in hero type |
+| `ui.scoreDelta(n, { key })` | a "+2" chip that pops beside a score |
+| `ui.winner(ids, { title, sub, key })` | spotlight, faces and names, confetti and fanfare |
 | `ui.roster(ids, { mark, size })` | chips, ticked for ids in `mark` |
 | `ui.icon(name, size)` | line icons: back close more share copy qr tv crown users check plus minus leave book glass phone phones star eye eyeOff wifiOff refresh pause play expand edit smile |
 | `ui.toast(text, kind)`, `ui.haptic(kind)` | feedback (`tap success warn danger`) |
@@ -716,6 +777,8 @@ Reuse these before writing your own; the site should read as one product.
 - Picking: `.pick-grid` > `.pick` (`.on` when selected), `.chips` > `.chip`.
 - People and results: `.roster`, `.scores`, `.drinks`, `.pill`, `.pill-amber`,
   `.pill-deadly`, `.deadly-note`.
+- Moments: `.mt-reveal`, `.mt-countin`, `.mt-delta`, `.mt-winner` (use the `ui` calls above
+  rather than writing the classes).
 - Tokens: `--accent` (the game's colour, set on every screen it's played on)
   and `--accent-ink` (readable text on it), `--amber --deadly --water --good
   --bad --text --dim --faint --surface --surface-2 --surface-3 --display`
@@ -784,6 +847,7 @@ in the UI (player faces are content, not icons), no em dashes in copy.
       text; at least one Deadly moment of your own; `deadlyCard` between rounds.
 - [ ] Scores kept in every tier; `gameOver` at the end; award `stat`s recorded.
 - [ ] No secret in `tvView` or in another player's `playerView`.
+- [ ] `meta.remote: false` only if the game really needs everyone in one room, with the reason on the line.
 - [ ] Host-only moves check `action.host`; every payload validated.
 - [ ] `removePlayer` can never leave the game stuck.
 - [ ] Content is original or licensed (and credited in `rules.md`).

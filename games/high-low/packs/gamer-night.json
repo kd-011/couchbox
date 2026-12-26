@@ -1,0 +1,58 @@
+{
+  "id": "gamer-night",
+  "title": "Gamer Night",
+  "emoji": "🎮",
+  "blurb": "Respawns, boss fights and loot: forfeits for the game room.",
+  "tags": [
+    "games"
+  ],
+  "order": 100,
+  "content": {
+    "small": [
+      "Say \"respawning\" and take a slow turn on the spot.",
+      "Do a victory dance after every card for one flip.",
+      "Say \"press start\" before every sentence until the next card.",
+      "Do a very dramatic loading screen, with a percentage.",
+      "Mimic a character walking into a wall, repeatedly.",
+      "Announce \"achievement unlocked\" and name your achievement.",
+      "Do your best retro game sound effect.",
+      "Pretend you are a character stuck in a menu.",
+      "Say \"game over\" in the saddest voice.",
+      "Do a slow motion jump over an imaginary pit.",
+      "Mash an imaginary controller with all your might for ten seconds.",
+      "Say everything like a game narrator for one card.",
+      "Do the idle animation of a game character for ten seconds.",
+      "Say \"just one more turn\" with a straight face."
+    ],
+    "medium": [
+      "Act out a boss fight against the person on your left, with health bars.",
+      "Do a tutorial on how to bust a streak, step by step.",
+      "Narrate your own life like a game's opening cutscene.",
+      "Do an impression of a shopkeeper character selling a terrible item.",
+      "Give a heroic speech before a very small battle.",
+      "Be a non player character who only has three lines.",
+      "Do a speed run of the next card, narrating every move.",
+      "Mime opening a loot chest and getting something awful.",
+      "Do a dramatic death animation of a character, in slow motion.",
+      "Give a review of the game of the evening, as a very harsh critic.",
+      "Play the role of a very annoying hint system for one card.",
+      "Do a boss monologue about why you must win the next card.",
+      "Do the voice of a game announcer calling the next flip."
+    ],
+    "big": [
+      "Perform a full boss battle from start to finish, playing you and the boss.",
+      "Run a mock esports commentary of the next full round, with a desk and analysts.",
+      "Act out a whole quest, with a hero, a villain, a twist and a final boss.",
+      "Be the room's game master until the next big bust, narrating everything anyone does.",
+      "Do a speedrun of a full game's worth of drama in one minute.",
+      "Perform a ballad of a hero who lost their last life.",
+      "Do a very serious cutscene about a lost sock, with a dramatic score.",
+      "Give a lengthy and emotional farewell to the save file you lost.",
+      "Do a character creation screen for the person on your right, with stats and flaws.",
+      "Teach the room a cheat code for the game and run a test.",
+      "Do a monologue as a final boss who is a little bit embarrassed.",
+      "Re-enact a dramatic multiplayer match using the people in the room.",
+      "Perform an awards ceremony for the best and worst moves of the night."
+    ]
+  }
+}

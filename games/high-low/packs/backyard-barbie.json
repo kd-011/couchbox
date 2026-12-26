@@ -1,0 +1,58 @@
+{
+  "id": "backyard-barbie",
+  "title": "Backyard Barbie",
+  "emoji": "🦘",
+  "blurb": "Tongs, thongs and the esky: forfeits for a long arvo outside.",
+  "tags": [
+    "aussie"
+  ],
+  "order": 30,
+  "content": {
+    "small": [
+      "Say \"she'll be right\" after everything anyone says for one card.",
+      "Do your best kookaburra laugh.",
+      "Walk like you are crossing a hot car park in bare feet.",
+      "Hold imaginary tongs and flip an imaginary snag.",
+      "Call every player \"mate\" until the next flip.",
+      "Swat an imaginary fly every five seconds until the next card.",
+      "Announce the next card like a cricket commentator.",
+      "Fan yourself and complain about the heat for ten seconds.",
+      "Do a footy goal celebration.",
+      "Say \"no worries\" in three different accents.",
+      "Make the sound of a crowd cheering a boundary.",
+      "Turn on the spot slowly with your tongs, like the snag is about to burn.",
+      "Offer every player a cold drink with a big grin.",
+      "Do the wave on your own, arms only."
+    ],
+    "medium": [
+      "Give a nature documentary commentary on someone eating a snack.",
+      "Be the barbie boss: give everyone a cooking order and make them follow it.",
+      "Do your best impression of a dad doing a backyard fix.",
+      "Tell a tall fishing story about the one that got away.",
+      "Mime cooking a full meal on a tiny grill, then serve it.",
+      "Pretend you are a lifeguard and rescue the nearest player.",
+      "Hold a conversation with an imaginary neighbour over the fence.",
+      "Do a slow motion run into a pretend pool, with sound.",
+      "Explain the rules of backyard cricket to someone who has never heard of it.",
+      "Give a speech thanking the esky for its service.",
+      "Act out a possum raiding the bin, with sound effects.",
+      "Make up a bush poem about the last streak you lost.",
+      "Lead a round of applause for the cook, which is you."
+    ],
+    "big": [
+      "Perform a dramatic nature show about a barbie turning bad, all parts.",
+      "Do a full commentary of a footy final, with replays, using the people in the room.",
+      "Make a rousing speech as the captain of a backyard cricket team.",
+      "Perform an outback survival scene, with sound effects and a rescue.",
+      "Do a stand up routine about the heat, flies and sunburn.",
+      "Re-enact a classic pub trivia night with yourself as the host and every team.",
+      "Act out an epic fishing trip from start to finish, in thirty seconds.",
+      "Read a sad poem as a farewell to summer.",
+      "Be the room's lifeguard until the next big bust, protecting everyone from imaginary sharks.",
+      "Teach the room a bush dance and lead it with confidence.",
+      "Give a heartfelt tribute to a sausage in bread.",
+      "Tell the story of your busted streak as a bedtime tale for the kids.",
+      "Run a mock auction for the last sausage, with a fast talking host."
+    ]
+  }
+}

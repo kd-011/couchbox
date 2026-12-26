@@ -71,6 +71,21 @@
 .tv-surface .pn-named strong { font-size: 2.2vw; }
 .tv-surface .pn-named .av { --s: 4vw !important; }
 .tv-surface .pn-reveal { width: min(46vw, 760px); padding: 1.6vw 2vw; border-radius: 1.8vw; }
-.tv-surface .pn-reveal span { font-size: 1vw; }
+.tv-surface .pn-reveal span { font-size: 1.2vw; }
 .tv-surface .pn-reveal strong { font-size: 2.6vw; }
 .tv-surface .pn-mystery { font-size: 1.5vw; max-width: none; }
+
+/* the beat before the coin: 2, 1 over the cover, then it lifts and the old stagger plays from there */
+.pn-drama { position: relative; width: 100%; flex: 1; display: flex; }
+.pn-drama .mt-reveal { flex: 1; }
+.pn-drama-count { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.pn-drama-count .mt-countin b { color: var(--accent-ink); }
+.pn-drama-count .mt-countin b.go { color: transparent; }
+.pn-drama .pn-coin { animation-delay: var(--hold, 0ms); }
+.pn-drama .pn-headline { animation-delay: calc(var(--hold, 0ms) + 0.95s); }
+.pn-drama .pn-named { animation-delay: calc(var(--hold, 0ms) + 1.1s); }
+.pn-drama .pn-reveal, .pn-drama .pn-mystery { animation-delay: calc(var(--hold, 0ms) + 1.25s); }
+.pn-drama .mt-delta { animation-delay: calc(var(--hold, 0ms) + 1.4s); }
+.pn-named { flex-wrap: wrap; }
+.pn-times { margin-left: 4px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 800 13px var(--display); font-stretch: 86%; font-variant-numeric: tabular-nums; }
+.tv-surface .pn-times { font-size: 1.1vw; padding: 0.3vw 0.8vw; }

@@ -1,0 +1,44 @@
+{
+  "id": "aussie-life",
+  "title": "Aussie Life",
+  "emoji": "🦘",
+  "blurb": "Servos, snags and everything on the east coast.",
+  "tags": [
+    "easy"
+  ],
+  "order": 20,
+  "content": {
+    "categories": [
+      "Australian animals",
+      "Things you take to the beach",
+      "Aussie slang words",
+      "Australian cities and towns",
+      "Things at a servo",
+      "Things at a Bunnings",
+      "Australian foods",
+      "Famous Australians",
+      "Things you do at a barbecue",
+      "Australian sports",
+      "Things you find in a ute",
+      "Australian bands and singers",
+      "Things you see on a bushwalk",
+      "Things in an esky",
+      "Names of Australian beaches",
+      "Things you wear to the footy",
+      "Things you find at the pub",
+      "Dangerous things in Australia",
+      "Things you do on Australia Day",
+      "Australian TV shows",
+      "Things that are green and gold",
+      "Things in a school canteen",
+      "Things you bring to a Christmas lunch",
+      "Things you hear at the cricket",
+      "Things you do on a long weekend",
+      "Places you get stuck in traffic",
+      "Things that bite or sting",
+      "Things at a country show",
+      "Things you see on a road trip out west",
+      "Things you buy at a bakery"
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "aussie-pop",
+  "title": "Aussie Pop and Modern",
+  "emoji": "🦘",
+  "blurb": "Kylie, Sia, Tame Impala and the Aussie hits of the last thirty years.",
+  "tags": [
+    "aussie"
+  ],
+  "order": 20,
+  "content": {
+    "songs": [
+      {
+        "title": "Spinning Around",
+        "artist": "Kylie Minogue"
+      },
+      {
+        "title": "Can't Get You Out of My Head",
+        "artist": "Kylie Minogue"
+      },
+      {
+        "title": "I Should Be So Lucky",
+        "artist": "Kylie Minogue"
+      },
+      {
+        "title": "The Loco-Motion",
+        "artist": "Kylie Minogue"
+      },
+      {
+        "title": "Padam Padam",
+        "artist": "Kylie Minogue"
+      },
+      {
+        "title": "Torn",
+        "artist": "Natalie Imbruglia"
+      },
+      {
+        "title": "Truly Madly Deeply",
+        "artist": "Savage Garden"
+      },
+      {
+        "title": "I Knew I Loved You",
+        "artist": "Savage Garden"
+      },
+      {
+        "title": "To the Moon and Back",
+        "artist": "Savage Garden"
+      },
+      {
+        "title": "Born to Try",
+        "artist": "Delta Goodrem"
+      },
+      {
+        "title": "Lost Without You",
+        "artist": "Delta Goodrem"
+      },
+      {
+        "title": "Chandelier",
+        "artist": "Sia"
+      },
+      {
+        "title": "Cheap Thrills",
+        "artist": "Sia"
+      },
+      {
+        "title": "Elastic Heart",
+        "artist": "Sia"
+      },
+      {
+        "title": "Somebody That I Used to Know",
+        "artist": "Gotye"
+      },
+      {
+        "title": "Riptide",
+        "artist": "Vance Joy"
+      },
+      {
+        "title": "Fire and the Flood",
+        "artist": "Vance Joy"
+      },
+      {
+        "title": "Let It Happen",
+        "artist": "Tame Impala"
+      },
+      {
+        "title": "The Less I Know the Better",
+        "artist": "Tame Impala"
+      },
+      {
+        "title": "Never Be Like You",
+        "artist": "Flume"
+      },
+      {
+        "title": "She Looks So Perfect",
+        "artist": "5 Seconds of Summer"
+      },
+      {
+        "title": "Youngblood",
+        "artist": "5 Seconds of Summer"
+      },
+      {
+        "title": "Sweet Disposition",
+        "artist": "The Temper Trap"
+      },
+      {
+        "title": "Get 'Em Girls",
+        "artist": "Jessica Mauboy"
+      },
+      {
+        "title": "Sweet About Me",
+        "artist": "Gabriella Cilmi"
+      },
+      {
+        "title": "Cry Me Out",
+        "artist": "Gabriella Cilmi"
+      },
+      {
+        "title": "What About Me",
+        "artist": "Shannon Noll"
+      },
+      {
+        "title": "High",
+        "artist": "Peking Duk"
+      },
+      {
+        "title": "4ever",
+        "artist": "The Veronicas"
+      },
+      {
+        "title": "Untouched",
+        "artist": "The Veronicas"
+      },
+      {
+        "title": "Battle Scars",
+        "artist": "Guy Sebastian"
+      },
+      {
+        "title": "Like a Drum",
+        "artist": "Guy Sebastian"
+      },
+      {
+        "title": "Dance Monkey",
+        "artist": "Tones and I"
+      },
+      {
+        "title": "Stay",
+        "artist": "The Kid LAROI"
+      },
+      {
+        "title": "Youth",
+        "artist": "Troye Sivan"
+      },
+      {
+        "title": "Pedestrian at Best",
+        "artist": "Courtney Barnett"
+      },
+      {
+        "title": "Adore",
+        "artist": "Amy Shark"
+      },
+      {
+        "title": "The Nosebleed Section",
+        "artist": "Hilltop Hoods"
+      },
+      {
+        "title": "Chase That Feeling",
+        "artist": "Hilltop Hoods"
+      },
+      {
+        "title": "Walking on a Dream",
+        "artist": "Empire of the Sun"
+      },
+      {
+        "title": "Chameleon",
+        "artist": "Pnau"
+      },
+      {
+        "title": "Shooting Stars",
+        "artist": "Bag Raiders"
+      },
+      {
+        "title": "Hearts on Fire",
+        "artist": "Cut Copy"
+      },
+      {
+        "title": "Scar",
+        "artist": "Missy Higgins"
+      },
+      {
+        "title": "Geronimo",
+        "artist": "Sheppard"
+      }
+    ]
+  }
+}

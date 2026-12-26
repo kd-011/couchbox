@@ -1,0 +1,58 @@
+{
+  "id": "fancy-night",
+  "title": "Fancy Night",
+  "emoji": "🎩",
+  "blurb": "Pinkies out and posh voices: forfeits for the dinner party set.",
+  "tags": [
+    "posh"
+  ],
+  "order": 90,
+  "content": {
+    "small": [
+      "Say everything in a posh accent until the next flip.",
+      "Raise your pinky whenever you speak for one card.",
+      "Bow to every player in the room.",
+      "Say \"darling\" after every sentence until the next card.",
+      "Do a curtsy and announce yourself with a fancy name.",
+      "Pretend to sip tea very elegantly for ten seconds.",
+      "Say \"how absolutely marvellous\" about the next card.",
+      "Wave like a royal from a balcony.",
+      "Make a toast to the person on your right.",
+      "Adjust an imaginary monocle and look at the room with disdain.",
+      "Say \"I do beg your pardon\" to the next person who speaks.",
+      "Walk like you are carrying a book on your head.",
+      "Clink an imaginary glass with every player.",
+      "Hold an imaginary fan and use it dramatically."
+    ],
+    "medium": [
+      "Introduce every player as if they were arriving at a grand ball.",
+      "Give a toast to the host, all the best bits, very posh.",
+      "Describe a bowl of crisps as if it were a gourmet meal.",
+      "Act out being incredibly rude in the politest way possible.",
+      "Do an impression of an aristocrat who just lost the family estate.",
+      "Do the voice of a butler announcing the next card.",
+      "Give a speech about the right way to hold a cup.",
+      "Make a dramatic apology for the state of the room.",
+      "Write a very posh telegram to the room, and read it aloud.",
+      "Waltz with an imaginary partner across the room.",
+      "Review the evening like a snobby restaurant critic.",
+      "Tell a scandalous story about someone fictional, in a whisper.",
+      "Teach the room a very formal greeting and make them all use it."
+    ],
+    "big": [
+      "Host a fake black tie gala, announcing and introducing each player in turn.",
+      "Perform a dramatic ballroom scene with two imaginary partners and a feud.",
+      "Give a wedding toast for two people you invent right now.",
+      "Be the room's butler until the next big bust, serving every request in style.",
+      "Run an elegant auction of an object in the room, with a long and fancy sales pitch.",
+      "Narrate a very long, very dramatic dinner party where the soup goes cold.",
+      "Perform an opera about an unexpected stain on the carpet.",
+      "Do a dramatic duel of honour with the person of your choice, using cushions.",
+      "Do a ridiculous royal decree, then make everyone bow to it.",
+      "Give a heartbroken speech to the last canape.",
+      "Deliver a stirring address as the head of a very exclusive club.",
+      "Tell the story of your busted streak as a scandal in the society pages.",
+      "Sing a love letter to a fancy hat."
+    ]
+  }
+}

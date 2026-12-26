@@ -1,8 +1,9 @@
 # Paranoia
 
 Every round, one player (the Asker) privately reads a secret question off their
-phone: something like "Who at this table would be most likely to ___?"
-Nobody else ever sees it.
+phone: "Who would run a tiny free library on their street?", "Which of us would
+cry first at a wedding?", "Who would you trust to pick the restaurant?" The questions come in
+a mix of shapes, so it never feels like the same one twice. Nobody else ever sees it.
 
 1. **Read it.** The Asker reads the question in private, then hides it.
 2. **Pick a target.** Out loud, the Asker picks someone at the table and leans
@@ -10,13 +11,16 @@ Nobody else ever sees it.
    else's ears.
 3. **Answer out loud.** The Target says a name out loud, whoever they think
    the answer is. The Asker records who got named.
-4. **Flip the coin.** The moment the answer is recorded, a coin decides:
-   heads, the question gets read out to the whole table. Tails, it's gone
-   forever. Nobody controls it, and nobody gets a say.
+4. **Flip the coin.** The moment the answer is recorded, a two-second
+   countdown and then the coin: heads, the question gets read out to the
+   whole table. Tails, it's gone forever. Nobody controls it, and nobody
+   gets a say. The screen shows who got named and how many times they have
+   been named this game.
 
-**Scores (every tier):** the Asker always scores 1 point for keeping the
-round moving, whether or not the coin reveals anything. The game runs for
-the number of rounds you set (8 by default). Turn on **Spicy questions** in
+**Scores (every tier):** whoever gets named scores 1 point, whether or not the
+coin reveals anything, so the board says who the table keeps pointing at. Most
+names after the last round is the Most Wanted. The game runs for the number of
+rounds you set (8 by default). Turn on **Spicy questions** in
 set-up for a sharper, more personal pool.
 
 **Drinking:** if the coin reveals the question, the named player sips 2.

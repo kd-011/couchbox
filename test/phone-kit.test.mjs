@@ -12,7 +12,7 @@ const read = (rel) => readFileSync(`${ROOT}${rel}`, 'utf8');
 
 test('every page pins data-theme="dark" on <html>', () => {
   const pages = readdirSync(`${ROOT}public`).filter((f) => f.endsWith('.html'));
-  assert.ok(pages.length >= 5, `found ${pages.length} pages`);
+  assert.deepEqual(pages.sort(), ['404.html', 'credits.html', 'index.html', 'privacy.html']);
   for (const f of pages) {
     const open = read(`public/${f}`).match(/<html\b[^>]*>/);
     assert.ok(open, `${f}: no <html> tag`);

@@ -1,0 +1,62 @@
+{
+  "id": "referee-bot",
+  "title": "Referee Bot",
+  "emoji": "🤖",
+  "blurb": "Fair, precise and utterly without feeling.",
+  "tags": [
+    "brain"
+  ],
+  "order": 60,
+  "content": {
+    "win": [
+      "Result confirmed. Winner identified. Efficiency noted.",
+      "Reaction time logged. Winner declared.",
+      "Analysis complete. One thumb was faster.",
+      "Calculating. Calculated. Congratulations.",
+      "The data supports this outcome.",
+      "Winner: the faster one. No appeal permitted.",
+      "Result within acceptable parameters.",
+      "Optimal thumb performance detected."
+    ],
+    "photo": [
+      "Margin of victory: negligible. Winner: still valid.",
+      "Recalculating. Recalculating. Same result.",
+      "The difference is below human perception.",
+      "Photo finish detected. Photo finish resolved.",
+      "This outcome is statistically adorable.",
+      "Both units performed. One performed slightly more.",
+      "Variance minimal. Excitement maximal.",
+      "Resolution at the millisecond. Beep."
+    ],
+    "foul": [
+      "Foul detected. Early input rejected.",
+      "Error: signal not yet received. Input denied.",
+      "False start registered. Penalty applied.",
+      "Unit acted prior to the signal. Disqualified.",
+      "Impulse control module appears to be missing.",
+      "Anticipation detected. Anticipation is illegal.",
+      "Input received too soon. Please try patience.",
+      "Foul logged. Embarrassment not logged."
+    ],
+    "slow": [
+      "No input received. Duel concluded due to inactivity.",
+      "Both units failed to respond. Rebooting.",
+      "Timeout reached. Thumbs not detected.",
+      "The signal was ignored by both parties.",
+      "Inactivity logged. Disappointment simulated.",
+      "No reaction detected. Is anyone there?",
+      "Window closed. Nobody gained any points.",
+      "Both units appear to be offline."
+    ],
+    "crown": [
+      "Tournament complete. Champion identified. Beep.",
+      "Final result recorded. Applause permitted.",
+      "All matches concluded. One unit remains.",
+      "The champion is hereby declared. Confetti dispatched.",
+      "Winner of the tournament. Statistical certainty: high.",
+      "The final comparison is complete. Well done.",
+      "Trophy acquired. Please clap.",
+      "Champion unit detected. Respect protocol engaged."
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "movie-pitches",
+  "title": "Movie Pitches",
+  "emoji": "🎬",
+  "blurb": "Terrible sequels, rejected scripts and awful trailers.",
+  "tags": [
+    "movies",
+    "tv"
+  ],
+  "order": 80,
+  "content": {
+    "prompts": [
+      {
+        "id": "mv01",
+        "text": "A terrible title for an action movie"
+      },
+      {
+        "id": "mv02",
+        "text": "The worst thing to hear in a horror film trailer"
+      },
+      {
+        "id": "mv03",
+        "text": "A rejected idea for a superhero origin story"
+      },
+      {
+        "id": "mv04",
+        "text": "What the villain says before the final fight"
+      },
+      {
+        "id": "mv05",
+        "text": "A terrible sequel nobody asked for"
+      },
+      {
+        "id": "mv06",
+        "text": "The worst person to cast as a romantic lead"
+      },
+      {
+        "id": "mv07",
+        "text": "A bad tagline for a rom-com"
+      },
+      {
+        "id": "mv08",
+        "text": "What the dog thinks in the animated movie"
+      },
+      {
+        "id": "mv09",
+        "text": "The worst song for a movie montage"
+      },
+      {
+        "id": "mv10",
+        "text": "A rejected name for a sitcom"
+      },
+      {
+        "id": "mv11",
+        "text": "What the narrator says in a nature documentary about your life"
+      },
+      {
+        "id": "mv12",
+        "text": "A terrible movie to watch on a first date"
+      },
+      {
+        "id": "mv13",
+        "text": "The worst line in a movie speech before the battle"
+      },
+      {
+        "id": "mv14",
+        "text": "A bad title for a cooking show"
+      },
+      {
+        "id": "mv15",
+        "text": "What the guy at the back of the cinema says"
+      },
+      {
+        "id": "mv16",
+        "text": "The worst thing a character can say before they die"
+      },
+      {
+        "id": "mv17",
+        "text": "A rejected movie plot about a toaster"
+      },
+      {
+        "id": "mv18",
+        "text": "The worst thing to spoil for someone"
+      },
+      {
+        "id": "mv19",
+        "text": "A terrible idea for a musical"
+      },
+      {
+        "id": "mv20",
+        "text": "What the crowd says when the hero loses"
+      },
+      {
+        "id": "mv21",
+        "text": "A bad name for a reality TV show"
+      },
+      {
+        "id": "mv22",
+        "text": "The worst reboot nobody asked for"
+      },
+      {
+        "id": "mv23",
+        "text": "What the extra in the background is thinking"
+      },
+      {
+        "id": "mv24",
+        "text": "A terrible twist ending"
+      },
+      {
+        "id": "mv25",
+        "text": "The worst thing to say at the cinema ticket counter"
+      },
+      {
+        "id": "mv26",
+        "text": "A title for a movie about your week"
+      },
+      {
+        "id": "mv27",
+        "text": "The worst name for a movie dragon"
+      },
+      {
+        "id": "mv28",
+        "text": "What the director yells when the scene goes wrong"
+      },
+      {
+        "id": "mv29",
+        "text": "A rejected tagline for a thriller"
+      },
+      {
+        "id": "mv30",
+        "text": "The worst item to find in the prop department"
+      },
+      {
+        "id": "mv31",
+        "text": "A bad choice for the voice of a talking car"
+      },
+      {
+        "id": "mv32",
+        "text": "The worst way to end a trilogy"
+      },
+      {
+        "id": "mv33",
+        "text": "What the credits would say about your life"
+      },
+      {
+        "id": "mv34",
+        "text": "A terrible title for a documentary about socks"
+      },
+      {
+        "id": "mv35",
+        "text": "The worst thing to say while the movie is at the quiet bit"
+      },
+      {
+        "id": "mv36",
+        "text": "A bad name for a fantasy kingdom"
+      },
+      {
+        "id": "mv37",
+        "text": "The worst thing a wizard can say in the middle of a spell"
+      },
+      {
+        "id": "mv38",
+        "text": "What the movie trailer voice says about your commute"
+      },
+      {
+        "id": "mv39",
+        "text": "A bad name for a heist crew"
+      },
+      {
+        "id": "mv40",
+        "text": "The worst thing to cut from a movie sex scene",
+        "spicy": true
+      },
+      {
+        "id": "mv41",
+        "text": "A rejected title for a very adult remake",
+        "spicy": true
+      },
+      {
+        "id": "mv42",
+        "text": "The worst possible film to watch with your parents",
+        "spicy": true
+      },
+      {
+        "id": "mv43",
+        "text": "Something that would make a very awkward after-credits scene",
+        "spicy": true
+      },
+      {
+        "id": "mv44",
+        "text": "A terrible name for an erotic thriller",
+        "spicy": true
+      }
+    ]
+  }
+}

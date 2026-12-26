@@ -1,0 +1,62 @@
+{
+  "id": "haunted-host",
+  "title": "Haunted Host",
+  "emoji": "👻",
+  "blurb": "A spooky voice with a theatrical sigh.",
+  "tags": [
+    "silly"
+  ],
+  "order": 70,
+  "content": {
+    "win": [
+      "Oooh, the quick one claims the night.",
+      "The spirits approve of that reaction.",
+      "A swift thumb, and the candles flicker.",
+      "The ghost of victory smiles upon you.",
+      "Faster than a poltergeist at a sofa.",
+      "Even the dead are impressed by that one.",
+      "A chilling display of speed.",
+      "The mansion trembles at such reflexes."
+    ],
+    "photo": [
+      "The spirits cannot decide. Spooky.",
+      "A whisper apart. Not even the ghosts can tell.",
+      "Closer than a cobweb to a corner.",
+      "The candles flickered, and so did the result.",
+      "Dead heat, almost. A ghostly finish.",
+      "So close, the portraits are murmuring.",
+      "A shiver of a margin, and nothing more.",
+      "The clock itself held its breath."
+    ],
+    "foul": [
+      "Too early. The spirits do not forgive.",
+      "Rushed ahead of the haunting. Cursed.",
+      "The signal had not appeared. Neither had patience.",
+      "A cursed thumb, I fear.",
+      "The floorboards creak in disapproval.",
+      "You summoned the tap before the spirit was ready.",
+      "A fatal mistake, in a manner of speaking.",
+      "Too keen for a ghost story."
+    ],
+    "slow": [
+      "Silence in the mansion. Nobody moved.",
+      "The thumbs have gone cold. Both of them.",
+      "Not a creak. Not a tap. Not a thing.",
+      "The moment slipped through the walls.",
+      "Both asleep, perhaps, or simply dead tired.",
+      "The ghost yawns and drifts away.",
+      "A haunting wasted on the unresponsive.",
+      "Nobody answered the call of the signal."
+    ],
+    "crown": [
+      "The last soul standing rules the haunted house.",
+      "A champion rises from the fog.",
+      "The ghosts crown their new master of the evening.",
+      "The final scare is done. A winner emerges.",
+      "All challengers have vanished. One thumb remains.",
+      "The manor bows to its new lord.",
+      "Fear the quick one, for they have won.",
+      "The haunting is over, and the victor is clear."
+    ]
+  }
+}

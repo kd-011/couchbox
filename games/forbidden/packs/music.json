@@ -1,0 +1,401 @@
+{
+  "id": "music",
+  "title": "Turn It Up",
+  "emoji": "🎸",
+  "blurb": "Choruses, encores and the instrument that lives in the garage.",
+  "order": 70,
+  "content": {
+    "cards": [
+      {
+        "word": "Guitar",
+        "taboo": [
+          "strings",
+          "strum",
+          "rock",
+          "acoustic",
+          "pick"
+        ]
+      },
+      {
+        "word": "Drums",
+        "taboo": [
+          "beat",
+          "sticks",
+          "kit",
+          "rhythm",
+          "bang"
+        ]
+      },
+      {
+        "word": "Piano",
+        "taboo": [
+          "keys",
+          "grand",
+          "play",
+          "black",
+          "white"
+        ]
+      },
+      {
+        "word": "Karaoke",
+        "taboo": [
+          "sing",
+          "microphone",
+          "lyrics",
+          "bar",
+          "screen"
+        ]
+      },
+      {
+        "word": "Encore",
+        "taboo": [
+          "again",
+          "concert",
+          "more",
+          "extra",
+          "applause"
+        ]
+      },
+      {
+        "word": "Chorus",
+        "taboo": [
+          "song",
+          "repeat",
+          "sing",
+          "verse",
+          "hook"
+        ]
+      },
+      {
+        "word": "Violin",
+        "taboo": [
+          "bow",
+          "strings",
+          "orchestra",
+          "fiddle",
+          "classical"
+        ]
+      },
+      {
+        "word": "Microphone",
+        "taboo": [
+          "sing",
+          "speak",
+          "stage",
+          "sound",
+          "loud"
+        ]
+      },
+      {
+        "word": "Headphones",
+        "taboo": [
+          "ears",
+          "listen",
+          "wireless",
+          "music",
+          "wear"
+        ]
+      },
+      {
+        "word": "Concert",
+        "taboo": [
+          "live",
+          "band",
+          "stage",
+          "tickets",
+          "crowd"
+        ]
+      },
+      {
+        "word": "Orchestra",
+        "taboo": [
+          "conductor",
+          "symphony",
+          "classical",
+          "instruments",
+          "players"
+        ]
+      },
+      {
+        "word": "Conductor",
+        "taboo": [
+          "baton",
+          "orchestra",
+          "wave",
+          "lead",
+          "music"
+        ]
+      },
+      {
+        "word": "Vinyl",
+        "taboo": [
+          "record",
+          "turntable",
+          "spin",
+          "needle",
+          "old"
+        ]
+      },
+      {
+        "word": "Lullaby",
+        "taboo": [
+          "baby",
+          "sleep",
+          "gentle",
+          "sing",
+          "bedtime"
+        ]
+      },
+      {
+        "word": "Saxophone",
+        "taboo": [
+          "jazz",
+          "brass",
+          "blow",
+          "reed",
+          "golden"
+        ]
+      },
+      {
+        "word": "Trumpet",
+        "taboo": [
+          "brass",
+          "blow",
+          "loud",
+          "jazz",
+          "horn"
+        ]
+      },
+      {
+        "word": "Bagpipes",
+        "taboo": [
+          "scottish",
+          "kilt",
+          "blow",
+          "drone",
+          "scotland"
+        ]
+      },
+      {
+        "word": "Harmonica",
+        "taboo": [
+          "mouth",
+          "blues",
+          "blow",
+          "small",
+          "cowboy"
+        ]
+      },
+      {
+        "word": "Choir",
+        "taboo": [
+          "singers",
+          "church",
+          "voices",
+          "harmony",
+          "group"
+        ]
+      },
+      {
+        "word": "Opera",
+        "taboo": [
+          "sing",
+          "theatre",
+          "soprano",
+          "italian",
+          "dramatic"
+        ]
+      },
+      {
+        "word": "Rapper",
+        "taboo": [
+          "hip",
+          "hop",
+          "rhymes",
+          "beats",
+          "lyrics"
+        ]
+      },
+      {
+        "word": "Dj",
+        "taboo": [
+          "turntables",
+          "mix",
+          "club",
+          "records",
+          "decks"
+        ]
+      },
+      {
+        "word": "Playlist",
+        "taboo": [
+          "songs",
+          "queue",
+          "shuffle",
+          "music",
+          "tracks"
+        ]
+      },
+      {
+        "word": "Lead singer",
+        "taboo": [
+          "band",
+          "vocals",
+          "front",
+          "voice",
+          "frontman"
+        ]
+      },
+      {
+        "word": "Mosh pit",
+        "taboo": [
+          "crowd",
+          "concert",
+          "jump",
+          "push",
+          "rock"
+        ]
+      },
+      {
+        "word": "Backing vocals",
+        "taboo": [
+          "harmony",
+          "behind",
+          "sing",
+          "singers",
+          "support"
+        ]
+      },
+      {
+        "word": "Tambourine",
+        "taboo": [
+          "shake",
+          "jingle",
+          "percussion",
+          "round",
+          "hand"
+        ]
+      },
+      {
+        "word": "Ukulele",
+        "taboo": [
+          "hawaiian",
+          "strings",
+          "small",
+          "strum",
+          "island"
+        ]
+      },
+      {
+        "word": "Xylophone",
+        "taboo": [
+          "bars",
+          "mallet",
+          "colourful",
+          "percussion",
+          "notes"
+        ]
+      },
+      {
+        "word": "Busker",
+        "taboo": [
+          "street",
+          "play",
+          "coins",
+          "corner",
+          "performer"
+        ]
+      },
+      {
+        "word": "Music video",
+        "taboo": [
+          "clip",
+          "song",
+          "dance",
+          "television",
+          "visuals"
+        ]
+      },
+      {
+        "word": "Boy band",
+        "taboo": [
+          "group",
+          "teen",
+          "pop",
+          "harmony",
+          "five"
+        ]
+      },
+      {
+        "word": "Air guitar",
+        "taboo": [
+          "pretend",
+          "imaginary",
+          "rock",
+          "play",
+          "mime"
+        ]
+      },
+      {
+        "word": "Sheet music",
+        "taboo": [
+          "notes",
+          "paper",
+          "read",
+          "score",
+          "page"
+        ]
+      },
+      {
+        "word": "Rock star",
+        "taboo": [
+          "guitar",
+          "famous",
+          "loud",
+          "band",
+          "stage"
+        ]
+      },
+      {
+        "word": "Radio",
+        "taboo": [
+          "station",
+          "listen",
+          "tune",
+          "dial",
+          "airwaves"
+        ]
+      },
+      {
+        "word": "Cassette",
+        "taboo": [
+          "tape",
+          "old",
+          "walkman",
+          "rewind",
+          "mixtape"
+        ]
+      },
+      {
+        "word": "Metronome",
+        "taboo": [
+          "tempo",
+          "beat",
+          "tick",
+          "timing",
+          "pendulum"
+        ]
+      },
+      {
+        "word": "Festival",
+        "taboo": [
+          "tents",
+          "bands",
+          "mud",
+          "camping",
+          "weekend"
+        ]
+      }
+    ]
+  }
+}

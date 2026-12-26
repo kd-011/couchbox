@@ -5,17 +5,23 @@ import * as rt from '../games/_kit/runtime.js';
 
 // The deck item a game is showing right now, as one string, or null.
 export const ITEM = {
+  charades: (s) => s.word,
   'fake-out': (s) => s.prompt && s.prompt.text,
+  forbidden: (s) => s.turn && s.turn.card && s.turn.card.word,
   heads: (s) => s.word,
+  'hot-potato': (s) => s.category,
+  'hum-it': (s) => s.song && s.song.title,
   imposter: (s) => s.word,
   mlt: (s) => s.prompt,
   nhie: (s) => s.prompt,
   paranoia: (s) => s.question,
+  'pecking-order': (s) => s.theme && s.theme.topic,
   'quiz-show': (s) => s.round && s.round.question && s.round.question.text,
   sketchy: (s) => s.word,
   spyfall: (s) => s.location && s.location.label,
   tod: (s) => s.prompt && s.prompt.text,
   'tune-in': (s) => s.spectrum && `${s.spectrum.left} | ${s.spectrum.right}`,
+  'who-said-it': (s) => s.prompt,
   wyr: (s) => s.pair && `${s.pair.a} | ${s.pair.b}`,
 };
 // How many distinct items the deck could deal in this game (repeats are only
@@ -26,6 +32,14 @@ export function deckSize(gameId, content, state) {
     case 'fake-out': case 'mlt': case 'paranoia': return (c.prompts || c.questions || []).length;
     case 'nhie': return (c.prompts || []).length + (state.options.spicy ? (c.spicy || []).length : 0);
     case 'wyr': return (c.pairs || []).length;
+    // Charades and Forbidden reshuffle their deck when it runs out, so a word
+    // only counts as a repeat while unseen ones were left.
+    case 'charades': return (c.words || []).length;
+    case 'forbidden': return (c.cards || []).length;
+    case 'hot-potato': return (c.categories || []).length;
+    case 'hum-it': return (c.songs || []).length;
+    case 'pecking-order': return (c.themes || []).length;
+    case 'who-said-it': return (c.prompts || []).length;
     case 'tune-in': return (c.spectrums || []).length;
     case 'spyfall': return (c.locations || []).length;
     case 'sketchy': return ['easy', 'medium', 'hard'].reduce((n, k) => n + (c[k] || []).length, 0);

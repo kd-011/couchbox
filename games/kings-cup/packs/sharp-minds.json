@@ -1,0 +1,148 @@
+{
+  "id": "sharp-minds",
+  "title": "Sharp Minds",
+  "emoji": "🧠",
+  "blurb": "Rhymes and categories on a clock. Think fast or pay up.",
+  "tags": [
+    "words"
+  ],
+  "order": 3,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Waterfall",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or freeze and you pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or freeze and you pay up."
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or freeze and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Capital cities",
+      "Planets and moons",
+      "Musical instruments",
+      "Countries in Africa",
+      "Types of tree",
+      "Languages",
+      "Things in a classroom",
+      "Famous painters",
+      "Words for being tired",
+      "Kitchen gadgets",
+      "Elements on the periodic table",
+      "Parts of the body"
+    ],
+    "rhymes": [
+      "brain",
+      "think",
+      "mind",
+      "clue",
+      "smart",
+      "quiz",
+      "sharp",
+      "wit",
+      "idea",
+      "logic",
+      "puzzle",
+      "riddle"
+    ],
+    "points": [
+      "Most likely to know the answer to everything",
+      "Most likely to win a pub quiz",
+      "Most likely to correct someone's grammar",
+      "Most likely to read the whole manual",
+      "Most likely to ace a test without studying",
+      "Most likely to start a debate for fun",
+      "Most likely to forget where they parked",
+      "Most likely to be good at crosswords",
+      "Most likely to explain something nobody asked about",
+      "Most likely to write a novel",
+      "Most likely to learn a new language",
+      "Most likely to win a game of chess"
+    ],
+    "traits": [
+      "I have read a book in one sitting",
+      "I have corrected a teacher",
+      "I have pretended to have read a book",
+      "I have gone down a research rabbit hole at midnight",
+      "I have been the smartest person in the room, briefly",
+      "I have blanked on my own phone number",
+      "I have forgotten what I walked into a room for",
+      "I have won an argument I knew I was wrong in",
+      "I have guessed an answer and been right",
+      "I have used a word I could not pronounce",
+      "I have cheated on a quiz",
+      "I have fallen asleep studying"
+    ]
+  }
+}

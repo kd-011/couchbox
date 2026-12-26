@@ -1,0 +1,54 @@
+{
+  "id": "tricksters-table",
+  "title": "Tricksters' Table",
+  "emoji": "🎭",
+  "blurb": "Nobody to look at the cards for you. Swappers, a jester and a lot of bluffing.",
+  "tags": [
+    "chaos"
+  ],
+  "order": 7,
+  "content": {
+    "rolePool": [
+      {
+        "role": "wolf",
+        "n": 2
+      },
+      {
+        "role": "prankster",
+        "n": 1
+      },
+      {
+        "role": "pickpocket",
+        "n": 1
+      },
+      {
+        "role": "sleepwalker",
+        "n": 1
+      },
+      {
+        "role": "jester",
+        "n": 1
+      },
+      {
+        "role": "sidekick",
+        "n": 1
+      },
+      {
+        "role": "villager",
+        "n": 4
+      },
+      {
+        "role": "night-owl",
+        "n": 1
+      },
+      {
+        "role": "twin",
+        "n": 2
+      },
+      {
+        "role": "avenger",
+        "n": 1
+      }
+    ]
+  }
+}

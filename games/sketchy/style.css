@@ -68,8 +68,14 @@
 .skt-guess .input { flex: 1; min-height: 54px; font: 700 19px var(--display); }
 .skt-miss { margin: 0; text-align: center; color: var(--amber); font-weight: 700; overflow-wrap: anywhere; animation: shake 0.4s var(--ease) both; }
 
-/* end of turn: the word slams down */
+/* end of turn: the drawing stays up, the word lifts from under the cover */
 .skt-recap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.skt-recap-art { width: 100%; }
+.skt-recap-art .skt-board { flex: none; min-height: 0; aspect-ratio: 4 / 3; max-height: 26vh; margin-inline: auto; }
+.skt-recap-info { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.skt-countin { justify-content: center; }
+.skt-got-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.skt-got-strip li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); font: 750 16px var(--display); animation: rise 0.4s var(--ease) both; }
 .skt-word-reveal {
   padding: 10px 22px 14px;
   border-radius: 22px;
@@ -89,8 +95,7 @@
 .skt-got-list li:nth-child(2) { animation-delay: 0.45s; }
 .skt-got-list li:nth-child(3) { animation-delay: 0.55s; }
 .skt-got-list li:nth-child(n + 4) { animation-delay: 0.65s; }
-.skt-got-list li span:not(.av) { flex: 1; text-align: left; font: 750 17px var(--display); }
-.skt-got-list li b { color: var(--good); font: 800 20px var(--display); }
+.skt-got-list li span:not(.av):not(.mt-delta) { flex: 1; text-align: left; font: 750 17px var(--display); }
 .skt-first { flex: none !important; padding: 2px 9px; border-radius: 999px; background: var(--amber); color: var(--amber-ink); font: 800 11px var(--body) !important; letter-spacing: 0.06em; text-transform: uppercase; }
 .skt-next { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--dim); font-weight: 650; }
 .skt-next b { color: var(--text); }
@@ -104,10 +109,18 @@
 .skt-shared .skt-tools { justify-content: center; }
 .tv-surface .skt-word { font-size: 7vw; }
 .tv-surface .skt-you { font-size: 5vw; }
-.tv-surface .skt-board { min-height: 46vh; width: min(100%, 62vw); align-self: center; }
+.tv-surface .skt-board { min-height: 44vh; width: min(100%, 62vw); align-self: center; }
 .tv-surface .skt-got-list { max-width: 30vw; }
-.tv-surface .skt-got-list li span:not(.av) { font-size: 1.5vw; }
+.tv-surface .skt-got-list li span:not(.av):not(.mt-delta) { font-size: 1.5vw; }
 .tv-surface .skt-got-list li b { font-size: 1.6vw; }
 .tv-surface .skt-word-reveal { font-size: 6vw; padding: 0.8vw 2vw 1.2vw; border-radius: 1.8vw; }
 .tv-surface .skt-next { font-size: 1.4vw; }
+.tv-surface .skt-recap { flex-direction: row; align-items: center; justify-content: center; gap: 3vw; }
+.tv-surface .skt-recap-art { width: 38vw; }
+.tv-surface .skt-recap-art .skt-board { max-height: none; min-height: 0; width: 100%; aspect-ratio: 4 / 3; }
+.tv-surface .skt-recap-info { width: auto; max-width: 32vw; }
+.tv-surface .skt-got-strip li { font-size: 1.5vw; }
 .tv-surface .skt-final .winner h2 { font-size: 6vw; }
+
+/* the shared reveal's cover scales up as it lifts: clip it so a phone never wobbles sideways */
+.skt-recap .mt-reveal { overflow-x: clip; width: calc(100% + 28px); margin-inline: -14px; padding-inline: 14px; }

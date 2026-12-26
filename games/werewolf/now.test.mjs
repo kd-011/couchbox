@@ -14,6 +14,7 @@ const line = (state, p) => JSON.stringify(now(playerViewOf(engine, state, p.id, 
 
 test('werewolf now(): idle night lines and day lines are the same for every role', () => {
   let { state } = createGame(engine, { players: PLAYERS, variant: 'standard', mode: 'room', options: { seer: true, doctor: true }, content: {}, now: 1_000 });
+  state = applyAction(engine, state, { type: 'duskTimeUp', payload: null, from: null, host: false, system: true }, ctx).state;
   const roles = state.roles;
   const villagers = PLAYERS.filter((p) => roles[p.id] === 'villager');
   assert.ok(villagers.length >= 1);

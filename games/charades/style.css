@@ -1,0 +1,91 @@
+/* Charades: the forehead card (landscape, the whole screen), the way-to-play
+   line, the recap and the final. Game colour from --accent. */
+.cha-ready { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; text-align: center; }
+.cha-ready .av { animation: cha-in 0.5s var(--spring) both; }
+.cha-you { font: 800 var(--fs-title)/0.98 var(--display); font-stretch: 80%; letter-spacing: -0.03em; animation: cha-in 0.5s var(--spring) both; text-wrap: balance; }
+.cha-way { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0; }
+.cha-way b { font: 800 var(--fs-head)/1 var(--display); font-stretch: 80%; color: var(--accent); }
+.cha-way span { color: var(--dim); font: 650 var(--fs-body) var(--body); }
+.cha-way.big b { font-size: 3.4vw; }
+.cha-way.big span { font-size: 1.6vw; }
+.cha-tally { display: flex; gap: 10px; }
+.cha-tally span { padding: 8px 16px; border-radius: 999px; background: var(--surface); color: var(--dim); font: 700 16px var(--display); }
+.cha-tally b { font-size: 22px; color: var(--text); }
+.cha-tally .got { background: color-mix(in oklab, var(--good) 18%, var(--surface)); }
+.cha-tally .got b { color: var(--good); }
+@keyframes cha-in { from { opacity: 0; transform: scale(0.86) translateY(10px); } }
+
+/* the forehead card: fixed, landscape. A phone held portrait with rotation
+   locked gets the same card turned on its side. */
+.cha-stage {
+  position: fixed; inset: 0; z-index: 45; display: flex; container-type: size;
+  background: var(--bg);
+  animation: cha-in 0.3s var(--ease) both;
+}
+@media (orientation: portrait) {
+  .cha-stage { inset: auto; top: 0; left: 0; width: 100dvh; height: 100dvw; transform: translateX(100dvw) rotate(90deg); transform-origin: 0 0; }
+}
+.cha-card {
+  position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 3cqh 2cqw;
+  background: linear-gradient(160deg, var(--accent), color-mix(in oklab, var(--accent) 70%, #031a2e));
+  color: var(--accent-ink);
+}
+.cha-card::before { content: ''; position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.1); -webkit-mask: var(--dots); mask: var(--dots); pointer-events: none; }
+.cha-top { position: relative; display: flex; align-items: center; justify-content: space-between; font: 800 clamp(24px, 9cqh, 56px)/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.cha-got-n b { padding: 0 0.4em; border-radius: 999px; background: var(--accent-ink); color: var(--accent); }
+.cha-top .cd.urgent { color: var(--bad); }
+.cha-word, .cha-get { position: relative; flex: 1; display: grid; place-items: center; min-height: 0; text-align: center; }
+.cha-word {
+  font: 800 clamp(40px, min(15cqw, 40cqh), 220px)/0.95 var(--display); font-stretch: 76%; letter-spacing: -0.02em;
+  text-wrap: balance; overflow-wrap: anywhere; animation: cha-in 0.3s var(--spring) both;
+}
+.cha-get { align-content: center; gap: 2cqh; }
+.cha-stage[data-cha="getReady"] .cha-card { background: var(--surface); color: var(--text); }
+.cha-stage[data-cha="getReady"] .cha-card::before { display: none; }
+.cha-stage[data-cha="getReady"] .cha-got-n b { background: var(--surface-3); color: var(--text); }
+.cha-get .mt-countin { font-size: min(30cqw, 52cqh); }
+.cha-cal { margin: 0; font: 800 clamp(20px, 8cqh, 44px) var(--display); font-stretch: 80%; opacity: 0.75; }
+.cha-style { position: relative; text-align: center; font: 800 clamp(16px, 6cqh, 30px) var(--display); font-stretch: 80%; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.7; }
+
+/* the shared phone has no room for the host bar under the card: End lives in the corner */
+.cha-end { min-width: 56px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: rgba(0, 0, 0, 0.18); color: var(--accent-ink); font: 800 clamp(16px, 6cqh, 26px) var(--display); font-stretch: 80%; text-transform: uppercase; }
+
+/* the two flanks: one tap each when tilt is off or missing */
+.cha-tap { flex: 0 0 17cqw; display: grid; place-items: center; border: 0; padding: 0; color: var(--text); font: 800 clamp(20px, 7cqh, 40px) var(--display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.02em; transition: transform 0.15s var(--spring), opacity 0.3s; }
+button.cha-tap:active { transform: scale(0.97); }
+.cha-skip { background: var(--surface-2); color: var(--dim); }
+.cha-got { background: var(--good); color: var(--good-ink); }
+.cha-stage.tilt .cha-tap { opacity: 0.55; }
+.cha-stage .cha-tap > span { writing-mode: horizontal-tb; }
+
+/* the recap */
+.cha-recap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cha-recap .mt-reveal-body { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cha-score { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cha-score strong { font: 800 140px/0.82 var(--display); font-stretch: 75%; color: var(--accent); letter-spacing: -0.04em; animation: cha-count 0.6s var(--spring) both; }
+.cha-score.zero strong { color: var(--faint); }
+@keyframes cha-count { from { opacity: 0; transform: scale(0.4) rotate(-8deg); } }
+.cha-score span { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font: 700 17px var(--display); }
+.cha-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cha-words .w { display: inline-flex; align-items: center; gap: 4px; padding: 7px 13px; border-radius: 999px; font: 700 15px var(--display); animation: rise 0.35s var(--ease) both; }
+.cha-words .w:nth-child(2) { animation-delay: 60ms; }
+.cha-words .w:nth-child(3) { animation-delay: 120ms; }
+.cha-words .w:nth-child(n + 4) { animation-delay: 180ms; }
+.cha-words .got { background: var(--good); color: var(--good-ink); }
+.cha-words .skipped { background: var(--surface); color: var(--faint); text-decoration: line-through; }
+.cha-words .missed { background: var(--surface-2); color: var(--dim); }
+
+/* the final */
+.cha-final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cha-final .winner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cha-final .winner h2 { font: 800 clamp(44px, 14vw, 64px)/0.95 var(--display); font-stretch: 78%; letter-spacing: -0.03em; color: var(--accent); text-align: center; }
+
+/* the TV */
+.tv-surface .cha-score strong { font-size: 14vw; }
+.tv-surface .cha-score span { font-size: 1.8vw; }
+.tv-surface .cha-words .w { font-size: 1.5vw; padding: 0.5vw 1.1vw; }
+.tv-surface .cha-final .winner h2 { font-size: 6.4vw; }
+.tv-surface .cha-recap .drinks { max-width: 42vw; }
+.tv-surface .cha-final .scores li { font-size: 1.4vw; padding: 0.7vw 1.2vw; }
+.tv-surface .cha-final .scores .pts { font-size: 2vw; }
+.tv-surface .cha-ready .av { --s: 9vw !important; }

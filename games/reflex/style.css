@@ -1,0 +1,146 @@
+/* Reflex: the pads, the split screen, the versus card and the result.
+   Game colour from --accent; go is --good, a decoy is --bad. */
+.rf-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; text-align: center; }
+.rf-q { font: 800 clamp(30px, 9vw, 42px)/0.98 var(--display); font-stretch: 80%; letter-spacing: -0.03em; text-wrap: balance; }
+.rf-round { display: inline-flex; align-items: center; gap: 10px; padding: 5px 16px; border-radius: 999px; background: var(--surface-2); font: 700 var(--fs-meta) var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.rf-round b { color: var(--accent); }
+
+/* the versus card */
+.rf-vs { display: flex; align-items: flex-start; justify-content: center; gap: 14px; width: 100%; }
+.rf-x { align-self: center; color: var(--faint); font: 800 20px var(--display); text-transform: uppercase; }
+.rf-side { flex: 1; max-width: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 22px; transition: background 0.3s, opacity 0.3s; }
+.rf-side.win { background: var(--surface-2); }
+.rf-side.lose { opacity: 0.72; }
+.rf-face { position: relative; display: inline-flex; }
+.rf-crown { position: absolute; top: -14px; right: -12px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.rf-nm { font: 800 20px/1.05 var(--display); font-stretch: 88%; overflow-wrap: anywhere; }
+.rf-pips { display: flex; gap: 5px; }
+.rf-pips i { width: 11px; height: 11px; border-radius: 50%; background: var(--surface-3); transition: background 0.25s, transform 0.3s var(--spring); }
+.rf-pips i.on { background: var(--accent); transform: scale(1.2); }
+.rf-read { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rf-time { font: 800 clamp(26px, 8vw, 34px)/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.rf-side.win .rf-time { color: var(--accent); }
+.rf-time.bad { color: var(--bad); }
+.rf-why { color: var(--dim); font-size: var(--fs-meta); font-weight: 650; }
+.rf-backers { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; margin-top: 2px; }
+
+/* backing */
+.rf-picks { display: flex; gap: 12px; width: 100%; }
+.rf-pickbtn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; padding: 14px 8px; font: 800 20px var(--display); font-stretch: 88%; }
+.rf-time-left { color: var(--dim); font: 800 24px var(--display); font-variant-numeric: tabular-nums; }
+.rf-backed { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-weight: 650; }
+.rf-backed b { color: var(--text); }
+
+/* a phone, one duelist */
+.rf-solo { flex: 1; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.rf-solo .mt-countin { min-height: 0; margin: -4px 0; }
+.rf-solo .mt-countin b { font-size: clamp(40px, 12vw, 64px); }
+.rf-solo .rf-round { align-self: center; }
+
+/* the pad: every state of the duel on one surface */
+.rf-pad {
+  position: relative; flex: 1; min-height: 52vh; display: grid; place-items: center; overflow: hidden;
+  border-radius: 28px; background: var(--surface-2); color: var(--text); text-align: center;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer;
+  transition: background 0.1s;
+}
+.rf-msg { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; }
+.rf-word { font: 800 clamp(64px, 24vw, 120px)/0.9 var(--display); font-stretch: 76%; letter-spacing: -0.04em; text-transform: uppercase; }
+.rf-rule { max-width: 18ch; font: 700 var(--fs-head)/1.1 var(--display); font-stretch: 88%; text-wrap: balance; }
+.rf-pad.ready { background: var(--surface); color: var(--dim); }
+.rf-pad.wait { background: var(--surface); color: var(--faint); }
+.rf-pad.wait .rf-word { animation: rf-breathe 1.8s ease-in-out infinite; }
+.rf-pad.decoy, .rf-flood.decoy { background: var(--bad); color: #fff; }
+.rf-pad.go-tap, .rf-pad.go-decoy, .rf-flood.go-tap, .rf-flood.go-decoy { background: var(--good); color: #06210f; }
+.rf-pad.go-count, .rf-pad.go-hold, .rf-flood.go-count, .rf-flood.go-hold { background: var(--accent); color: var(--accent-ink); }
+.rf-pad.go-odd, .rf-flood.go-odd { background: var(--surface-2); }
+.rf-pad.go-tap .rf-word, .rf-flood.go-tap .rf-word { font-size: clamp(88px, 34vw, 170px); }
+.rf-pad.hit:not(.locked) { transform: scale(0.99); }
+.rf-count { font: 800 clamp(120px, 44vw, 220px)/0.85 var(--display); font-stretch: 72%; font-variant-numeric: tabular-nums; letter-spacing: -0.05em; }
+.rf-ring { width: 84px; height: 84px; border-radius: 50%; background: var(--accent-ink); opacity: 0.16; transition: transform 0.2s var(--spring), opacity 0.2s; }
+.rf-pad.holding { background: var(--accent-ink); color: var(--accent); }
+.rf-pad.holding .rf-ring { background: var(--accent); opacity: 1; transform: scale(1.6); animation: rf-breathe 0.9s ease-in-out infinite; }
+.rf-lock { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: color-mix(in oklab, var(--bg) 78%, transparent); color: var(--text); font: 800 var(--fs-head) var(--display); font-stretch: 88%; }
+.rf-pad.locked .rf-lock { display: flex; animation: rf-in 0.2s var(--ease) both; }
+.rf-proxy { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+@keyframes rf-breathe { 50% { opacity: 0.45; } }
+@keyframes rf-in { from { opacity: 0; } }
+
+/* the odd one out */
+.rf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; padding: 14px; }
+.rf-cell { display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: var(--surface-3); font: 800 clamp(34px, 11vw, 52px)/1 var(--display); letter-spacing: 0; }
+.rf-grid.blank .rf-cell { background: var(--surface-3); opacity: 0.6; }
+
+/* one phone, two players */
+.rf-split { flex: 1; display: flex; flex-direction: column; gap: 10px; width: 100%; min-height: 0; }
+.rf-half { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.rf-half.flip { transform: rotate(180deg); }
+.rf-half .rf-pad { min-height: 0; }
+.rf-who { position: absolute; top: 12px; left: 16px; z-index: 1; color: inherit; font: 800 var(--fs-body) var(--display); opacity: 0.7; pointer-events: none; }
+.rf-half .rf-word { font-size: clamp(48px, 18vw, 84px); }
+.rf-half .rf-count { font-size: clamp(80px, 28vw, 140px); }
+.rf-half .rf-grid { padding: 8px; gap: 6px; }
+.rf-half .rf-cell { font-size: clamp(26px, 8vw, 38px); border-radius: 12px; }
+.rf-strip { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; color: var(--dim); font: 700 var(--fs-body) var(--display); }
+.rf-strip b { color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-meta); }
+.rf-strip .mt-countin { min-height: 0; }
+.rf-strip .mt-countin b { font-size: 44px; text-transform: none; letter-spacing: -0.04em; }
+.rf-half .rf-rule { font-size: 20px; }
+
+/* the result */
+.rf-result { gap: 14px; }
+.rf-line { max-width: 24ch; color: var(--dim); font: 700 var(--fs-head)/1.15 var(--display); font-stretch: 90%; text-wrap: balance; animation: rise 0.5s var(--ease) 1.2s both; }
+.rf-note { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: var(--surface-2); font-weight: 700; animation: rise 0.5s var(--ease) 1.3s both; }
+.rf-note.crown { background: var(--accent); color: var(--accent-ink); }
+.rf-result .rf-vs { gap: 8px; }
+
+/* the bracket and the hill */
+.rf-bracket { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; overflow-x: auto; }
+.rf-bracket ol { display: flex; flex-direction: column; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.rf-bracket li { display: flex; flex-direction: column; gap: 1px; min-width: 84px; padding: 6px 10px; border-radius: 12px; background: var(--surface-2); font: 700 var(--fs-meta) var(--display); color: var(--dim); text-align: left; }
+.rf-bracket li.now { background: var(--accent); color: var(--accent-ink); }
+.rf-bracket li .w { color: var(--text); }
+.rf-bracket li.now .w { color: var(--accent-ink); }
+.rf-bracket li .l { text-decoration: line-through; opacity: 0.6; }
+.rf-bracket li.bye { opacity: 0.6; }
+.rf-queue { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; color: var(--dim); font-weight: 700; }
+.rf-queue span { display: inline-flex; align-items: center; gap: 8px; }
+.rf-queue b { color: var(--text); }
+.rf-queue .i { color: var(--accent); }
+
+/* the TV */
+.rf-flood { position: relative; display: grid; place-items: center; width: 100%; min-height: 220px; border-radius: 28px; background: var(--surface-2); text-align: center; }
+.rf-flood.ready { background: var(--surface); }
+.rf-flood.ready .mt-countin { min-height: 0; }
+.rf-flood.wait { background: var(--surface); color: var(--faint); }
+.rf-flood.wait .rf-word { animation: rf-breathe 1.8s ease-in-out infinite; }
+.rf-flood .rf-msg { padding: 24px; }
+.rf-ticks { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 12px; min-height: 0; }
+.rf-tick { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg); color: var(--good); }
+
+.tv-surface .rf-tv { gap: 1.6vw; }
+.tv-surface .rf-round { padding: 0.4vw 1.4vw; }
+.tv-surface .rf-vs { gap: 3vw; max-width: 64vw; }
+.tv-surface .rf-side { max-width: 20vw; padding: 1vw 1vw; border-radius: 2vw; gap: 0.5vw; }
+.tv-surface .rf-nm { font-size: 2.2vw; }
+.tv-surface .rf-x { font-size: 2vw; }
+.tv-surface .rf-pips i { width: 1vw; height: 1vw; }
+.tv-surface .rf-crown { width: 2.4vw; height: 2.4vw; top: -1vw; right: -1vw; }
+.tv-surface .rf-time { font-size: 3.4vw; }
+.tv-surface .rf-flood { width: 56vw; min-height: 17vw; border-radius: 2.4vw; }
+.tv-surface .rf-word { font-size: 8vw; }
+.tv-surface .rf-flood.go-tap .rf-word { font-size: 10vw; }
+.tv-surface .rf-count { font-size: 11vw; }
+.tv-surface .rf-rule { font-size: 2vw; max-width: 28ch; }
+.tv-surface .rf-grid { width: 30vw; gap: 0.6vw; padding: 1.2vw; }
+.tv-surface .rf-cell { border-radius: 1vw; }
+.tv-surface .rf-tick { width: 2.6vw; height: 2.6vw; }
+.tv-surface .rf-line { font-size: 2vw; max-width: 34ch; }
+.tv-surface .rf-note { font-size: 1.6vw; padding: 0.6vw 1.8vw; }
+.tv-surface .rf-bracket li { font-size: 1vw; min-width: 8vw; padding: 0.5vw 0.9vw; border-radius: 1vw; }
+.tv-surface .rf-queue { font-size: 1.5vw; }
+.tv-surface .rf-flood.ready .mt-countin b { font-size: 9vw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-pad.wait .rf-word, .rf-flood.wait .rf-word, .rf-pad.holding .rf-ring { animation: none; }
+}

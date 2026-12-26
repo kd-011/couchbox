@@ -1,0 +1,62 @@
+{
+  "id": "game-show",
+  "title": "Game Show Host",
+  "emoji": "🎤",
+  "blurb": "A bright voice and a bigger smile on every card.",
+  "tags": [
+    "classic"
+  ],
+  "order": 10,
+  "content": {
+    "first": [
+      "And the crowd goes wild! First call, ladies and gentlemen!",
+      "Did you see that? Dealer, your drink is waiting!",
+      "Right on the money, right on the first go!",
+      "That is what we call a clean sweep, folks!",
+      "Incredible! Not a hint in sight!",
+      "Somebody give that guesser a round of applause!",
+      "Straight to the bonus round, first call!",
+      "Dealer, we are so sorry. Actually, we are not."
+    ],
+    "second": [
+      "It took two goes, but we will take it, folks!",
+      "The hint came in and so did the answer!",
+      "A little help, a lot of heart. Well played!",
+      "That is a second chance well spent!",
+      "Phew, folks! Dealer, your streak is toast!",
+      "Right at the buzzer, give or take!",
+      "Not the first call, but a great call!",
+      "We love a comeback. Dealer, we love it less."
+    ],
+    "close": [
+      "So close we could hear it! Points for the dealer!",
+      "Ooh, a heartbreaker! The dealer keeps the card!",
+      "Almost, folks, almost! Better luck next time!",
+      "The crowd groans! One tiny gap decides it!",
+      "A near miss is still a miss, my friend!",
+      "That was a nail-biter! Shame about the nail!",
+      "Just a sliver off! The dealer is on the board!",
+      "Oh, the agony! A small sip for a small gap!"
+    ],
+    "wide": [
+      "Oh dear, oh dear, that is a long way off!",
+      "The audience gasps! What a swing and a miss!",
+      "We have seen better guesses from the audience!",
+      "That one went to the wrong studio, my friend!",
+      "A huge miss! The dealer is doing a victory lap!",
+      "Check the board, folks, it is on the screen!",
+      "Not the answer, but a very confident one!",
+      "Big gap, big points, big grin for the dealer!"
+    ],
+    "pass": [
+      "Three in a row! The dealer's run ends here, folks!",
+      "A perfect three! Time to pass the cards along!",
+      "The dealer has the crowd on its feet! Now swap!",
+      "Triple victory! New dealer, new hope!",
+      "Three guessers beaten! What a reign it was!",
+      "The streak is complete! Hand over the deck, please!",
+      "Run the table, then take a bow. Next dealer!",
+      "That is the third! The seat moves on, folks!"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "phone-life",
+  "title": "Phone Life",
+  "emoji": "📱",
+  "blurb": "Camera rolls, search histories, group chats and the apps nobody should check.",
+  "tags": [
+    "phone",
+    "tech"
+  ],
+  "order": 30,
+  "content": {
+    "prompts": [
+      {
+        "text": "The most embarrassing photo on my phone right now is of...",
+        "spicy": false
+      },
+      {
+        "text": "The last thing I googled was...",
+        "spicy": false
+      },
+      {
+        "text": "My most-used emoji is...",
+        "spicy": false
+      },
+      {
+        "text": "The app I am most ashamed of how much I use is...",
+        "spicy": false
+      },
+      {
+        "text": "My screen time this week was dominated by...",
+        "spicy": false
+      },
+      {
+        "text": "The notification I always ignore is from...",
+        "spicy": false
+      },
+      {
+        "text": "The weirdest thing in my camera roll is...",
+        "spicy": false
+      },
+      {
+        "text": "My phone wallpaper is of...",
+        "spicy": false
+      },
+      {
+        "text": "The last voice message I sent was about...",
+        "spicy": false
+      },
+      {
+        "text": "The group chat I have muted but still read is called...",
+        "spicy": false
+      },
+      {
+        "text": "The most unread messages I have is from...",
+        "spicy": false
+      },
+      {
+        "text": "The password I used for years was based on...",
+        "spicy": false
+      },
+      {
+        "text": "The playlist I only listen to in the car is called...",
+        "spicy": false
+      },
+      {
+        "text": "The reel or video I have watched over and over is about...",
+        "spicy": false
+      },
+      {
+        "text": "My phone battery is usually at...",
+        "spicy": false
+      },
+      {
+        "text": "The most random contact in my phone is...",
+        "spicy": false
+      },
+      {
+        "text": "The song I have had on repeat lately is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I screenshot most is...",
+        "spicy": false
+      },
+      {
+        "text": "If my phone died forever, the thing I would miss most is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always forget to charge is...",
+        "spicy": false
+      },
+      {
+        "text": "The last meme I sent was about...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I search for most when I am bored is...",
+        "spicy": false
+      },
+      {
+        "text": "My phone's autocorrect always changes a word to...",
+        "spicy": false
+      },
+      {
+        "text": "My lock screen notification I am most embarrassed by is...",
+        "spicy": false
+      },
+      {
+        "text": "The last thing I bought online at 2am was...",
+        "spicy": false
+      },
+      {
+        "text": "The game on my phone I deny playing is...",
+        "spicy": false
+      },
+      {
+        "text": "The photo I have taken the most of is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I do when I wake up on my phone is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I filter or edit out of every photo is...",
+        "spicy": false
+      },
+      {
+        "text": "The name I have saved someone under that they would hate is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I typed into a search bar and then deleted is...",
+        "spicy": false
+      },
+      {
+        "text": "My go-to reply when I have no idea what to say is...",
+        "spicy": false
+      },
+      {
+        "text": "The last time I got lost without maps was...",
+        "spicy": false
+      },
+      {
+        "text": "The one app I would delete first is...",
+        "spicy": false
+      },
+      {
+        "text": "The text I draft for ages before sending is usually to...",
+        "spicy": false
+      },
+      {
+        "text": "The strangest thing I have ever used my phone torch for is...",
+        "spicy": false
+      },
+      {
+        "text": "The most flirty thing I have ever sent by accident is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I look up about an ex is...",
+        "spicy": true
+      },
+      {
+        "text": "The screenshot I would never want my mum to see is of...",
+        "spicy": true
+      },
+      {
+        "text": "The last message I regret sending late at night was...",
+        "spicy": true
+      },
+      {
+        "text": "The dating app moment I would like to forget is...",
+        "spicy": true
+      },
+      {
+        "text": "The most embarrassing thing I have said in a voice note is...",
+        "spicy": true
+      }
+    ]
+  }
+}

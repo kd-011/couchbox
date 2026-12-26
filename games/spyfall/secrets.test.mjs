@@ -114,9 +114,11 @@ test('secret isolation, Spyfall: only crew get the location, nobody learns the s
 
 // One Spyfall round where the table votes out the spy, then the host rules
 // them stumped: the deterministic path to the game's Deadly moment.
-function spyfallCatchSpy(rooms, code, clients) {
+function spyfallCatchSpy(rooms, clock, code, clients) {
   const st = () => rooms.rooms.get(code).state;
   for (const c of clients) assert.equal(c.send({ t: 'act', type: 'seen' }).t, 'ack');
+  assert.equal(st().phase, 'go');
+  clock.advance(5000); // the count-in before the talk
   assert.equal(clients[0].send({ t: 'act', type: 'startVote' }).t, 'ack');
   const spy = st().spyId;
   const ids = clients.map((c) => c.state().room.you);
@@ -131,13 +133,13 @@ function spyfallCatchSpy(rooms, code, clients) {
 }
 
 test('Deadly in a room: a caught, stumped spy takes a shot, everyone and the TV get the takeover', () => {
-  const { rooms } = setup();
+  const { rooms, clock } = setup();
   const { host, code } = createRoom(rooms, 'Host', 'spyfall', 'deadly');
   const others = ['Sam', 'Alex'].map((n) => joinRoom(rooms, code, n));
   const tv = client(rooms);
   tv.send({ t: 'tv', code });
   host.send({ t: 'host', op: 'start' });
-  const spy = spyfallCatchSpy(rooms, code, [host, ...others]);
+  const spy = spyfallCatchSpy(rooms, clock, code, [host, ...others]);
   // The host rules the spy stumped rather than waiting out the last-chance timer.
   assert.equal(host.send({ t: 'act', type: 'forceCaught' }).t, 'ack');
   assert.equal(rooms.rooms.get(code).state.phase, 'result');

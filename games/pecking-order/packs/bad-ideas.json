@@ -1,0 +1,219 @@
+{
+  "id": "bad-ideas",
+  "title": "Bad Ideas",
+  "emoji": "🔥",
+  "blurb": "Risky moves, regrets and 3am decisions.",
+  "tags": [
+    "chaos"
+  ],
+  "order": 50,
+  "content": {
+    "themes": [
+      {
+        "topic": "Things to do after midnight",
+        "low": "Sensible",
+        "high": "Disaster"
+      },
+      {
+        "topic": "Bets with your mates",
+        "low": "Safe",
+        "high": "Ruinous"
+      },
+      {
+        "topic": "Texts to send your ex",
+        "low": "Mature",
+        "high": "Catastrophic"
+      },
+      {
+        "topic": "Dares at a party",
+        "low": "Harmless",
+        "high": "Hospital"
+      },
+      {
+        "topic": "Impulse purchases",
+        "low": "Fine",
+        "high": "Mortgage"
+      },
+      {
+        "topic": "Haircuts you do yourself",
+        "low": "Lovely",
+        "high": "Crime scene"
+      },
+      {
+        "topic": "Things to say at a wedding",
+        "low": "Gracious",
+        "high": "Scandal"
+      },
+      {
+        "topic": "Karaoke songs to attempt",
+        "low": "Doable",
+        "high": "Unforgivable"
+      },
+      {
+        "topic": "Things to eat off the floor",
+        "low": "Fine",
+        "high": "Never"
+      },
+      {
+        "topic": "Tattoos from a holiday",
+        "low": "Charming",
+        "high": "Lifelong shame"
+      },
+      {
+        "topic": "Ways to impress your date",
+        "low": "Smooth",
+        "high": "Fire alarm"
+      },
+      {
+        "topic": "Things to say to a police officer",
+        "low": "Polite",
+        "high": "Handcuffs"
+      },
+      {
+        "topic": "Moving house plans",
+        "low": "Organised",
+        "high": "Chaos"
+      },
+      {
+        "topic": "DIY projects",
+        "low": "Success",
+        "high": "Insurance claim"
+      },
+      {
+        "topic": "Online shopping at night",
+        "low": "Controlled",
+        "high": "Bankrupt"
+      },
+      {
+        "topic": "Drunk texts",
+        "low": "Charming",
+        "high": "Fatal"
+      },
+      {
+        "topic": "Things to try on a skateboard",
+        "low": "Fine",
+        "high": "Emergency room"
+      },
+      {
+        "topic": "Tricks with a trampoline",
+        "low": "Fun",
+        "high": "Cast"
+      },
+      {
+        "topic": "Group chat messages",
+        "low": "Cute",
+        "high": "Deleted"
+      },
+      {
+        "topic": "Ways to quit a job",
+        "low": "Mature",
+        "high": "Cannon"
+      },
+      {
+        "topic": "Birthday surprises",
+        "low": "Welcome",
+        "high": "Mortifying"
+      },
+      {
+        "topic": "Things to say at the dentist",
+        "low": "Normal",
+        "high": "Awkward"
+      },
+      {
+        "topic": "Fancy dress choices",
+        "low": "Safe",
+        "high": "Banned"
+      },
+      {
+        "topic": "Diets to start on Monday",
+        "low": "Realistic",
+        "high": "Hopeless"
+      },
+      {
+        "topic": "Passwords",
+        "low": "Strong",
+        "high": "Obvious"
+      },
+      {
+        "topic": "Late night snacks",
+        "low": "Fine",
+        "high": "Regrettable"
+      },
+      {
+        "topic": "Ways to propose",
+        "low": "Romantic",
+        "high": "Embarrassing"
+      },
+      {
+        "topic": "Gifts for your boss",
+        "low": "Sensible",
+        "high": "Career suicide"
+      },
+      {
+        "topic": "Ideas to start a business",
+        "low": "Clever",
+        "high": "Pyramid"
+      },
+      {
+        "topic": "Things to say in your sleep",
+        "low": "Mumbling",
+        "high": "Confession"
+      },
+      {
+        "topic": "Plans for a road trip",
+        "low": "Solid",
+        "high": "Doomed"
+      },
+      {
+        "topic": "Dating app photos",
+        "low": "Honest",
+        "high": "Catfish"
+      },
+      {
+        "topic": "Things to lie about",
+        "low": "Harmless",
+        "high": "Unforgivable"
+      },
+      {
+        "topic": "Things to borrow without asking",
+        "low": "Fine",
+        "high": "Dangerous"
+      },
+      {
+        "topic": "Selfie locations",
+        "low": "Fine",
+        "high": "Hazardous"
+      },
+      {
+        "topic": "Last minute plans",
+        "low": "Fun",
+        "high": "Chaos"
+      },
+      {
+        "topic": "Group holidays",
+        "low": "Bliss",
+        "high": "Divorce"
+      },
+      {
+        "topic": "Reply texts",
+        "low": "Quick",
+        "high": "Never"
+      },
+      {
+        "topic": "Ways to say sorry",
+        "low": "Honest",
+        "high": "Weak"
+      },
+      {
+        "topic": "Things to delete from your phone",
+        "low": "Nothing",
+        "high": "Everything"
+      },
+      {
+        "topic": "Party tricks",
+        "low": "Cute",
+        "high": "Concussion"
+      }
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "cringe-archive",
+  "title": "Cringe Archive",
+  "emoji": "😬",
+  "blurb": "Embarrassing moments, bad decisions and the stories you tell in a whisper.",
+  "tags": [
+    "cringe",
+    "stories"
+  ],
+  "order": 20,
+  "content": {
+    "prompts": [
+      {
+        "text": "The most embarrassing thing that has happened to me in public is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst haircut I ever had was...",
+        "spicy": false
+      },
+      {
+        "text": "The song I used to love that I am now ashamed of is...",
+        "spicy": false
+      },
+      {
+        "text": "My most cringe teenage phase was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I have ever said to a boss or teacher is...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing nickname I have had is...",
+        "spicy": false
+      },
+      {
+        "text": "I once waved back at someone who was not waving at me, and it was...",
+        "spicy": false
+      },
+      {
+        "text": "The most awkward thing I have walked in on is...",
+        "spicy": false
+      },
+      {
+        "text": "The time I laughed at the worst possible moment was...",
+        "spicy": false
+      },
+      {
+        "text": "The dumbest lie I have ever told is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst gift I have ever given is...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing thing I have said while meeting someone's parents is...",
+        "spicy": false
+      },
+      {
+        "text": "My worst fashion choice of all time was...",
+        "spicy": false
+      },
+      {
+        "text": "The time I got caught talking about someone was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I have ever worn to a party is...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing thing I have said on a call by accident is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I ever got in trouble for at school was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst excuse I have ever given for being late is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I pretended to know about and got caught out on was...",
+        "spicy": false
+      },
+      {
+        "text": "I once cried at...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing thing in my search history this month is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I have done to a pet or a plant is...",
+        "spicy": false
+      },
+      {
+        "text": "The most awkward family dinner moment I remember is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I tripped over, walked into or fell off in public was...",
+        "spicy": false
+      },
+      {
+        "text": "The dance move I should be banned from doing is...",
+        "spicy": false
+      },
+      {
+        "text": "The time I called someone by the wrong name was...",
+        "spicy": false
+      },
+      {
+        "text": "The most awkward text I have sent to the wrong person was about...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I have ever said at a wedding or funeral is...",
+        "spicy": false
+      },
+      {
+        "text": "I once sent a very long message about...",
+        "spicy": false
+      },
+      {
+        "text": "The time I got the giggles at the wrong moment was...",
+        "spicy": false
+      },
+      {
+        "text": "The nickname I would pay to have erased is...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing school memory I have is...",
+        "spicy": false
+      },
+      {
+        "text": "I would be mortified if my friends saw my old...",
+        "spicy": false
+      },
+      {
+        "text": "The worst date or catch-up I ever turned up late to was...",
+        "spicy": false
+      },
+      {
+        "text": "The cringiest thing I have posted online was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I pretended to enjoy just to fit in was...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing thing I have been caught doing by a flatmate is...",
+        "spicy": true
+      },
+      {
+        "text": "The worst morning after I have ever had involved...",
+        "spicy": true
+      },
+      {
+        "text": "The most awkward thing I have said to an ex is...",
+        "spicy": true
+      },
+      {
+        "text": "The worst thing I have done after a few drinks is...",
+        "spicy": true
+      },
+      {
+        "text": "The most embarrassing thing I have done to get someone's attention is...",
+        "spicy": true
+      },
+      {
+        "text": "The craziest rumour I ever heard about myself was...",
+        "spicy": true
+      }
+    ]
+  }
+}

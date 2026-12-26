@@ -15,9 +15,10 @@ function waitLine(ids, ui, verb, noun, prefix = '') {
   return ids.length <= 3 && named.length <= 48 ? named : `${prefix}Waiting for ${ids.length} more ${noun}`;
 }
 
-// Ask the platform for one confetti burst, once per key.
-function confetti(ui, key) {
-  return ui.raw(`data-fx="confetti" data-fx-key="${ui.esc(key)}"`);
+// Two, one, then the cover lifts on the split. The scores and drinks sit under it too: a +1 or a sip
+// would give the winning side away.
+function drama(ui, key, body) {
+  return ui.html`<div class="wyr-drama">${ui.reveal(body, { key, hold: 2000, label: ' ' })}<div class="wyr-drama-count" aria-hidden="true">${ui.countIn({ from: 2, go: ' ', key })}</div></div>`;
 }
 
 function roundLabel(view) {
@@ -132,8 +133,7 @@ function revealScreen(view, ui) {
     : r.loneWolf ? `${ui.name(r.loneWolf)} is the lone wolf`
       : r.majority ? `The room picked ${r.majority.toUpperCase()}`
         : 'Dead even';
-  return html`<div class="tv-stage wyr-stage">
-    <p class="tv-sub">${roundLabel(view)}</p>
+  const body = html`<div class="wyr-body">
     <h2 class="wyr-verdict ${r.loneWolf || team ? 'is-wolf' : ''}">${headline}</h2>
     ${team ? html`<p class="tv-sub">Every member takes a shot.</p>` : ''}
     <div class="wyr-fork wyr-fork-reveal">
@@ -144,27 +144,24 @@ function revealScreen(view, ui) {
     ${ui.drinking
     ? (r.drinks.length ? ui.drinks(r.drinks) : html`<p class="waiting-line">${ui.icon('check', 16)} Nobody drinks this round.</p>`)
     : ''}
-    <h3 class="sec">Scores</h3>${ui.scores(view.scores)}
+    <h3 class="sec">Scores</h3>${ui.scores(view.scores, { prev: view.prevScores })}
+  </div>`;
+  return html`<div class="tv-stage wyr-stage">
+    <p class="tv-sub">${roundLabel(view)}</p>
+    ${drama(ui, `wyr-${view.gameKey}-${view.round}`, body)}
   </div>`;
 }
 
 function finalScreen(view, ui) {
   const { html } = ui;
-  const roundsPlayed = html`${view.round} round${view.round === 1 ? '' : 's'} played.`;
   const board = view.final.board || [];
-  const best = board.length ? board[0].score : 0;
-  const tops = board.filter((r) => r.score === best);
-  const headline = best === 0
-    ? 'No clear crowd-pleaser'
-    : tops.length === 1
-      ? `${ui.name(tops[0].id)} ran with the crowd the most`
-      : tops.length === board.length
-        ? 'Dead heat'
-        : `${tops.map((r) => ui.name(r.id)).join(' and ')} tie for it`;
+  const winners = view.final.winners || [];
+  const everyone = winners.length === board.length;
   return html`<div class="tv-stage wyr-stage">
-    ${best > 0 && tops.length < board.length ? html`<div class="wyr-winners">${tops.map((r) => ui.avatar(r.id, 76))}</div>` : ''}
-    <h2 class="wyr-final-head" ${best > 0 ? confetti(ui, `wyr-final-${view.gameKey}`) : ''}>${headline}</h2>
-    <p class="tv-sub">${roundsPlayed}</p>
+    ${winners.length && !everyone
+    ? ui.winner(winners, { title: 'Ran with the crowd', sub: ui.plural(board[0].score, 'point'), key: `wyr-${view.gameKey}` })
+    : html`<h2 class="wyr-final-head">${winners.length ? 'Dead heat' : 'No clear crowd-pleaser'}</h2>`}
+    <p class="tv-sub">${view.round} round${view.round === 1 ? '' : 's'} played.</p>
     ${ui.scores(board)}
     ${teamBoard(view, ui, view.final.teamBoard)}
   </div>`;

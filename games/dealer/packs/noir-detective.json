@@ -1,0 +1,62 @@
+{
+  "id": "noir-detective",
+  "title": "Noir Detective",
+  "emoji": "🕵️",
+  "blurb": "Rain on the window, a card on the table, a lie in the air.",
+  "tags": [
+    "moody"
+  ],
+  "order": 70,
+  "content": {
+    "first": [
+      "First call, no clues needed. The dealer should have known.",
+      "She called it clean. The dealer pays for the secret.",
+      "Right on the nose. The case closed fast.",
+      "A hunch, a call, a hit. The dealer sweats.",
+      "The dealer's alibi just fell apart.",
+      "Sharp. Too sharp. Somebody was counting.",
+      "One shot, one card. The dealer pays.",
+      "The smoke cleared and the card was exactly where she said."
+    ],
+    "second": [
+      "It took a tip, but the case is cracked.",
+      "A second look and the truth came out.",
+      "The hint pointed the way. The call finished it.",
+      "Not a clean job, but the culprit is caught.",
+      "The dealer's streak just went up in smoke.",
+      "A late break in the case. It counts.",
+      "She followed the lead and found the card.",
+      "A messy case, but it is solved."
+    ],
+    "close": [
+      "So close. The card slipped through the alley.",
+      "Almost had it. Almost is a cold trail.",
+      "The dealer smiles. The case stays open.",
+      "A near miss. The rain keeps falling.",
+      "One step short of the truth.",
+      "Close enough to taste it. Not close enough to win.",
+      "A small gap. The dealer keeps the secret.",
+      "The lead went cold at the last corner."
+    ],
+    "wide": [
+      "That lead went nowhere. Not even the right city.",
+      "A bad call in a bad part of town.",
+      "The guesser was never close. The dealer knew it.",
+      "Wrong street, wrong town, wrong planet.",
+      "A big miss. The board was a map and it was ignored.",
+      "Drink the gap. The city is merciless tonight.",
+      "A wild call. The dealer pockets the points.",
+      "The trail was a dead end and a very long one."
+    ],
+    "pass": [
+      "Three cases closed in the dealer's favour. The badge moves on.",
+      "Three dead ends for the guessers. The dealer hands over.",
+      "A flawless run. The next dealer takes the desk.",
+      "Three beaten. Time for a new name on the door.",
+      "The dealer's run is done. The deck moves on.",
+      "Three in a row. Someone else can run the room.",
+      "A clean sweep, and now the seat is yours.",
+      "Three out of three. The cards change hands."
+    ]
+  }
+}

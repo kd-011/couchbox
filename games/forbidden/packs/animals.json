@@ -1,0 +1,401 @@
+{
+  "id": "animals",
+  "title": "Creature Features",
+  "emoji": "🦒",
+  "blurb": "Fur, feathers, scales and tails, from the backyard to the savanna.",
+  "order": 20,
+  "content": {
+    "cards": [
+      {
+        "word": "Giraffe",
+        "taboo": [
+          "neck",
+          "tall",
+          "spots",
+          "africa",
+          "leaves"
+        ]
+      },
+      {
+        "word": "Penguin",
+        "taboo": [
+          "ice",
+          "waddle",
+          "antarctica",
+          "black",
+          "bird"
+        ]
+      },
+      {
+        "word": "Kangaroo",
+        "taboo": [
+          "pouch",
+          "hop",
+          "joey",
+          "australia",
+          "jump"
+        ]
+      },
+      {
+        "word": "Octopus",
+        "taboo": [
+          "tentacles",
+          "eight",
+          "ink",
+          "sea",
+          "arms"
+        ]
+      },
+      {
+        "word": "Elephant",
+        "taboo": [
+          "trunk",
+          "tusks",
+          "grey",
+          "big",
+          "ears"
+        ]
+      },
+      {
+        "word": "Chameleon",
+        "taboo": [
+          "colour",
+          "lizard",
+          "change",
+          "tongue",
+          "camouflage"
+        ]
+      },
+      {
+        "word": "Hedgehog",
+        "taboo": [
+          "spikes",
+          "prickly",
+          "small",
+          "curl",
+          "garden"
+        ]
+      },
+      {
+        "word": "Flamingo",
+        "taboo": [
+          "pink",
+          "leg",
+          "bird",
+          "stand",
+          "feathers"
+        ]
+      },
+      {
+        "word": "Koala",
+        "taboo": [
+          "gum",
+          "eucalyptus",
+          "sleepy",
+          "tree",
+          "bear"
+        ]
+      },
+      {
+        "word": "Crocodile",
+        "taboo": [
+          "snap",
+          "swamp",
+          "teeth",
+          "reptile",
+          "river"
+        ]
+      },
+      {
+        "word": "Dolphin",
+        "taboo": [
+          "ocean",
+          "swim",
+          "clever",
+          "flipper",
+          "porpoise"
+        ]
+      },
+      {
+        "word": "Owl",
+        "taboo": [
+          "night",
+          "hoot",
+          "wise",
+          "feathers",
+          "bird"
+        ]
+      },
+      {
+        "word": "Spider",
+        "taboo": [
+          "web",
+          "legs",
+          "eight",
+          "crawl",
+          "fly"
+        ]
+      },
+      {
+        "word": "Butterfly",
+        "taboo": [
+          "wings",
+          "caterpillar",
+          "flutter",
+          "colourful",
+          "insect"
+        ]
+      },
+      {
+        "word": "Platypus",
+        "taboo": [
+          "duck",
+          "bill",
+          "egg",
+          "mammal",
+          "aussie"
+        ]
+      },
+      {
+        "word": "Gorilla",
+        "taboo": [
+          "ape",
+          "jungle",
+          "chest",
+          "banana",
+          "strong"
+        ]
+      },
+      {
+        "word": "Tortoise",
+        "taboo": [
+          "shell",
+          "slow",
+          "hare",
+          "turtle",
+          "old"
+        ]
+      },
+      {
+        "word": "Camel",
+        "taboo": [
+          "hump",
+          "desert",
+          "sand",
+          "dromedary",
+          "thirsty"
+        ]
+      },
+      {
+        "word": "Shark",
+        "taboo": [
+          "fin",
+          "teeth",
+          "ocean",
+          "jaws",
+          "great"
+        ]
+      },
+      {
+        "word": "Bee",
+        "taboo": [
+          "honey",
+          "buzz",
+          "sting",
+          "hive",
+          "flower"
+        ]
+      },
+      {
+        "word": "Bat",
+        "taboo": [
+          "cave",
+          "wings",
+          "night",
+          "fly",
+          "vampire"
+        ]
+      },
+      {
+        "word": "Peacock",
+        "taboo": [
+          "feathers",
+          "tail",
+          "colourful",
+          "strut",
+          "bird"
+        ]
+      },
+      {
+        "word": "Seahorse",
+        "taboo": [
+          "ocean",
+          "tiny",
+          "tail",
+          "dad",
+          "fish"
+        ]
+      },
+      {
+        "word": "Sloth",
+        "taboo": [
+          "slow",
+          "hanging",
+          "tree",
+          "lazy",
+          "branch"
+        ]
+      },
+      {
+        "word": "Wombat",
+        "taboo": [
+          "burrow",
+          "square",
+          "marsh",
+          "aussie",
+          "dig"
+        ]
+      },
+      {
+        "word": "Parrot",
+        "taboo": [
+          "talk",
+          "colourful",
+          "repeat",
+          "feathers",
+          "pirate"
+        ]
+      },
+      {
+        "word": "Zebra",
+        "taboo": [
+          "stripes",
+          "horse",
+          "black",
+          "africa",
+          "white"
+        ]
+      },
+      {
+        "word": "Squirrel",
+        "taboo": [
+          "nuts",
+          "tree",
+          "bushy",
+          "acorn",
+          "climb"
+        ]
+      },
+      {
+        "word": "Frog",
+        "taboo": [
+          "pond",
+          "hop",
+          "croak",
+          "green",
+          "tadpole"
+        ]
+      },
+      {
+        "word": "Lion",
+        "taboo": [
+          "king",
+          "mane",
+          "roar",
+          "pride",
+          "jungle"
+        ]
+      },
+      {
+        "word": "Polar bear",
+        "taboo": [
+          "arctic",
+          "white",
+          "ice",
+          "north",
+          "fur"
+        ]
+      },
+      {
+        "word": "Mosquito",
+        "taboo": [
+          "bite",
+          "buzz",
+          "blood",
+          "itch",
+          "summer"
+        ]
+      },
+      {
+        "word": "Snail",
+        "taboo": [
+          "shell",
+          "slow",
+          "slime",
+          "garden",
+          "trail"
+        ]
+      },
+      {
+        "word": "Rhinoceros",
+        "taboo": [
+          "horn",
+          "grey",
+          "charge",
+          "thick",
+          "africa"
+        ]
+      },
+      {
+        "word": "Cow",
+        "taboo": [
+          "milk",
+          "moo",
+          "farm",
+          "field",
+          "cattle"
+        ]
+      },
+      {
+        "word": "Goldfish",
+        "taboo": [
+          "bowl",
+          "pet",
+          "swim",
+          "orange",
+          "tank"
+        ]
+      },
+      {
+        "word": "Pelican",
+        "taboo": [
+          "beak",
+          "pouch",
+          "bird",
+          "fish",
+          "big"
+        ]
+      },
+      {
+        "word": "Beaver",
+        "taboo": [
+          "dam",
+          "wood",
+          "teeth",
+          "tail",
+          "river"
+        ]
+      },
+      {
+        "word": "Turkey",
+        "taboo": [
+          "gobble",
+          "roast",
+          "christmas",
+          "feathers",
+          "bird"
+        ]
+      }
+    ]
+  }
+}

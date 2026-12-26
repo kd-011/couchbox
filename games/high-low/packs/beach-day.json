@@ -1,0 +1,58 @@
+{
+  "id": "beach-day",
+  "title": "Beach Day",
+  "emoji": "🏖️",
+  "blurb": "Sand, sun and sunscreen: forfeits for a day by the water.",
+  "tags": [
+    "summer"
+  ],
+  "order": 110,
+  "content": {
+    "small": [
+      "Do your best seagull screech.",
+      "Pretend to apply sunscreen very slowly and carefully.",
+      "Swim across the room in a slow breaststroke.",
+      "Do the shuffle of someone on very hot sand.",
+      "Say \"is the water cold\" and shiver all over.",
+      "Dig an imaginary hole with great determination for ten seconds.",
+      "Do a wave with your whole body.",
+      "Hold an imaginary umbrella against a very strong wind.",
+      "Search for shells on the floor for ten seconds.",
+      "Shade your eyes and spot something far away.",
+      "Do a slow motion dive into an imaginary pool.",
+      "Pretend you are a crab and walk sideways.",
+      "Say \"I just need five more minutes\" about getting out of the sun.",
+      "Give a thumbs up to every wave that crashes."
+    ],
+    "medium": [
+      "Act out being chased by a very determined seagull with a chip.",
+      "Build an imaginary sandcastle and defend it from the tide.",
+      "Do a lifeguard rescue of a nearby player, dramatic and slow.",
+      "Describe a perfect beach day as a travel advertisement.",
+      "Pretend to surf a wave that gets bigger and bigger.",
+      "Do an impression of someone who has just been stung.",
+      "Give a speech to the ocean about your feelings.",
+      "Do a sunbathing pose and hold it until the next flip.",
+      "Mime putting up a beach tent in a strong wind.",
+      "Describe the sea like a wine expert tasting it.",
+      "Tell a story of the one that got away, but it was a hat.",
+      "Pretend to be a hermit crab looking for a new home.",
+      "Make up a short song about sunburn."
+    ],
+    "big": [
+      "Perform a dramatic lifeguard rescue with a daring swim and a calm ending.",
+      "Do a full nature documentary about a seagull on the hunt for chips.",
+      "Perform a whole beach volleyball match, all four players, with commentary.",
+      "Tell an epic story of a sandcastle that fell to the tide.",
+      "Act out a stormy shipwreck and a rescue by a very small boat.",
+      "Be the room's lifeguard until the next big bust, blowing the whistle.",
+      "Do a surf movie narrated by a very laid back voice.",
+      "Perform a dramatic sea shanty about losing your thongs.",
+      "Run a sandcastle competition in the room with judges and a trophy.",
+      "Do a weather report from the beach in a gale, wet and windy.",
+      "Give a moving eulogy for a melted ice cream.",
+      "Perform a tide pool tour as a very excited guide.",
+      "Do a whole slow motion beach romance scene, running toward each other."
+    ]
+  }
+}

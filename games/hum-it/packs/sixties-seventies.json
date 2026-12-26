@@ -1,0 +1,198 @@
+{
+  "id": "sixties-seventies",
+  "title": "Sixties and Seventies",
+  "emoji": "🕺",
+  "blurb": "The Beatles, ABBA, Elton and the records your parents wore out.",
+  "tags": [
+    "decade"
+  ],
+  "order": 30,
+  "content": {
+    "songs": [
+      {
+        "title": "Hey Jude",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "Yesterday",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "Let It Be",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "Come Together",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "Here Comes the Sun",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "Yellow Submarine",
+        "artist": "The Beatles"
+      },
+      {
+        "title": "(I Can't Get No) Satisfaction",
+        "artist": "The Rolling Stones"
+      },
+      {
+        "title": "Paint It Black",
+        "artist": "The Rolling Stones"
+      },
+      {
+        "title": "Brown Sugar",
+        "artist": "The Rolling Stones"
+      },
+      {
+        "title": "Respect",
+        "artist": "Aretha Franklin"
+      },
+      {
+        "title": "Stand by Me",
+        "artist": "Ben E. King"
+      },
+      {
+        "title": "My Girl",
+        "artist": "The Temptations"
+      },
+      {
+        "title": "Dancing in the Street",
+        "artist": "Martha and the Vandellas"
+      },
+      {
+        "title": "Good Vibrations",
+        "artist": "The Beach Boys"
+      },
+      {
+        "title": "Wouldn't It Be Nice",
+        "artist": "The Beach Boys"
+      },
+      {
+        "title": "California Dreamin'",
+        "artist": "The Mamas and the Papas"
+      },
+      {
+        "title": "Born to Be Wild",
+        "artist": "Steppenwolf"
+      },
+      {
+        "title": "Light My Fire",
+        "artist": "The Doors"
+      },
+      {
+        "title": "Mrs. Robinson",
+        "artist": "Simon and Garfunkel"
+      },
+      {
+        "title": "Bridge over Troubled Water",
+        "artist": "Simon and Garfunkel"
+      },
+      {
+        "title": "The Sound of Silence",
+        "artist": "Simon and Garfunkel"
+      },
+      {
+        "title": "Space Oddity",
+        "artist": "David Bowie"
+      },
+      {
+        "title": "Life on Mars?",
+        "artist": "David Bowie"
+      },
+      {
+        "title": "Heroes",
+        "artist": "David Bowie"
+      },
+      {
+        "title": "Imagine",
+        "artist": "John Lennon"
+      },
+      {
+        "title": "Superstition",
+        "artist": "Stevie Wonder"
+      },
+      {
+        "title": "Rocket Man",
+        "artist": "Elton John"
+      },
+      {
+        "title": "Your Song",
+        "artist": "Elton John"
+      },
+      {
+        "title": "Tiny Dancer",
+        "artist": "Elton John"
+      },
+      {
+        "title": "Piano Man",
+        "artist": "Billy Joel"
+      },
+      {
+        "title": "Waterloo",
+        "artist": "ABBA"
+      },
+      {
+        "title": "Mamma Mia",
+        "artist": "ABBA"
+      },
+      {
+        "title": "Dancing Queen",
+        "artist": "ABBA"
+      },
+      {
+        "title": "The Winner Takes It All",
+        "artist": "ABBA"
+      },
+      {
+        "title": "Hotel California",
+        "artist": "Eagles"
+      },
+      {
+        "title": "Take It Easy",
+        "artist": "Eagles"
+      },
+      {
+        "title": "Go Your Own Way",
+        "artist": "Fleetwood Mac"
+      },
+      {
+        "title": "Dreams",
+        "artist": "Fleetwood Mac"
+      },
+      {
+        "title": "Jailhouse Rock",
+        "artist": "Elvis Presley"
+      },
+      {
+        "title": "Suspicious Minds",
+        "artist": "Elvis Presley"
+      },
+      {
+        "title": "Oh, Pretty Woman",
+        "artist": "Roy Orbison"
+      },
+      {
+        "title": "Like a Rolling Stone",
+        "artist": "Bob Dylan"
+      },
+      {
+        "title": "Lola",
+        "artist": "The Kinks"
+      },
+      {
+        "title": "You Really Got Me",
+        "artist": "The Kinks"
+      },
+      {
+        "title": "My Generation",
+        "artist": "The Who"
+      },
+      {
+        "title": "Baba O'Riley",
+        "artist": "The Who"
+      }
+    ]
+  }
+}

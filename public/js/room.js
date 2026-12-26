@@ -17,6 +17,7 @@ import { MAX_SHOT_CAP } from '/games/_kit/drinks.js';
 import * as drinkui from './drinkui.js';
 import * as nightui from './nightui.js';
 import { floatReaction, reactionSheet } from './reactui.js';
+import { crewToken, rememberedCrew, rememberCrew } from './crew.js';
 
 const CREDS = 'games.rooms';
 export const NAME_KEY = 'games.name';
@@ -113,6 +114,13 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       const name = last?.room?.players?.find((p) => p.id === msg.playerId)?.name || localStorage.getItem(NAME_KEY) || '';
       saveCreds(code, { playerId: msg.playerId, token: msg.token, name });
       if (location.pathname !== `/r/${code}`) history.replaceState({}, '', `/r/${code}`);
+      if (msg.crew && msg.crew.state === 'linked') {
+        rememberCrew(msg.crew);
+        localStorage.setItem(NAME_KEY, msg.crew.name);
+        if (msg.crew.avatar) localStorage.setItem(FACE_KEY, msg.crew.avatar);
+      } else if (msg.crew && msg.crew.state === 'taken') {
+        ui.toast(`There is already a ${name || 'player with that name'} in the crew`, 'info', 'This night will not be recorded for you. Claim that record from Crew on the home page, or pick another name.');
+      }
       return;
     }
     if (msg.t === 'peeked') { peeked = msg; return drawPeek(); }
@@ -137,7 +145,7 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
   }
 
   function connect() {
-    sock = new RoomSocket({ onMessage, onStatus: setStatus, onOpen: subscribe });
+    sock = new RoomSocket({ onMessage, onStatus: setStatus, onOpen: subscribe, onClock: ({ offset }) => ui.setClockOffset(offset) });
     sock.connect();
   }
 
@@ -177,40 +185,49 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       <span><strong>${m.name}</strong><span>${peeked.host ? `${peeked.host} is hosting` : 'Waiting for a host'} · ${ui.plural(peeked.players, 'player')}${peeked.variant !== 'standard' ? ` · ${ui.TIER_LABEL[peeked.variant]}` : ''}</span></span>`);
   }
 
-  async function showJoinForm(error = '') {
+  // A phone the crew knows gets one button; anyone else, or "not you", gets the name form.
+  async function showJoinForm(error = '', { notMe = false } = {}) {
     formUp = true;
     netbar.hide();
     mounted = false;
     surface = null;
-    const name = localStorage.getItem(NAME_KEY) || '';
-    let face = savedFace() || AVATARS[Math.floor(Math.random() * AVATARS.length)];
+    shared = null;
+    const known = notMe ? null : rememberedCrew();
+    const name = known ? known.name : localStorage.getItem(NAME_KEY) || '';
+    let face = known && AVATARS.includes(known.avatar) ? known.avatar : savedFace() || AVATARS[Math.floor(Math.random() * AVATARS.length)];
     const faceBtn = () => ui.avatar({ name: name || '?', color: COLORS[0], avatar: face }, 60);
-    body.innerHTML = String(ui.html`<form class="join-card" id="join-form" novalidate>
-      <div class="code-tiles sm" aria-label="Room code ${code}">${[...code].map((ch, i) => ui.html`<span style="--i:${i}">${ch}</span>`)}</div>
-      <div class="join-peek" id="join-peek" hidden></div>
-      <div class="join-face">
+    const who = known
+      ? ui.html`<div class="join-face join-me">${ui.avatar({ name: known.name, color: known.color || COLORS[0], avatar: known.avatar }, 72)}<b>${known.name}</b></div>`
+      : ui.html`<div class="join-face">
         <button type="button" class="face-btn" id="join-face" aria-label="Change your face" title="Change face">${faceBtn()}</button>
         <div style="flex:1">
           <label class="field-label" for="join-name">Your name</label>
           <input id="join-name" name="name" class="input input-xl" maxlength="20" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" value="${name}" required>
         </div>
-      </div>
+      </div>`;
+    body.innerHTML = String(ui.html`<form class="join-card" id="join-form" novalidate>
+      <div class="code-tiles sm" aria-label="Room code ${code}">${[...code].map((ch, i) => ui.html`<span style="--i:${i}">${ch}</span>`)}</div>
+      <div class="join-peek" id="join-peek" hidden></div>
+      ${who}
+      <label class="remote-opt"><input type="checkbox" id="join-remote"><span><b>I can't see the TV</b><small>Playing from somewhere else</small></span></label>
       <p class="field-error" id="join-err" role="alert">${error}</p>
       <button class="btn btn-primary btn-xl" type="submit" id="join-go">${name ? `Join as ${name}` : 'Join room'}</button>
+      ${known ? ui.html`<button type="button" class="btn btn-ghost" id="join-other">Not ${known.name}?</button>` : ''}
       <a class="btn btn-ghost" href="/">Back to games</a>
     </form>`);
     const form = body.querySelector('#join-form');
     const input = form.querySelector('#join-name');
     const err = form.querySelector('#join-err');
     const go = form.querySelector('#join-go');
-    if (!name) setTimeout(() => input.focus(), 50);
-    form.querySelector('#join-face').addEventListener('click', (e) => {
+    if (!name && input) setTimeout(() => input.focus(), 50);
+    form.querySelector('#join-other')?.addEventListener('click', () => showJoinForm('', { notMe: true }));
+    form.querySelector('#join-face')?.addEventListener('click', (e) => {
       face = AVATARS[(AVATARS.indexOf(face) + 1) % AVATARS.length];
       e.currentTarget.innerHTML = String(faceBtn());
       ui.haptic('tap');
       sfx.pop();
     });
-    input.addEventListener('input', () => {
+    input?.addEventListener('input', () => {
       err.textContent = '';
       input.removeAttribute('aria-invalid');
       const n = input.value.trim();
@@ -223,21 +240,28 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (joining) return;
-      const n = input.value.trim();
+      const n = known ? known.name : input.value.trim();
       if (!n) { err.textContent = 'Type your name first.'; input.setAttribute('aria-invalid', 'true'); input.focus(); ui.haptic('warn'); return; }
       joining = true;
       go.classList.add('busy');
       go.textContent = 'Joining';
-      localStorage.setItem(NAME_KEY, n);
-      localStorage.setItem(FACE_KEY, face);
-      const r = await sock.request({ t: 'join', code, name: n, avatar: face }, { subscribe: true });
+      if (!known) {
+        localStorage.setItem(NAME_KEY, n);
+        localStorage.setItem(FACE_KEY, face);
+      }
+      // "Not you?" plays this room without the crew record; everyone else sends the phone's token.
+      const crew = notMe ? undefined : crewToken() || undefined;
+      const remote = form.querySelector('#join-remote').checked || undefined;
+      const r = await sock.request({ t: 'join', code, ...(known ? {} : { name: n, avatar: face }), crew, remote }, { subscribe: true });
       joining = false;
       if (r.error) {
         go.classList.remove('busy');
         go.textContent = `Join as ${n}`;
         if (r.code === 'noroom') { saveCreds(code, null); return showEnded(r.error); }
+        // The server no longer knows this phone (its record was deleted): ask for a name.
+        if (r.code === 'nocrew') { rememberCrew(null); return showJoinForm(); }
         err.textContent = r.error;
-        input.setAttribute('aria-invalid', 'true');
+        input?.setAttribute('aria-invalid', 'true');
         ui.haptic('warn');
         return;
       }
@@ -265,9 +289,11 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     }
     ui.applyTheme(screenEl, room.phase === 'between' || room.phase === 'recap' ? null : game.meta);
     const me = room.players.find((p) => p.id === room.you);
+    if (!(me && me.remote && room.phase === 'game')) dropShared();
     if (me) {
       saveCreds(room.code, { ...roomCreds(room.code), name: me.name });
       if (me.avatar) localStorage.setItem(FACE_KEY, me.avatar);
+      if (me.crew) rememberCrew(me);
     }
     if (lastHostId && room.hostId !== lastHostId) {
       const h = room.players.find((p) => p.id === room.hostId);
@@ -281,8 +307,8 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     // A game just finished: celebrate, and offer the home-screen install.
     const over = room.phase === 'game' && room.over;
     if (wasOver === false && over) {
-      fx.confetti({ colors: [getComputedStyle(screenEl).getPropertyValue('--accent').trim(), '#ffb347', '#f7f3ff', ...room.players.map((p) => p.color)] });
-      sfx.fanfare();
+      fx.celebrate({ colors: [getComputedStyle(screenEl).getPropertyValue('--accent').trim(), '#ffb347', '#f7f3ff', ...room.players.map((p) => p.color)] });
+      ui.haptic('success');
       install.afterGame();
     }
     if ((lastPhase === 'game' && room.phase === 'between')) install.afterGame();
@@ -300,10 +326,11 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     body.innerHTML = `<header class="playbar">
         <button class="icon-btn" id="rm-menu" aria-label="Room menu" title="Room menu">${ui.icon('more')}</button>
         <div class="playbar-title" id="rm-title"></div>
+        ${ui.soundButton()}
         <button class="code-chip" id="rm-code" aria-label="Share the room code" title="Share the room code"></button>
       </header>
       <div id="rm-now" class="now" role="status" aria-live="polite"></div>
-      <main id="rm-main" class="surface"></main>
+      <div id="rm-panes" class="rm-panes"><main id="rm-main" class="surface"></main></div>
       <div id="rm-host" class="hostbar"></div>`;
     surface = createSurface(body.querySelector('#rm-main'), {
       act: (type, payload) => sock.request({ t: 'act', type, payload }, { queue: true, timeout: 60_000 }),
@@ -328,7 +355,8 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       ? String(ui.html`<span class="pill" title="Watching from the crowd">${ui.icon('users', 14)} ${room.audienceIds.length}</span>`)
       : '';
     // Only touch the bar when it changed: most states (someone answered) leave it as is.
-    setHTML(body.querySelector('#rm-title'), `${night ? '' : gameIcon(game.meta, 26)}<span>${ui.esc(title)}</span>${chip || ui.tierPill(room.variant)}${audience}`);
+    const meta = [chip || ui.tierPill(room.variant), audience].filter(Boolean).join('');
+    setHTML(body.querySelector('#rm-title'), `<span class="game-row-ico pb-ico">${night ? ui.icon('trophy', 22) : gameIcon(game.meta, 26)}</span><span class="pb-text"><span class="pb-name">${ui.esc(title)}</span>${meta ? `<span class="pb-meta">${meta}</span>` : ''}</span>`);
     setHTML(body.querySelector('#rm-code'), `${ui.icon('share', 16)}<span>${ui.esc(room.code)}</span>`);
   }
 
@@ -415,7 +443,6 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
         ${hasPacks(meta) ? (() => { const p = packSummary(meta, room.pack); return ui.html`<button type="button" class="settings-row pack-btn" id="st-pack" aria-haspopup="dialog">${p.emoji ? ui.html`<span class="pk-art" aria-hidden="true">${p.emoji}</span>` : ui.icon('list', 20)}<span><b>Pack: ${p.title}</b><small>${p.sub}</small></span>${ui.icon('back', 18)}</button>`; })() : ''}
         ${meta.teams ? ui.html`<button type="button" class="settings-row" id="st-teams">${ui.icon('users', 20)}<span><b>Teams</b><small>${room.teams ? room.teams.map((t) => t.name).join(', ') : 'Everyone solo'}</small></span>${ui.icon('back', 18)}</button>` : ''}
         ${meta.audience ? ui.html`<button type="button" class="settings-row" id="st-crowd">${ui.icon('eye', 20)}<span><b>Crowd</b><small>${room.forcedAudience && room.forcedAudience.length ? `${ui.plural(room.forcedAudience.length, 'player')} watching` : 'Everyone plays'}</small></span>${ui.icon('back', 18)}</button>` : ''}
-        <button type="button" class="settings-row" id="st-box">${ui.icon('hostbox', 20)}<span><b>Host Box</b><small>${room.box ? (room.box.connected ? 'Connected' : 'Offline') : 'Not paired'}</small></span>${ui.icon('back', 18)}</button>
         </div>`,
       actions: [{ label: 'Done', tone: 'primary', value: 'done' }],
       onOpen(wrap, done) {
@@ -439,7 +466,6 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
         });
         wrap.querySelector('#st-teams')?.addEventListener('click', () => { done('teams'); teamsSheet(); });
         wrap.querySelector('#st-crowd')?.addEventListener('click', () => { done('crowd'); crowdSheet(); });
-        wrap.querySelector('#st-box')?.addEventListener('click', () => { done('box'); boxSheet(); });
       },
     });
   }
@@ -458,11 +484,14 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     const me = room.players.find((p) => p.id === room.you);
     const ready = room.players.filter((p) => p.ready || p.host).length;
     const main = body.querySelector('#rm-main');
+    // A game that needs the room cannot start while someone is playing from elsewhere (the server refuses too).
+    const away = room.players.filter((p) => p.remote);
+    const blocked = meta.remote === false && away.length ? away : null;
     const qrInline = isHost && need > 0 && !LOCALHOST;
     const seats = room.players.map((p, i) => {
       const team = room.teams && room.teams.find((t) => t.memberIds.includes(p.id));
       const mine = p.id === room.you;
-      const tag = p.host ? 'Host' : !p.connected ? 'Offline' : p.ready ? 'Ready' : mine ? 'You' : 'Joined';
+      const tag = p.host ? 'Host' : !p.connected ? 'Offline' : p.ready ? 'Ready' : p.remote ? 'Remote' : mine ? 'You' : 'Joined';
       return ui.html`<li class="seat ${seated.has(p.id) ? 'still' : ''} ${mine ? 'me' : ''} ${p.ready ? 'ready' : ''} ${p.connected ? '' : 'offline'}" style="--i:${i};animation-delay:${i * 40}ms">
         <button class="seat-btn" data-player="${p.id}" ${isHost || mine ? '' : 'disabled'} aria-label="${p.name}${mine ? ' (you)' : ''}${p.host ? ', host' : ''}${p.ready ? ', ready' : ''}">
           ${ui.avatar(p, 58)}
@@ -483,19 +512,20 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
         <div class="code-tiles ${seated.size ? 'still' : ''}" aria-label="Room code ${room.code}">${[...room.code].map((ch, i) => ui.html`<span style="--i:${i}">${ch}</span>`)}</div>
         ${isHost && LOCALHOST ? ui.html`<p class="lobby-localhost">Phones can't open this address. Run <code>npm run lan</code>, or open this page at your computer's network address.</p>` : ''}
         ${qrInline ? ui.html`<button class="lobby-qr ${qrShown ? '' : 'enter'}" id="lb-qr-big" aria-label="Make the QR code bigger"><img class="qr" src="/qr/${room.code}.svg" width="172" height="172" alt="QR code to join room ${room.code}"></button>` : ''}
-        <div class="code-actions ${qrInline ? 'two' : ''}">
+        <div class="code-actions ${qrInline ? 'one' : ''}">
           <button class="btn btn-secondary" id="lb-share">${ui.icon('share', 18)} Invite</button>
           ${qrInline ? '' : ui.html`<button class="btn btn-secondary" id="lb-qr">${ui.icon('qr', 18)} QR code</button>`}
-          <button class="btn btn-secondary" id="lb-tv">${ui.icon('tv', 18)} Show on TV</button>
         </div>
+        <button class="lobby-tv" id="lb-tv" aria-label="Show on TV">${ui.icon('tv', 22)}<span>TV: open <b>${location.host}/tv</b> and type <b class="lobby-tv-code">${room.code}</b></span>${ui.icon('back', 16)}</button>
       </section>
 
       <section class="lobby-players">
-        <div class="lobby-head"><h2 class="sec">Players</h2><span class="lobby-count"><b>${ready}</b> of ${count} ready${need ? ` · need ${need} more` : ''}</span></div>
+        <div class="lobby-head"><span class="lobby-count"><b>${ui.plural(count, 'player')}</b>${need ? ` · need ${need} more` : ''}</span></div>
         <ul class="seats">${seats}${empties}</ul>
       </section>
 
       <section class="lobby-game">
+        ${blocked ? ui.html`<p class="lobby-remote-note" role="status">${ui.icon('tv', 20)}<span>${meta.name} needs everyone in the room. ${blocked.map((p) => p.name).join(', ')} ${blocked.length === 1 ? 'is' : 'are'} remote.</span></p>` : ''}
         <button class="game-row ${isHost ? '' : 'static'}" id="lb-game" ${isHost ? '' : 'disabled'}>
           <span class="game-row-ico">${ui.raw(gameIcon(meta, 36))}</span>
           <span class="game-row-text"><strong>${meta.name}</strong><span>${meta.minPlayers}-${meta.maxPlayers} players</span></span>
@@ -517,8 +547,7 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
           </div>`}
       </section>
 
-      ${isHost || room.night.queue.length || room.night.played.length ? ui.html`<section class="lobby-night">
-        <h2 class="sec">Party Night</h2>
+      ${isHost || room.night.queue.length || room.night.played.length ? ui.html`<section class="lobby-night" aria-label="Party Night">
         ${room.night.queue.length || room.night.played.length
           ? ui.html`<ol class="queue">
               ${room.night.played.length ? ui.html`<li class="q-done">${ui.icon('check', 16)}<span>${ui.plural(room.night.played.length, 'game')} played tonight</span></li>` : ''}
@@ -527,9 +556,8 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
                 const m = metas.get(id) || { id, name: id, emoji: '' };
                 return ui.html`<li>${ui.raw(gameIcon(m, 24))}<span>${m.name}</span>${isHost ? ui.html`<button class="icon-btn" data-unqueue="${i}" aria-label="Take ${m.name} out of the night" title="Remove">${ui.icon('close', 16)}</button>` : ''}</li>`;
               })}
-            </ol>`
-          : ui.html`<p class="night-empty">${ui.icon('list', 18)}<span>Line up a few games and scores, sips and shots carry across them, with standings in between and awards at the end.</span></p>`}
-        ${isHost ? ui.html`<button class="btn btn-secondary" id="lb-queue">${ui.icon('plus', 18)} Add a game to the night</button>` : ''}
+            </ol>` : ''}
+        ${isHost ? ui.html`<button class="btn btn-secondary" id="lb-queue">${ui.icon('trophy', 18)} ${room.night.queue.length || room.night.played.length ? 'Add to the night' : 'Plan a Party Night'}</button>` : ''}
       </section>` : ''}
     </div>`);
 
@@ -537,11 +565,13 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       const allReady = ready === count;
       ui.setNow(nowEl(), need > 0
         ? { text: `Get ${need} more ${need === 1 ? 'player' : 'players'} in: share the code`, tone: 'act' }
+        : blocked ? { text: 'Pick another game', tone: 'act' }
         : allReady ? { text: 'Everyone is ready. Start when you like', tone: 'act' } : { text: `${count - ready} not ready yet. You can start anyway`, tone: 'wait' }, { first: firstState });
-      const label = need > 0 ? `Need ${need} more player${need === 1 ? '' : 's'}` : `Start ${meta.name}`;
-      const el = hostBar([], `<button class="btn btn-primary btn-xl" id="lb-start" ${need > 0 ? 'aria-disabled="true"' : ''}>${ui.icon('play', 22)} ${ui.esc(label)}</button>`);
+      const label = need > 0 ? `Need ${need} more player${need === 1 ? '' : 's'}` : blocked ? 'Everyone must be in the room' : `Start ${meta.name}`;
+      const el = hostBar([], `<button class="btn btn-primary btn-xl" id="lb-start" ${need > 0 || blocked ? 'aria-disabled="true"' : ''}>${ui.icon('play', 22)} ${ui.esc(label)}</button>`);
       el.querySelector('#lb-start').addEventListener('click', async (e) => {
         if (need > 0) { ui.toast(`Need ${need} more. Share the code or QR.`, 'info'); ui.haptic('warn'); return; }
+        if (blocked) { ui.toast(`${meta.name} needs everyone in the room. Pick another game.`, 'info'); ui.haptic('warn'); return; }
         const r = await hostOp('start', {}, e.currentTarget);
         if (!r.error) { ui.haptic('success'); sfx.whoosh(); }
       });
@@ -602,11 +632,17 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
 
   async function addToNight() {
     const list = (await gameIndex()).filter((g) => g.modes.includes('room'));
-    const id = await nightui.pickGameSheet('Add to the night', list, { players: last.room.players.length });
-    if (id) {
-      const r = await hostOp('queueAdd', { gameId: id });
-      if (!r.error) { ui.toast(`${(metas.get(id) || {}).name || 'Game'} added to the night`, 'info'); ui.haptic('success'); }
-    }
+    await nightui.pickGameSheet('Line up the night', list, {
+      players: last.room.players.length,
+      queued: last.room.night.queue,
+      async onAdd(id) {
+        const r = await hostOp('queueAdd', { gameId: id });
+        if (r.error) return false;
+        ui.haptic('success');
+        sfx.pop();
+        return true;
+      },
+    });
   }
 
   // Between games (standings) and the end of the night (awards).
@@ -619,8 +655,9 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     const d = { night: room.night, players: room.players, drink: last.drink, metaOf: (id) => metas.get(id) || null };
     const key = JSON.stringify([room.phase, room.night, room.players, last.drink && last.drink.tally, isHost, metas.size, room.gameId, room.options, room.teams, room.forcedAudience]);
     const host = room.players.find((p) => p.host);
+    const me = room.players.find((p) => p.id === room.you);
     ui.setNow(nowEl(), room.phase === 'recap'
-      ? { text: 'The awards are on. Look up at the TV', tone: 'watch' }
+      ? { text: me && me.remote ? 'The awards are on' : 'The awards are on. Look up at the TV', tone: 'watch' }
       : isHost ? { text: 'Pick the next game, or go to the awards', tone: 'act' } : { text: `${host ? host.name : 'The host'} picks what's next`, tone: 'wait' }, { first: firstState });
     if (key !== nightKey) {
       const still = nightKey.startsWith(`["${room.phase}"`);
@@ -628,9 +665,10 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       surface.reset();
       const main = body.querySelector('#rm-main');
       main.innerHTML = String(room.phase === 'recap'
-        ? ui.html`${nightui.recapHTML(d, { still })}<div class="nt-actions"><button class="btn btn-amber btn-xl" id="nt-share">${ui.icon('share', 20)} Share the recap image</button></div>`
+        ? ui.html`${nightui.recapHTML(d, { still })}${nightui.crewHTML(d, { still })}<div class="nt-actions"><button class="btn btn-amber btn-xl" id="nt-share">${ui.icon('share', 20)} Share the recap image</button></div>`
         : nightui.standingsHTML(d, { still }));
       main.querySelector('#nt-share')?.addEventListener('click', (e) => nightui.shareRecap(d, e.currentTarget));
+      nightui.play(main, { silent: still || firstState });
       // Settings for the next queued game (the room's game between games).
       const nm = room.phase === 'between' && room.night.queue[0] === room.gameId ? metas.get(room.gameId) : null;
       if (isHost && nm && (nm.options.length || nm.teams || nm.audience)) {
@@ -668,6 +706,80 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     });
   }
 
+  /* remote play: the shared screen beside your own */
+
+  // A player who cannot see the TV gets the TV's view in their own page. On a phone it is a second pane
+  // behind a tab (a dot says the other one moved); from 900px wide the two sit side by side.
+  let shared = null; // { el, tabs, surface, pane, sig }
+
+  function ensureShared() {
+    if (shared) return shared;
+    const panes = body.querySelector('#rm-panes');
+    const tabs = document.createElement('div');
+    tabs.className = 'rm-tabs seg';
+    tabs.setAttribute('role', 'tablist');
+    tabs.innerHTML = `<button type="button" role="tab" class="seg-btn" data-pane="tv">${ui.icon('tv', 18)} Shared screen<i class="rm-dot" hidden></i></button><button type="button" role="tab" class="seg-btn" data-pane="me">Your screen<i class="rm-dot" hidden></i></button>`;
+    const el = document.createElement('section');
+    el.id = 'rm-tv';
+    el.className = 'surface rm-tv';
+    el.setAttribute('aria-label', 'Shared screen');
+    panes.before(tabs);
+    panes.prepend(el);
+    screenEl.dataset.remote = '1';
+    shared = {
+      el,
+      tabs,
+      pane: 'me',
+      sig: null,
+      surface: createSurface(el, { act: async () => ({ error: 'The shared screen is view only.' }) }),
+    };
+    tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pane]');
+      if (!b) return;
+      ui.haptic('tap');
+      setPane(b.dataset.pane);
+    });
+    setPane('me');
+    return shared;
+  }
+
+  function setPane(name) {
+    shared.pane = name;
+    body.querySelector('#rm-panes').dataset.pane = name;
+    for (const b of shared.tabs.querySelectorAll('[data-pane]')) {
+      const on = b.dataset.pane === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+      if (on) b.querySelector('.rm-dot').hidden = true;
+    }
+  }
+
+  function renderShared(room, me) {
+    const sh = ensureShared();
+    if (last.tvError) {
+      sh.el.innerHTML = String(ui.html`<div class="state-card"><h2>The shared screen hit a snag</h2><p class="err-detail">${last.tvError}</p></div>`);
+    } else {
+      const api = makeApi({ surface: 'tv', me: null, players: room.players, hostId: room.hostId, isHost: false, mode: 'room', variant: room.variant });
+      sh.surface.render(game.client, 'tv', last.tv, api);
+    }
+    const sig = { tv: JSON.stringify(last.tv), me: JSON.stringify(last.view) };
+    if (sh.sig) {
+      for (const key of ['tv', 'me']) {
+        if (sig[key] !== sh.sig[key] && sh.pane !== key) sh.tabs.querySelector(`[data-pane="${key}"] .rm-dot`).hidden = false;
+      }
+    }
+    sh.sig = sig;
+  }
+
+  function dropShared() {
+    if (!shared) return;
+    shared.tabs.remove();
+    shared.el.remove();
+    delete screenEl.dataset.remote;
+    delete body.querySelector('#rm-panes')?.dataset.pane;
+    shared = null;
+  }
+
   function renderGame() {
     shell();
     header();
@@ -685,6 +797,7 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       ui.setNow(nowEl(), null);
     } else {
       surface.render(game.client, 'player', last.view, api);
+      if (me && me.remote && last.tv !== undefined) renderShared(room, me); else dropShared();
       let line = null;
       try { line = typeof game.client.now === 'function' ? game.client.now(last.view, api) : null; } catch (err) { console.error(err); }
       ui.setNow(nowEl(), line, { first: firstState });
@@ -835,96 +948,6 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     if (changed.length) ui.haptic('success');
   }
 
-  const SLOT_LABELS = ['Glass 1', 'Glass 2', 'Glass 3', 'Glass 4', 'Glass 5', 'Glass 6'];
-
-  async function boxSheet() {
-    const room = last.room;
-    const isHost = room.hostId === room.you;
-    if (!isHost) {
-      await ui.sheet({
-        title: 'Host Box',
-        body: ui.html`<div class="sheet-player"><span class="hb-dot ${room.box?.connected ? 'on' : 'off'}"></span><p>${room.box?.connected ? 'Connected' : 'Offline right now'}</p></div>`,
-        actions: [{ label: 'Close', value: null }],
-      });
-      return;
-    }
-    if (!room.box) {
-      const r = await ui.sheet({
-        title: 'Add a Host Box',
-        body: ui.html`<form id="hb-pair-form" novalidate>
-          <label class="field-label" for="hb-box-id">Host Box ID</label>
-          <input id="hb-box-id" class="input input-xl" maxlength="12" placeholder="e.g. 7F3KQZ" autocapitalize="characters" autocomplete="off">
-          <p class="sheet-text">Shown on the box, or on the <a href="/hostbox" target="_blank" rel="noopener">virtual Host Box</a> if you are testing without hardware.</p>
-        </form>`,
-        actions: [{ label: 'Pair', tone: 'primary', value: 'pair' }, { label: 'Cancel', value: null }],
-        collect: (wrap) => ({ boxId: wrap.querySelector('#hb-box-id').value.trim() }),
-      });
-      if (r && r.value === 'pair' && r.data.boxId) {
-        const res = await hostOp('pairBox', { boxId: r.data.boxId });
-        if (!res.error) { ui.toast('Host Box paired', 'info'); ui.haptic('success'); boxSheet(); }
-      }
-      return;
-    }
-
-    const slots = room.box.slots.slice();
-    let asPlayerId = room.box.asPlayerId;
-
-    function draw(wrap) {
-      wrap.querySelector('#hb-seats').innerHTML = String(ui.html`<ul class="tm-players">${room.players.map((p) => {
-        const slot = slots.indexOf(p.id);
-        return ui.html`<li><button type="button" class="tm-chip" data-seat="${p.id}" style="--c:${slot >= 0 ? 'var(--accent)' : 'var(--surface-3)'}">
-          ${ui.avatar(p, 32)}<span>${p.name}</span><em>${slot >= 0 ? SLOT_LABELS[slot] : 'No glass'}</em></button></li>`;
-      })}</ul>`);
-      wrap.querySelectorAll('[data-seat]').forEach((b) => b.addEventListener('click', () => {
-        const pid = b.dataset.seat;
-        const cur = slots.indexOf(pid);
-        if (cur >= 0) {
-          // Already seated: cycle to the next glass, or off the ring entirely.
-          slots[cur] = null;
-          if (cur + 1 < SLOT_LABELS.length) slots[cur + 1] = pid;
-        } else {
-          // Not seated: take the first free glass, never bumping someone else.
-          const free = slots.indexOf(null);
-          if (free >= 0) slots[free] = pid;
-        }
-        ui.haptic('tap');
-        draw(wrap);
-      }));
-      wrap.querySelector('#hb-assign').innerHTML = String(ui.html`<div class="chips">
-        ${room.players.filter((p) => p.connected).map((p) => ui.html`<button type="button" class="pill ${asPlayerId === p.id ? 'pill-amber' : ''}" data-assign="${p.id}">${p.name}</button>`)}
-      </div>`);
-      wrap.querySelectorAll('[data-assign]').forEach((b) => b.addEventListener('click', () => {
-        asPlayerId = b.dataset.assign;
-        ui.haptic('tap');
-        draw(wrap);
-      }));
-    }
-
-    const v = await ui.sheet({
-      title: 'Host Box',
-      className: 'sheet-box',
-      body: ui.html`<div class="sheet-player"><span class="hb-dot ${room.box.connected ? 'on' : 'off'}"></span><p>${room.box.connected ? 'Connected' : 'Offline right now'}</p></div>
-        <p class="field-label">Seats: which glass is whose</p>
-        <div id="hb-seats"></div>
-        <p class="field-label">The button acts as (for the buzzer and long-press)</p>
-        <div id="hb-assign"></div>`,
-      actions: [
-        { label: 'Save', tone: 'primary', value: 'save' },
-        { label: 'Unpair Host Box', tone: 'danger', value: 'unpair' },
-        { label: 'Close', value: null },
-      ],
-      onOpen(wrap) { draw(wrap); },
-    });
-    if (v === 'save') {
-      await hostOp('setBoxSlots', { slots });
-      const r = await hostOp('assignBoxPlayer', { playerId: asPlayerId ?? null });
-      if (!r.error) { ui.toast('Host Box updated', 'info'); ui.haptic('success'); }
-    } else if (v === 'unpair' && (await ui.confirm('Unpair the Host Box from this room?', { ok: 'Unpair', danger: true }))) {
-      const r = await hostOp('unpairBox');
-      if (!r.error) ui.haptic('success');
-    }
-  }
-
   async function pickGame() {
     const list = (await gameIndex()).filter((g) => g.modes.includes('room'));
     const v = await ui.sheet({
@@ -932,6 +955,7 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       body: ui.html`<div class="pick-games">${list.map((g) => ui.html`<button class="game-row" data-value="${g.id}" style="${ui.themeVars(g)}">
         <span class="game-row-ico">${ui.raw(gameIcon(g, 28))}</span>
         <span class="game-row-text"><strong>${g.name}</strong><span>${g.minPlayers}-${g.maxPlayers} players</span></span>
+        ${g.remote === false && last.room.players.some((p) => p.remote) ? ui.html`<span class="pill">In the room</span>` : ''}
         ${g.id === last.room.gameId ? ui.icon('check', 20) : ''}</button>`)}</div>`,
     });
     if (v && v !== last.room.gameId) hostOp('setGame', { gameId: v });
@@ -986,12 +1010,18 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       body: ui.html`<div class="sheet-player">${ui.avatar(p, 64)}<p>${p.connected ? (p.ready ? 'Online and ready' : 'Online') : 'Offline right now'}</p></div>`,
       actions: [
         ...(p.connected ? [{ label: `Make ${p.name} host`, tone: 'primary', value: 'host' }] : []),
+        ...(p.crew ? [{ label: `Forget ${p.name}'s crew record`, tone: 'danger', value: 'forget' }] : []),
         { label: `Remove ${p.name}`, tone: 'danger', value: 'kick' },
         { label: 'Cancel', value: null },
       ],
     });
     if (v === 'host') {
       await hostOp('passHost', { to: pid });
+    } else if (v === 'forget') {
+      if (await ui.confirm(`${p.name}'s games, wins and points are deleted from this box. They can start again from nothing.`, { title: `Forget ${p.name}'s record?`, ok: 'Forget it', danger: true })) {
+        const res = await hostOp('forget', { playerId: pid });
+        if (!res.error) ui.toast(`${p.name}'s record is gone`, 'info');
+      }
     } else if (v === 'kick') {
       kick(pid);
     }
@@ -1012,7 +1042,9 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
       drinking: !!last.drink && last.drink.tier !== 'standard',
       players: room.players,
       you: room.you,
+      remote: !!(room.players.find((p) => p.id === room.you) || {}).remote,
     });
+    if (v === 'remote') return setRemote(!room.players.find((p) => p.id === room.you).remote);
     if (v === 'drinks') return openDrinks();
     if (v === 'react') return reactionSheet((emoji) => sock.request({ t: 'react', emoji }));
     if (v === 'standings' && (await ui.confirm('End this game now and show the standings? Its scores count as they are.', { ok: 'Show standings' }))) hostOp('standings');
@@ -1022,6 +1054,13 @@ export function runRoom(root, opts, { navigate, menu, rules }) {
     if (v === 'lobby' && (await ui.confirm('End this game and go back to the lobby?', { ok: 'Back to lobby', danger: true }))) hostOp('end');
     if (v === 'restart' && (await ui.confirm('Deal a fresh game? Scores reset.', { ok: 'Restart' }))) hostOp('restart');
     if (v === 'leave' && (await ui.confirm('Leave this room?', { ok: 'Leave', danger: true }))) leave();
+  }
+
+  async function setRemote(on) {
+    const r = await sock.request({ t: 'remote', on });
+    if (r.error) return ui.toast(r.error, 'error');
+    ui.haptic('success');
+    ui.toast(on ? 'The shared screen is in your game now' : 'Back to the TV on the wall', 'info');
   }
 
   async function playersSheet() {

@@ -1,0 +1,150 @@
+{
+  "id": "throwback",
+  "title": "Throwback Night",
+  "emoji": "📼",
+  "blurb": "Playground games, mixtapes and school discos. Everyone feels twelve.",
+  "tags": [
+    "nostalgia"
+  ],
+  "order": 12,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Mixtape",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "race",
+        "title": "Rewind",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch your nose"
+      },
+      {
+        "rank": "4",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "5",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "race",
+        "title": "Pause",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Stand up"
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Teacher",
+        "text": "The drawer is Teacher. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Playground games",
+      "Things in a school bag",
+      "Cartoon theme tunes",
+      "Things on a lunch tray",
+      "Toys from the 90s",
+      "Things you did at a sleepover",
+      "Things at a school disco",
+      "Things a teacher says",
+      "Old gadgets",
+      "Things you traded at school",
+      "Saturday morning telly",
+      "Things in a pencil case"
+    ],
+    "rhymes": [
+      "school",
+      "bell",
+      "tape",
+      "dance",
+      "play",
+      "friend",
+      "class",
+      "lunch",
+      "swing",
+      "chalk",
+      "recess",
+      "retro"
+    ],
+    "points": [
+      "Most likely to still own a mixtape",
+      "Most likely to know every word to an old song",
+      "Most likely to have been the class clown",
+      "Most likely to have been the teacher's pet",
+      "Most likely to bring back a fashion trend",
+      "Most likely to keep their school jumper",
+      "Most likely to win at tag",
+      "Most likely to have a hidden talent from school",
+      "Most likely to cry at a school reunion",
+      "Most likely to still do the old dance",
+      "Most likely to organise a reunion",
+      "Most likely to skip a class"
+    ],
+    "traits": [
+      "I have written on my hand with a pen",
+      "I have passed a note in class",
+      "I have copied someone's homework",
+      "I have been sent to the principal's office",
+      "I have owned a virtual pet",
+      "I have made a mixtape for a crush",
+      "I have lost my lunch money",
+      "I have been picked last for a team",
+      "I have forged a signature",
+      "I have snuck out of a sleepover",
+      "I have had a school crush I never told",
+      "I have worn a ridiculous fashion trend"
+    ]
+  }
+}

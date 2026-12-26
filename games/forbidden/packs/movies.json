@@ -1,0 +1,391 @@
+{
+  "id": "movies",
+  "title": "Movie Night",
+  "emoji": "🎬",
+  "blurb": "Credits, plot twists and the bit where someone says it was better as a book.",
+  "order": 60,
+  "content": {
+    "cards": [
+      {
+        "word": "Popcorn",
+        "taboo": [
+          "cinema",
+          "butter",
+          "kernels",
+          "snack",
+          "bucket"
+        ]
+      },
+      {
+        "word": "Sequel",
+        "taboo": [
+          "second",
+          "film",
+          "follow",
+          "original",
+          "part"
+        ]
+      },
+      {
+        "word": "Plot twist",
+        "taboo": [
+          "surprise",
+          "ending",
+          "unexpected",
+          "story",
+          "shock"
+        ]
+      },
+      {
+        "word": "Director",
+        "taboo": [
+          "film",
+          "camera",
+          "action",
+          "cut",
+          "movie"
+        ]
+      },
+      {
+        "word": "Trailer",
+        "taboo": [
+          "preview",
+          "film",
+          "coming",
+          "advert",
+          "clip"
+        ]
+      },
+      {
+        "word": "Cinema",
+        "taboo": [
+          "screen",
+          "seats",
+          "film",
+          "popcorn",
+          "tickets"
+        ]
+      },
+      {
+        "word": "Soundtrack",
+        "taboo": [
+          "music",
+          "film",
+          "songs",
+          "score",
+          "album"
+        ]
+      },
+      {
+        "word": "Stunt double",
+        "taboo": [
+          "replace",
+          "action",
+          "dangerous",
+          "actor",
+          "jump"
+        ]
+      },
+      {
+        "word": "Red carpet",
+        "taboo": [
+          "celebrity",
+          "premiere",
+          "walk",
+          "awards",
+          "glamour"
+        ]
+      },
+      {
+        "word": "Cliffhanger",
+        "taboo": [
+          "ending",
+          "suspense",
+          "unresolved",
+          "hanging",
+          "next"
+        ]
+      },
+      {
+        "word": "Subtitles",
+        "taboo": [
+          "reading",
+          "foreign",
+          "words",
+          "bottom",
+          "translate"
+        ]
+      },
+      {
+        "word": "Special effects",
+        "taboo": [
+          "computer",
+          "explosions",
+          "fake",
+          "movie",
+          "graphics"
+        ]
+      },
+      {
+        "word": "Villain",
+        "taboo": [
+          "bad",
+          "hero",
+          "evil",
+          "enemy",
+          "baddie"
+        ]
+      },
+      {
+        "word": "Sidekick",
+        "taboo": [
+          "hero",
+          "helper",
+          "partner",
+          "loyal",
+          "friend"
+        ]
+      },
+      {
+        "word": "Documentary",
+        "taboo": [
+          "real",
+          "true",
+          "facts",
+          "film",
+          "nature"
+        ]
+      },
+      {
+        "word": "Horror",
+        "taboo": [
+          "scary",
+          "ghosts",
+          "scream",
+          "fear",
+          "monster"
+        ]
+      },
+      {
+        "word": "Romantic comedy",
+        "taboo": [
+          "love",
+          "funny",
+          "couple",
+          "kiss",
+          "film"
+        ]
+      },
+      {
+        "word": "Credits",
+        "taboo": [
+          "end",
+          "names",
+          "roll",
+          "film",
+          "scroll"
+        ]
+      },
+      {
+        "word": "Movie star",
+        "taboo": [
+          "famous",
+          "actor",
+          "celebrity",
+          "hollywood",
+          "fame"
+        ]
+      },
+      {
+        "word": "Script",
+        "taboo": [
+          "lines",
+          "words",
+          "actor",
+          "written",
+          "screenplay"
+        ]
+      },
+      {
+        "word": "Clapperboard",
+        "taboo": [
+          "scene",
+          "take",
+          "snap",
+          "director",
+          "film"
+        ]
+      },
+      {
+        "word": "Cartoon",
+        "taboo": [
+          "animated",
+          "drawn",
+          "kids",
+          "funny",
+          "character"
+        ]
+      },
+      {
+        "word": "Superhero",
+        "taboo": [
+          "cape",
+          "powers",
+          "save",
+          "mask",
+          "strong"
+        ]
+      },
+      {
+        "word": "Zombie",
+        "taboo": [
+          "undead",
+          "brains",
+          "walking",
+          "dead",
+          "apocalypse"
+        ]
+      },
+      {
+        "word": "Spoiler",
+        "taboo": [
+          "ending",
+          "reveal",
+          "ruin",
+          "secret",
+          "plot"
+        ]
+      },
+      {
+        "word": "Blockbuster",
+        "taboo": [
+          "huge",
+          "hit",
+          "summer",
+          "box",
+          "expensive"
+        ]
+      },
+      {
+        "word": "Audition",
+        "taboo": [
+          "try",
+          "role",
+          "actor",
+          "part",
+          "casting"
+        ]
+      },
+      {
+        "word": "Remake",
+        "taboo": [
+          "again",
+          "original",
+          "new",
+          "version",
+          "redo"
+        ]
+      },
+      {
+        "word": "Drive-in",
+        "taboo": [
+          "car",
+          "outdoor",
+          "screen",
+          "cinema",
+          "park"
+        ]
+      },
+      {
+        "word": "Intermission",
+        "taboo": [
+          "break",
+          "interval",
+          "middle",
+          "pause",
+          "film"
+        ]
+      },
+      {
+        "word": "Film festival",
+        "taboo": [
+          "premiere",
+          "awards",
+          "screening",
+          "independent",
+          "city"
+        ]
+      },
+      {
+        "word": "Leading role",
+        "taboo": [
+          "main",
+          "star",
+          "actor",
+          "hero",
+          "part"
+        ]
+      },
+      {
+        "word": "Costume",
+        "taboo": [
+          "dress",
+          "outfit",
+          "wear",
+          "character",
+          "wardrobe"
+        ]
+      },
+      {
+        "word": "Chase scene",
+        "taboo": [
+          "car",
+          "running",
+          "action",
+          "pursue",
+          "speed"
+        ]
+      },
+      {
+        "word": "Happy ending",
+        "taboo": [
+          "finish",
+          "good",
+          "story",
+          "fairytale",
+          "last"
+        ]
+      },
+      {
+        "word": "Film critic",
+        "taboo": [
+          "review",
+          "stars",
+          "opinion",
+          "watch",
+          "rating"
+        ]
+      },
+      {
+        "word": "Dubbing",
+        "taboo": [
+          "voice",
+          "language",
+          "replace",
+          "foreign",
+          "track"
+        ]
+      },
+      {
+        "word": "Animation",
+        "taboo": [
+          "cartoon",
+          "frames",
+          "drawn",
+          "moving",
+          "studio"
+        ]
+      }
+    ]
+  }
+}

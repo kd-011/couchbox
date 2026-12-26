@@ -3,6 +3,17 @@
 // Deadly, the shot that comes with it) rather than assuming the first flip
 // goes either way.
 
+// The cover lifts after its countdown. A shot of the reveal waits for that, and the wait doubles as a
+// guard that the cover can never stick.
+// The coin, the verdict and the name then play in turn for about two more seconds.
+const lifted = async (p) => {
+  await p.waitForFunction(() => {
+    const c = document.querySelector('.mt-reveal-cover');
+    return !c || getComputedStyle(c).opacity === '0';
+  }, null, { timeout: 8000 });
+  await p.waitForTimeout(2200);
+};
+
 export async function pass({ page, variant, h }) {
   await page.locator('.gate').waitFor();
   await h.shot(page, 'gate');
@@ -21,6 +32,7 @@ export async function pass({ page, variant, h }) {
   await h.shot(page, 'answer');
   await page.locator('.pick[data-act="recordAnswer"]').first().click();
   await page.locator('.pn-result').waitFor();
+  await lifted(page);
   await h.shot(page, 'result');
   if (!(await page.locator('.scores').count())) throw new Error('no scores in the result');
   const revealed = await page.locator('.pn-headline.is-revealed').count();
@@ -72,7 +84,12 @@ export async function room({ players, host, tv, variant, h }) {
 
     for (const p of players) await p.locator('.pn-result').waitFor();
     await tv.locator('.pn-result').waitFor();
-    if (r === 0) { await h.shot(players[0], 'result'); await h.shot(tv, 'tv-result'); }
+    if (r === 0) {
+      await lifted(players[0]);
+      await h.shot(players[0], 'result');
+      await lifted(tv);
+      await h.shot(tv, 'tv-result');
+    }
 
     if (await tv.locator('.pn-headline.is-revealed').count()) {
       sawReveal = true;

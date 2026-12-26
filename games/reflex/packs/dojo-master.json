@@ -1,0 +1,62 @@
+{
+  "id": "dojo-master",
+  "title": "Dojo Master",
+  "emoji": "🥋",
+  "blurb": "Calm, wise and quietly unimpressed.",
+  "tags": [
+    "brain"
+  ],
+  "order": 40,
+  "content": {
+    "win": [
+      "The swift thumb finds the signal. As it should.",
+      "Stillness first, then speed. The winner knows.",
+      "A clean strike, with no wasted motion.",
+      "The student has learned something today.",
+      "Like water, quick and quiet.",
+      "The signal came, and the answer was already there.",
+      "Quick of hand and calm of mind.",
+      "A fine reaction. Do not let it go to your head."
+    ],
+    "photo": [
+      "Two paths, one breath apart. The clock decides.",
+      "A single heartbeat separated the students.",
+      "Both were quick. One was a little quicker.",
+      "Even the master had to look twice.",
+      "So close that the wind could not choose.",
+      "Equal in spirit, nearly equal in speed.",
+      "A narrow margin, and a lesson in humility.",
+      "The difference is smaller than a grain of rice."
+    ],
+    "foul": [
+      "The student moved before the signal. Dishonour.",
+      "He who rushes loses. It is written.",
+      "Patience is the first lesson. It was not learned.",
+      "The mind raced and the thumb followed.",
+      "Anticipation is a trap. Today, it sprang.",
+      "Too eager. The master is not pleased.",
+      "The signal had not come. The thumb had.",
+      "Go home and meditate on that tap."
+    ],
+    "slow": [
+      "Neither student moved. Perhaps they were meditating.",
+      "The moment passed and no one noticed.",
+      "Stillness is a virtue, but not that much of it.",
+      "The signal arrived and was politely ignored.",
+      "Two minds elsewhere. The lesson was missed.",
+      "Silence in the dojo. Not the good kind.",
+      "The master sighs and sips his tea.",
+      "Nothing was gained, nothing was lost."
+    ],
+    "crown": [
+      "The tournament ends. A new master has emerged.",
+      "The belt is earned. Wear it with quiet pride.",
+      "All students have been tested. One remains.",
+      "The final lesson is learned. Bow to the winner.",
+      "A worthy champion, and a humble one, one hopes.",
+      "The path has ended at the top of the hill.",
+      "The dojo has a new teacher. Bow, everyone.",
+      "The student has become the master."
+    ]
+  }
+}

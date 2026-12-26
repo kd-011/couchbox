@@ -159,9 +159,44 @@ export function createSurface(el, { act, onPhase = null }) {
   return { render, reset, dispatch, get current() { return current; } };
 }
 
+/* the shared moments: markup a render returns, styled in public/style.css (.mo-*), fired once per
+   key by fx.fromMarkup. Pure, so a game calls them from player() and tv() like any other piece. */
+
+function winnerMarkup(winners, { title = '', sub = '', key = 'w' } = {}) {
+  const heading = title || (winners.length > 1 ? 'Winners' : 'Winner');
+  return ui.html`<section class="mt-winner" data-fx="winner" data-fx-key="winner-${key}">
+    <span class="mt-winner-kicker">${ui.icon('crown', 22)}${heading}</span>
+    <ul class="mt-winner-who">${winners.map((p) => ui.html`<li>${ui.avatar(p, 96)}<b>${p.name}</b></li>`)}</ul>
+    ${sub ? ui.html`<p class="mt-winner-sub">${sub}</p>` : ''}
+  </section>`;
+}
+
+// The platform's own game-over moment, for games that have not built one: a flood of the game's
+// colour over the stage, the winner when the view carries a leaderboard, confetti and the fanfare.
+export function gameOverMoment(view, api, { name = '', color = null, ink = null, colors = [] } = {}) {
+  const board = Array.isArray(view && view.scores) ? view.scores : Array.isArray(view && view.board) ? view.board : [];
+  const top = board.length ? Number(board[0].score) || 0 : 0;
+  const winners = top > 0 ? board.filter((r) => r.score === top).map((r) => api.player(r.id)) : [];
+  const named = winners.length > 0 && winners.length <= 3 && winners.every(Boolean);
+  fx.takeover({
+    color,
+    ink,
+    html: String(named
+      ? winnerMarkup(winners, { sub: ui.plural(top, 'point'), key: 'over' })
+      : ui.html`<section class="mt-winner"><span class="mt-winner-kicker">${name}</span><p class="mt-winner-word">That's the game</p></section>`),
+  });
+  fx.celebrate({ colors, count: document.body.dataset.stage ? 220 : 140 });
+}
+
 // Build the `ui` object a client.js receives. ctx:
 //   { surface: 'player'|'tv'|'shared', me, players, hostId, isHost, mode,
 //     variant, act }
+function deltaMarkup(n, opts = {}) {
+  n = Number(n) || 0;
+  if (!n) return ui.raw('');
+  return ui.html`<span class="mt-delta ${n < 0 ? 'neg' : ''}" data-fx="delta" data-fx-key="delta-${opts.key ?? n}">${n > 0 ? '+' : '-'}${Math.abs(n)}</span>`;
+}
+
 export function makeApi(ctx) {
   const byId = new Map((ctx.players || []).map((p) => [p.id, p]));
   const player = (id) => byId.get(id) || null;
@@ -219,16 +254,44 @@ export function makeApi(ctx) {
         <span class="drink-n" aria-hidden="true">${mark(d)}</span></li>`);
       return ui.html`<ul class="drinks ${opts.big ? 'drinks-big' : ''}">${rows}</ul>`;
     },
-    // Standard-variant leaderboard: list of { id, score }.
+    // Standard-variant leaderboard: list of { id, score }. opts.prev is { id: scoreBefore }: a row that
+    // gained counts up from it and shows what it gained.
     scores(list, opts = {}) {
       if (!list || !list.length) return ui.raw('');
       // Nobody has scored yet: a table of zeros all ranked 1 says nothing.
       if (ctx.surface === 'tv' && !opts.always && list.every((r) => !r.score)) return ui.raw('');
       const top = list[0].score;
+      const prev = opts.prev || null;
       // Ties share a rank: 1, 1, 3.
-      const rows = list.slice(0, opts.limit || 99).map((r) => ui.html`<li class="${r.score === top && top > 0 ? 'lead' : ''}">
-        <span class="rank">${1 + list.filter((x) => x.score > r.score).length}</span>${ui.avatar(player(r.id), 32)}<span class="nm">${name(r.id)}</span><span class="pts">${r.score}</span></li>`);
+      const rows = list.slice(0, opts.limit || 99).map((r) => {
+        const before = prev && Number.isFinite(prev[r.id]) ? prev[r.id] : r.score;
+        const gain = r.score - before;
+        const count = gain ? ui.raw(` data-fx="count" data-fx-key="count-${ui.esc(r.id)}-${before}-${r.score}" data-count-from="${before}"`) : '';
+        return ui.html`<li class="${r.score === top && top > 0 ? 'lead' : ''}">
+        <span class="rank">${1 + list.filter((x) => x.score > r.score).length}</span>${ui.avatar(player(r.id), 32)}<span class="nm">${name(r.id)}</span>${gain ? deltaMarkup(gain, { key: `${r.id}-${before}-${r.score}` }) : ui.raw('<span></span>')}<span class="pts"${count}>${r.score}</span></li>`;
+      });
       return ui.html`<ol class="scores">${rows}</ol>`;
+    },
+    // A card with the answer under a cover that lifts after opts.hold ms (900): a drumroll and a thump
+    // on the stage. `content` is markup from ui.html. opts.key: one per moment; opts.label: the cover's word.
+    reveal(content, opts = {}) {
+      const hold = Math.max(200, Math.min(4000, Number(opts.hold) || 900));
+      return ui.html`<div class="mt-reveal" data-fx="reveal" data-fx-key="reveal-${opts.key || 'r'}" data-hold="${hold}" style="--hold:${hold}ms"><span class="mt-reveal-cover" aria-hidden="true">${opts.label || '?'}</span><div class="mt-reveal-body">${content}</div></div>`;
+    },
+    // 3, 2, 1, Go: one number a second, a beat each on the stage, a tap in the hand on a phone.
+    // opts.from (3), opts.go ('Go'), opts.key.
+    countIn(opts = {}) {
+      const from = Math.max(1, Math.min(9, Number(opts.from) || 3));
+      const beats = [...Array.from({ length: from }, (_, i) => String(from - i)), opts.go || 'Go'];
+      return ui.html`<div class="mt-countin" data-fx="countin" data-fx-key="countin-${opts.key || 'c'}" data-n="${beats.length}" role="img" aria-label="Get ready">${beats.map((b, i) => ui.html`<b class="${i === beats.length - 1 ? 'go' : ''}" style="--i:${i}">${b}</b>`)}</div>`;
+    },
+    // A "+2" chip that pops beside a score. Nothing for 0. opts.key: one per moment.
+    scoreDelta(n, opts = {}) { return deltaMarkup(n, opts); },
+    // The winner moment: a spotlight, their faces and names, confetti and the fanfare, once. `ids` are
+    // player ids (ties welcome); opts.title ('Winner'), opts.sub ('8 points'), opts.key.
+    winner(ids, opts = {}) {
+      const winners = (Array.isArray(ids) ? ids : [ids]).map(player).filter(Boolean);
+      return winners.length ? winnerMarkup(winners, opts) : ui.raw('');
     },
     // A row of player chips; opts.mark: Set/array of ids to tick.
     roster(ids, opts = {}) {

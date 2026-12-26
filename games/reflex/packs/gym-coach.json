@@ -1,0 +1,62 @@
+{
+  "id": "gym-coach",
+  "title": "Gym Coach",
+  "emoji": "💪",
+  "blurb": "Loud, supportive and very into it.",
+  "tags": [
+    "silly"
+  ],
+  "order": 100,
+  "content": {
+    "win": [
+      "That is what I am talking about! Beast mode!",
+      "Fast reflexes, strong mind, big win!",
+      "You trained for that moment. Look at you!",
+      "Another rep, another victory. Let us go!",
+      "Pure power, pure speed, pure legend!",
+      "That thumb is shredded. Absolutely shredded.",
+      "No pain, no gain, and you gained everything!",
+      "Champions are made in moments like that!"
+    ],
+    "photo": [
+      "A rep apart! Both of you are beasts!",
+      "So close I felt it in my abs!",
+      "Neck and neck, and my heart is pumping!",
+      "That was a tiny margin and a huge effort!",
+      "Both gave one hundred and ten percent!",
+      "Hair-width difference, and what a finish!",
+      "You both pushed it to the limit!",
+      "It came down to the last millisecond, team!"
+    ],
+    "foul": [
+      "No cheating on the reps! Wait for the whistle!",
+      "Early start, no gain. Come on, team!",
+      "You skipped the warm up and pulled something!",
+      "Patience is a muscle too. Train it!",
+      "Jumped the signal. That is a penalty set!",
+      "The coach saw that, and the coach is not impressed.",
+      "Slow down, champ! Form is everything!",
+      "Cheating the clock only cheats yourself!"
+    ],
+    "slow": [
+      "Nobody moved! That is a rest day, team!",
+      "Get your heads in the game, both of you!",
+      "The signal came and you stood there!",
+      "Wake up, team! This is not nap time!",
+      "Not a rep from either of you!",
+      "The coach is disappointed in the pair of you.",
+      "You both skipped leg day and reaction day!",
+      "Get moving, or get benched!"
+    ],
+    "crown": [
+      "Champion of the gym! Take the trophy!",
+      "You outworked every single one of them!",
+      "The final rep and the final victory! Legend!",
+      "Strongest thumb in the building! Take a bow!",
+      "You earned this one rep at a time!",
+      "The belt goes to the one who never quit!",
+      "That is a champion and I am so proud!",
+      "The whole gym is on its feet for you!"
+    ]
+  }
+}

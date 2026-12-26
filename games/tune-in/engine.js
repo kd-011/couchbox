@@ -70,6 +70,8 @@ function deal(state, ctx) {
     }
   }
   state.waiting = [];
+  // What the reveal counts each score up from.
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
   const pairs = ctx.content.spectrums;
   const unused = pairs.map((_, i) => i).filter((i) => !state.used.includes(i));
   const idx = pick(unused.length ? unused : pairs.map((_, i) => i), ctx.rng);
@@ -135,7 +137,9 @@ function resolve(state, ctx) {
     const d = isDeadly(state) ? shot(state, psy, 'that clue missed by a mile') : sip(state, psy, 2, 'that clue missed by a mile');
     drinks.push(d);
   }
-  state.result = { target: state.target, finalValue, distance, band: b, points, contributors, drinks: drinks.filter(Boolean) };
+  // Every guess goes public with the reveal: the table sees who read the clue how.
+  const dials = state.mode === 'room' ? { ...state.dials } : {};
+  state.result = { target: state.target, finalValue, distance, band: b, points, contributors, dials, drinks: drinks.filter(Boolean) };
   state.phase = 'result';
   if (state.round >= (state.options.rounds || 8)) gameOver(state);
 }
@@ -252,6 +256,7 @@ function common(state) {
     clue: clueGiven ? state.clue : null,
     timer: state.timer || null,
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
     submitted: state.mode === 'room' ? Object.keys(state.dials) : [],
     sharedDial: state.mode === 'pass' && state.phase === 'guess' ? state.sharedDial : null,
     result: state.phase === 'result' ? state.result : null,

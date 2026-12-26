@@ -1,0 +1,62 @@
+{
+  "id": "high-noon",
+  "title": "High Noon",
+  "emoji": "🤠",
+  "blurb": "Dust, tumbleweeds and a very quick draw.",
+  "tags": [
+    "silly"
+  ],
+  "order": 30,
+  "content": {
+    "win": [
+      "Quickest draw this side of the river.",
+      "Drew faster than a rumour in a small town.",
+      "Dust settles. One stands. One does not.",
+      "That was the fastest finger in the county.",
+      "Not a word spoken, just a clean shot.",
+      "Sheriff has a new favourite.",
+      "Cold nerves, hot trigger, and a clean win.",
+      "Whoever taught them that deserves a drink."
+    ],
+    "photo": [
+      "Two shots rang out as one. Barely.",
+      "So close the undertaker is still deciding.",
+      "A hair on the trigger made all the difference.",
+      "The saloon went quiet. Then it went wild.",
+      "You could have slipped a card between them.",
+      "The deputy needs the photograph to be sure.",
+      "Both drew at once. One drew a little more.",
+      "A close one, partner. A close one indeed."
+    ],
+    "foul": [
+      "Drew before the bell tolled. That is dishonour.",
+      "Too jumpy by far, and the saloon saw it.",
+      "Shot before noon. Not the done thing.",
+      "A fool draws early, partner.",
+      "The town clock had not struck, friend.",
+      "Nerves got the better of that trigger finger.",
+      "Patience, partner, is half the gunfight.",
+      "Banned from the saloon for a week."
+    ],
+    "slow": [
+      "Tumbleweed rolled past. Nobody drew.",
+      "The clock struck noon and nobody moved.",
+      "Two statues in a dusty street.",
+      "A standoff with no ending. How dull.",
+      "Both too slow, and the sun is going down.",
+      "The town waited. The town was disappointed.",
+      "Not a finger twitched. Not a single one.",
+      "The undertaker went home early."
+    ],
+    "crown": [
+      "The last gunslinger standing. The town is theirs.",
+      "A legend rides out, and the saloon sings.",
+      "Nobody left to draw against. Sheriff for life.",
+      "The fastest finger in the west, by the book.",
+      "Take the badge, partner. You have earned it.",
+      "Every outlaw in town has been cleared out.",
+      "The sun sets on a very good day for one.",
+      "They will tell this story for years."
+    ]
+  }
+}

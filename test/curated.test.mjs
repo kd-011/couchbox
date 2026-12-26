@@ -18,7 +18,7 @@ const GAMES_DIR = fileURLToPath(new URL('../games', import.meta.url));
 const games = await loadGames(GAMES_DIR, { strict: true });
 
 // Games with no deck at all (players write their own clues; roles only).
-const NO_DECK = new Set(['salad-bowl', 'werewolf']);
+const NO_DECK = new Set(['salad-bowl', 'werewolf', 'missions']);
 
 function seeded(seed) {
   let s = seed >>> 0;

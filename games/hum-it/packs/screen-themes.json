@@ -1,0 +1,186 @@
+{
+  "id": "screen-themes",
+  "title": "Movie and TV Themes",
+  "emoji": "🎬",
+  "blurb": "Themes you can hum without ever hearing a word.",
+  "tags": [
+    "genre"
+  ],
+  "order": 90,
+  "content": {
+    "songs": [
+      {
+        "title": "Star Wars Main Title",
+        "artist": "John Williams"
+      },
+      {
+        "title": "The Imperial March",
+        "artist": "John Williams"
+      },
+      {
+        "title": "Raiders March",
+        "artist": "John Williams"
+      },
+      {
+        "title": "Jurassic Park Theme",
+        "artist": "John Williams"
+      },
+      {
+        "title": "Hedwig's Theme",
+        "artist": "John Williams"
+      },
+      {
+        "title": "Jaws Theme",
+        "artist": "John Williams"
+      },
+      {
+        "title": "Superman March",
+        "artist": "John Williams"
+      },
+      {
+        "title": "Mission: Impossible Theme",
+        "artist": "Lalo Schifrin"
+      },
+      {
+        "title": "James Bond Theme",
+        "artist": "Monty Norman"
+      },
+      {
+        "title": "Pink Panther Theme",
+        "artist": "Henry Mancini"
+      },
+      {
+        "title": "Moon River",
+        "artist": "Henry Mancini"
+      },
+      {
+        "title": "The Godfather Theme",
+        "artist": "Nino Rota"
+      },
+      {
+        "title": "Ghostbusters",
+        "artist": "Ray Parker Jr."
+      },
+      {
+        "title": "Back to the Future Main Theme",
+        "artist": "Alan Silvestri"
+      },
+      {
+        "title": "The Simpsons Theme",
+        "artist": "Danny Elfman"
+      },
+      {
+        "title": "Batman Theme",
+        "artist": "Danny Elfman"
+      },
+      {
+        "title": "He's a Pirate",
+        "artist": "Klaus Badelt"
+      },
+      {
+        "title": "Game of Thrones Main Title",
+        "artist": "Ramin Djawadi"
+      },
+      {
+        "title": "I'll Be There for You",
+        "artist": "The Rembrandts"
+      },
+      {
+        "title": "Where Everybody Knows Your Name",
+        "artist": "Gary Portnoy"
+      },
+      {
+        "title": "Neighbours Theme",
+        "artist": "Tony Hatch"
+      },
+      {
+        "title": "Home and Away Theme",
+        "artist": "Mike Perjanik"
+      },
+      {
+        "title": "Doctor Who Theme",
+        "artist": "Ron Grainer"
+      },
+      {
+        "title": "Twin Peaks Theme",
+        "artist": "Angelo Badalamenti"
+      },
+      {
+        "title": "The X-Files Theme",
+        "artist": "Mark Snow"
+      },
+      {
+        "title": "Knight Rider Theme",
+        "artist": "Stu Phillips"
+      },
+      {
+        "title": "Magnum, P.I. Theme",
+        "artist": "Mike Post"
+      },
+      {
+        "title": "The A-Team Theme",
+        "artist": "Mike Post"
+      },
+      {
+        "title": "Miami Vice Theme",
+        "artist": "Jan Hammer"
+      },
+      {
+        "title": "Top Gun Anthem",
+        "artist": "Harold Faltermeyer"
+      },
+      {
+        "title": "Axel F",
+        "artist": "Harold Faltermeyer"
+      },
+      {
+        "title": "Chariots of Fire",
+        "artist": "Vangelis"
+      },
+      {
+        "title": "Gonna Fly Now",
+        "artist": "Bill Conti"
+      },
+      {
+        "title": "The Good, the Bad and the Ugly",
+        "artist": "Ennio Morricone"
+      },
+      {
+        "title": "Concerning Hobbits",
+        "artist": "Howard Shore"
+      },
+      {
+        "title": "The Addams Family Theme",
+        "artist": "Vic Mizzy"
+      },
+      {
+        "title": "Skippy Theme",
+        "artist": "Eric Jupp"
+      },
+      {
+        "title": "Peter Gunn Theme",
+        "artist": "Henry Mancini"
+      },
+      {
+        "title": "Hawaii Five-O Theme",
+        "artist": "Morton Stevens"
+      },
+      {
+        "title": "Thunderbirds Theme",
+        "artist": "Barry Gray"
+      },
+      {
+        "title": "The Muppet Show Theme",
+        "artist": "Sam Pottle"
+      },
+      {
+        "title": "Fresh Prince of Bel-Air Theme",
+        "artist": "Will Smith"
+      },
+      {
+        "title": "Let It Go",
+        "artist": "Idina Menzel"
+      }
+    ]
+  }
+}

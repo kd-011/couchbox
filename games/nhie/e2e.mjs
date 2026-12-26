@@ -3,6 +3,13 @@
 
 const LONELY = /lonely confession/i;
 
+// The cover lifts after its countdown. A shot of the reveal waits for that, and the wait doubles as a
+// guard that the cover can never stick.
+const lifted = (p) => p.waitForFunction(() => {
+  const c = document.querySelector('.mt-reveal-cover');
+  return !c || getComputedStyle(c).opacity === '0';
+}, null, { timeout: 8000 });
+
 export async function pass({ page, variant, h }) {
   await page.locator('.nhie-stage').waitFor();
   await h.shot(page, 'prompt');
@@ -14,6 +21,7 @@ export async function pass({ page, variant, h }) {
   await h.hostClick(page, 'Reveal');
   if (variant === 'deadly') await h.expectMoment(page, LONELY, 'deadly-takeover');
   await page.locator('.nhie-reveal').waitFor();
+  await lifted(page);
   await h.shot(page, 'reveal');
   if (!(await page.locator('.roster li.on').count())) throw new Error('nobody marked as having done it');
   if (!(await page.locator('.scores').count())) throw new Error('no scores in the reveal');
@@ -57,8 +65,10 @@ export async function room({ players, host, tv, variant, h }) {
   }
   for (const p of players) await p.locator('.nhie-reveal').waitFor();
   await tv.locator('.nhie-reveal').waitFor();
+  await lifted(players[0]);
   await h.shot(players[0], 'reveal');
   await tv.locator('.moment').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+  await lifted(tv);
   await h.shot(tv, 'tv-reveal');
   if (!(await tv.locator('.roster li.on').count())) throw new Error('TV reveal shows nobody marked');
   if (!(await players[0].locator('.scores').count())) throw new Error('no scores in the reveal');

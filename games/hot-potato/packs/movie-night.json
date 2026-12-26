@@ -1,0 +1,44 @@
+{
+  "id": "movie-night",
+  "title": "Movie Night",
+  "emoji": "🎬",
+  "blurb": "Films, actors and what you do on the couch.",
+  "tags": [
+    "medium"
+  ],
+  "order": 40,
+  "content": {
+    "categories": [
+      "Actors who have played a superhero",
+      "Movies with a sequel",
+      "Animated films",
+      "Famous movie villains",
+      "Movies set at Christmas",
+      "Horror movie rules",
+      "Things you hear in a trailer",
+      "Movies with a twist ending",
+      "Movie snacks",
+      "Actors with a famous accent",
+      "Famous movie couples",
+      "Films set in space",
+      "Films about a heist",
+      "Streaming services",
+      "Things people do in a cinema that they should not",
+      "Famous directors",
+      "Movies based on a book",
+      "Things that happen in every romcom",
+      "Films with a talking animal",
+      "Movies you can quote",
+      "Characters with a catchphrase",
+      "Movies set in a school",
+      "Famous movie cars",
+      "Things in a disaster movie",
+      "Movies that are too long",
+      "Films with a car chase",
+      "Actors who also sing",
+      "Movies you cried at",
+      "Movies set in a different country",
+      "Things in a war film"
+    ]
+  }
+}

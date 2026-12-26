@@ -1,0 +1,58 @@
+{
+  "id": "road-trip",
+  "title": "Road Trip",
+  "emoji": "🚗",
+  "blurb": "Back seat, bad playlists and are we nearly there: forfeits for the long haul.",
+  "tags": [
+    "travel"
+  ],
+  "order": 80,
+  "content": {
+    "small": [
+      "Say \"are we nearly there yet\" in a whiny voice.",
+      "Do a car horn noise every time a card flips, for one card.",
+      "Spot something yellow in the room and shout \"yellow car\".",
+      "Do your best satnav voice for one card.",
+      "Say \"turn left\" or \"turn right\" before every sentence.",
+      "Pretend to steer a very large bus for ten seconds.",
+      "Hum the sound of a car engine until the next flip.",
+      "Announce the next card as a petrol station stop.",
+      "Pretend to wind down a window by hand.",
+      "Say \"I need the toilet\" in a very dramatic way.",
+      "Do your best impression of a car alarm.",
+      "Name five places you have never been but would like to visit.",
+      "Fasten your seatbelt, even if it is a cushion.",
+      "Do a wave at a passing truck driver."
+    ],
+    "medium": [
+      "Be the satnav for the person on your left and guide them across the room, wrongly.",
+      "Describe your worst ever road trip like a travel show.",
+      "Do an impression of a driver who has missed the turn.",
+      "Pretend to be a back seat driver for one full card, giving orders.",
+      "Argue with an imaginary passenger about the radio.",
+      "Mime changing a flat tyre, with all the sound effects.",
+      "Pretend to be a traffic cop and pull someone over.",
+      "Tell a story from the road that is entirely made up.",
+      "Lead the room in a car singalong with the worst song you can think of.",
+      "Do a very fast safety announcement as the driver.",
+      "Do an advert for the service station snack aisle.",
+      "Pretend to read a map and get very lost, in a silly voice.",
+      "Give a speech thanking the person who always drives."
+    ],
+    "big": [
+      "Re-enact a full road trip argument over directions, both people in the car.",
+      "Perform an entire dramatic movie chase, with sound, in slow motion.",
+      "Narrate the whole trip from the other side of the world, as a travel documentary.",
+      "Be the room's tour guide, pointing out fake famous places, until the next big bust.",
+      "Do a full flight announcement from the pilot, with turbulence and everything.",
+      "Be the room's bus driver, with every player as a passenger with a demand.",
+      "Perform a sad folk song about a flat tyre.",
+      "Do a mock radio show with ads, news, weather and a request, all alone.",
+      "Tell the tale of the highway as a dramatic opera.",
+      "Run a spot the thing contest in the room, with a scoreboard and a prize.",
+      "Act out a car breakdown in the outback, with a hero rescue.",
+      "Perform a heartfelt goodbye speech to your old car.",
+      "Do a full hitchhiker scene, with a driver, an awkward chat and a rescue."
+    ]
+  }
+}

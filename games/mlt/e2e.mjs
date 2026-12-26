@@ -4,6 +4,13 @@
 
 const UNANIMOUS = /unanimous/i;
 
+// The cover lifts after its countdown. A shot of the reveal waits for that, and the wait doubles as a
+// guard that the cover can never stick.
+const lifted = (p) => p.waitForFunction(() => {
+  const c = document.querySelector('.mt-reveal-cover');
+  return !c || getComputedStyle(c).opacity === '0';
+}, null, { timeout: 8000 });
+
 export async function pass({ page, variant, h }) {
   await page.locator('.q').waitFor();
   await h.shot(page, 'prompt');
@@ -16,6 +23,7 @@ export async function pass({ page, variant, h }) {
   await h.confirmSheet(page);
   if (armed) await h.expectMoment(page, UNANIMOUS, 'deadly-takeover');
   await page.locator('.mlt-result').waitFor();
+  await lifted(page);
   await h.shot(page, 'result');
   if (variant !== 'standard' && !(await page.locator('.drink').count())) throw new Error('no drink prompts in the result');
   if (armed && !(await page.locator('.drink-shot').count())) throw new Error('no shot in the Deadly result');
@@ -67,8 +75,10 @@ export async function room({ players, tv, variant, h }) {
     await h.expectMoment(players[1], UNANIMOUS, 'deadly-takeover');
   }
   for (const p of [...players, tv]) await p.locator('.mlt-result').waitFor();
+  await lifted(players[0]);
   await h.shot(players[0], 'result');
   await tv.locator('.moment').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+  await lifted(tv);
   await h.shot(tv, 'tv-result');
   if (variant !== 'standard' && !(await players[0].locator('.drink').count())) throw new Error('no drink prompts in the result');
   if (variant === 'deadly' && !(await players[0].locator('.drink-shot').count())) throw new Error('no shot in the Deadly result');

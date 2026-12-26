@@ -1,0 +1,187 @@
+{
+  "id": "country-and-folk",
+  "title": "Country and Folk",
+  "emoji": "🤠",
+  "blurb": "Slim Dusty to Dolly: the open-road songs.",
+  "tags": [
+    "genre",
+    "aussie"
+  ],
+  "order": 130,
+  "content": {
+    "songs": [
+      {
+        "title": "A Pub with No Beer",
+        "artist": "Slim Dusty"
+      },
+      {
+        "title": "Lights on the Hill",
+        "artist": "Slim Dusty"
+      },
+      {
+        "title": "Indian Pacific",
+        "artist": "Slim Dusty"
+      },
+      {
+        "title": "True Blue",
+        "artist": "John Williamson"
+      },
+      {
+        "title": "Home Among the Gum Trees",
+        "artist": "John Williamson"
+      },
+      {
+        "title": "Raining on the Rock",
+        "artist": "John Williamson"
+      },
+      {
+        "title": "Boys from the Bush",
+        "artist": "Lee Kernaghan"
+      },
+      {
+        "title": "The Outback Club",
+        "artist": "Lee Kernaghan"
+      },
+      {
+        "title": "Somebody Like You",
+        "artist": "Keith Urban"
+      },
+      {
+        "title": "You'll Think of Me",
+        "artist": "Keith Urban"
+      },
+      {
+        "title": "Days Go By",
+        "artist": "Keith Urban"
+      },
+      {
+        "title": "Blue Ain't Your Color",
+        "artist": "Keith Urban"
+      },
+      {
+        "title": "Not Pretty Enough",
+        "artist": "Kasey Chambers"
+      },
+      {
+        "title": "The Captain",
+        "artist": "Kasey Chambers"
+      },
+      {
+        "title": "Dirt Track Cowboy",
+        "artist": "Adam Brand"
+      },
+      {
+        "title": "Jolene",
+        "artist": "Dolly Parton"
+      },
+      {
+        "title": "9 to 5",
+        "artist": "Dolly Parton"
+      },
+      {
+        "title": "Coat of Many Colors",
+        "artist": "Dolly Parton"
+      },
+      {
+        "title": "Islands in the Stream",
+        "artist": "Kenny Rogers and Dolly Parton"
+      },
+      {
+        "title": "The Gambler",
+        "artist": "Kenny Rogers"
+      },
+      {
+        "title": "Coward of the County",
+        "artist": "Kenny Rogers"
+      },
+      {
+        "title": "Crazy",
+        "artist": "Patsy Cline"
+      },
+      {
+        "title": "Walkin' After Midnight",
+        "artist": "Patsy Cline"
+      },
+      {
+        "title": "Jambalaya",
+        "artist": "Hank Williams"
+      },
+      {
+        "title": "Your Cheatin' Heart",
+        "artist": "Hank Williams"
+      },
+      {
+        "title": "Man! I Feel Like a Woman!",
+        "artist": "Shania Twain"
+      },
+      {
+        "title": "That Don't Impress Me Much",
+        "artist": "Shania Twain"
+      },
+      {
+        "title": "Before He Cheats",
+        "artist": "Carrie Underwood"
+      },
+      {
+        "title": "Chattahoochee",
+        "artist": "Alan Jackson"
+      },
+      {
+        "title": "Amarillo by Morning",
+        "artist": "George Strait"
+      },
+      {
+        "title": "Mama Tried",
+        "artist": "Merle Haggard"
+      },
+      {
+        "title": "Gentle on My Mind",
+        "artist": "Glen Campbell"
+      },
+      {
+        "title": "Rhinestone Cowboy",
+        "artist": "Glen Campbell"
+      },
+      {
+        "title": "Wichita Lineman",
+        "artist": "Glen Campbell"
+      },
+      {
+        "title": "Stand by Your Man",
+        "artist": "Tammy Wynette"
+      },
+      {
+        "title": "Cotton Eye Joe",
+        "artist": "Rednex"
+      },
+      {
+        "title": "Ring of Fire",
+        "artist": "Johnny Cash"
+      },
+      {
+        "title": "Folsom Prison Blues",
+        "artist": "Johnny Cash"
+      },
+      {
+        "title": "Achy Breaky Heart",
+        "artist": "Billy Ray Cyrus"
+      },
+      {
+        "title": "Tennessee Whiskey",
+        "artist": "Chris Stapleton"
+      },
+      {
+        "title": "Friends in Low Places",
+        "artist": "Garth Brooks"
+      },
+      {
+        "title": "Annie's Song",
+        "artist": "John Denver"
+      },
+      {
+        "title": "Leaving on a Jet Plane",
+        "artist": "John Denver"
+      }
+    ]
+  }
+}

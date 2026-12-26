@@ -45,3 +45,13 @@
 .tv-surface .mlt-result .scores li, .tv-surface .mlt-final .scores li { font-size: 1.3vw; padding: 0.6vw 1.1vw; }
 .tv-surface .mlt-result .scores .pts, .tv-surface .mlt-final .scores .pts { font-size: 1.8vw; }
 .tv-surface .mlt-clock { font-size: 1.6vw; }
+
+/* the beat before the crown: 2, 1 over the cover, then it lifts */
+.mlt-drama { position: relative; width: 100%; }
+.mlt-drama-count { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.mlt-drama-count .mt-countin b { color: var(--accent-ink); }
+.mlt-drama-count .mt-countin b.go { color: transparent; }
+.mlt-body { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.mlt-body .mt-delta { animation-delay: var(--hold, 0ms); }
+.mlt-tally { color: var(--amber); font: 800 18px var(--display); font-stretch: 84%; font-variant-numeric: tabular-nums; }
+.tv-surface .mlt-tally { font-size: 2vw; }

@@ -2,6 +2,10 @@
 //
 //   node e2e/reconnect.mjs [--base=http://127.0.0.1:8979]
 //
+// Without --base it boots its own server on a spare port (scratch data and packs folders), which is
+// what lets it do the last scenario: stop that server process mid-game, start it again, and check
+// the rooms came back. With --base that scenario is skipped, since it cannot restart your server.
+//
 // A real Chromium phone talks to the server through a small TCP proxy that can
 // (a) reset every connection, like a tunnel re-registering, and (b) black-hole
 // them: bytes just stop in both directions and nothing closes, like a phone
@@ -13,15 +17,56 @@
 //   - a blip under ~1s shows no status at all; a long outage shows a small
 //     status that does not shift the layout and clears when back
 //   - a tap made during the outage is not lost, and counts once
+//   - a server restart mid-game: phones and the TV come back by themselves, in the same seats,
+//     with the game, the votes already cast and the room code intact, within seconds
 import { chromium } from 'playwright-core';
 import WebSocket from 'ws';
 import http from 'node:http';
 import net from 'node:net';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').split('=')[1] ?? d;
-const BASE = arg('base', 'http://127.0.0.1:8979');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+/* the server under test: ours (restartable) unless --base points at someone else's */
+const own = !arg('base', '');
+const scratch = own ? mkdtempSync(join(tmpdir(), 'games-reconnect-')) : null;
+let serverPort = 0;
+if (own) {
+  serverPort = await new Promise((resolve) => {
+    const s = net.createServer();
+    s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => resolve(port)); });
+  });
+}
+const BASE = own ? `http://127.0.0.1:${serverPort}` : arg('base', '');
 const target = new URL(BASE);
+let server = null;
+const healthy = async (ms = 15_000) => {
+  for (const t0 = Date.now(); Date.now() - t0 < ms;) {
+    try { if ((await fetch(`${BASE}/healthz`)).ok) return true; } catch { /* starting */ }
+    await sleep(100);
+  }
+  return false;
+};
+function startServer() {
+  server = spawn(process.execPath, ['server.mjs'], {
+    cwd: ROOT,
+    stdio: 'ignore',
+    env: { ...process.env, GAMES_PORT: String(serverPort), GAMES_HOST: '127.0.0.1', GAMES_DATA_DIR: join(scratch, 'data'), GAMES_PACKS_DIR: join(scratch, 'packs'), OPENROUTER_API_KEY: '' },
+  });
+  server.exited = new Promise((r) => server.once('exit', (code, sig) => r({ code, sig })));
+}
+const cleanup = () => { if (server) server.kill('SIGKILL'); if (scratch) rmSync(scratch, { recursive: true, force: true }); };
+process.on('exit', cleanup);
+if (own) {
+  startServer();
+  if (!(await healthy())) { console.error('the server never answered /healthz'); process.exit(1); }
+}
 
 /* a proxy we can break on purpose */
 const conns = new Set();
@@ -165,6 +210,74 @@ await phone.locator('.mlt-result').waitFor({ timeout: 10_000 });
 const votes = await phone.locator('.mlt-votes li').count();
 check(votes === 5, `each of the 5 players has exactly one vote on the result (saw ${votes})`);
 check(errors.length === 0, `no page errors${errors.length ? `: ${errors[0]}` : ''}`);
+
+/* 4. the server process restarts mid-game */
+if (!own) {
+  console.log('server restart (skipped: needs its own server, run without --base)');
+} else {
+  console.log('server restart (stop the process mid-game, start it again)');
+  // Next round: two of the bots have voted, Zed, Ana and Dee have not. A TV is watching.
+  await host.req({ t: 'act', type: 'next', payload: null });
+  await phone.locator('.pick[data-act="vote"]').first().waitFor({ timeout: 10_000 });
+  const tvCtx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const tv = await tvCtx.newPage();
+  tv.on('pageerror', (e) => errors.push(`tv: ${e.message}`));
+  await tv.goto(`${PROXY}/tv/${code}`);
+  await tv.locator('.tv-big').waitFor({ timeout: 10_000 });
+  const [ana, ben, cy, dee] = bots;
+  for (const b of [ben, cy]) await b.req({ t: 'act', type: 'vote', payload: b.state.view.players.find((id) => id !== b.state.view.me) });
+  await sleep(300);
+  const promptBefore = await tv.locator('.tv-big').innerText();
+  const votedBefore = [...host.state.view.voted].sort();
+  check(votedBefore.length === 2, `two votes are in before the restart (saw ${votedBefore.length})`);
+  const seats = await phone.evaluate(() => JSON.parse(localStorage.getItem('games.rooms')));
+  await mark();
+  await layout();
+  const tokens = bots.map((b) => b.joined.token);
+
+  server.kill('SIGTERM');
+  const gone = await server.exited;
+  check(gone.code === 0, `a SIGTERM stop is a clean exit (code ${gone.code}, signal ${gone.sig})`);
+  await sleep(1500);
+  const down = await fetch(`${BASE}/healthz`).then(() => false, () => true);
+  check(down, 'the server really is down');
+  startServer();
+  check(await healthy(), 'the server came back');
+  const upAt = Date.now();
+
+  // The bots are raw sockets, so they rejoin by hand, as the phone's own client does by itself.
+  for (const [i, b] of bots.entries()) {
+    await b.open();
+    const r = await b.req({ t: 'join', code, token: tokens[i] });
+    check(r.t === 'ack', `${b.name} rejoined by token`);
+  }
+  let back = false;
+  for (; Date.now() - upAt < 20_000;) {
+    const ready = await phone.evaluate(() => { const n = document.querySelector('#net'); return !!document.querySelector('.pick[data-act="vote"]') && !(n && !n.hidden); });
+    const tvReady = await tv.evaluate(() => { const n = document.querySelector('#tv-net'); return !!document.querySelector('.tv-big') && !(n && !n.hidden); });
+    if (ready && tvReady) { back = true; break; }
+    await sleep(250);
+  }
+  const secs = (Date.now() - upAt) / 1000;
+  check(back && secs <= 10, `the phone and the TV were back on their own ${secs.toFixed(1)}s after the server was`);
+  check(await stillMarked(), 'the phone screen was not rebuilt');
+  check(await phone.locator('.state-card .ended-mark').count() === 0, 'the room was not reported over');
+  check((await phone.evaluate(() => JSON.parse(localStorage.getItem('games.rooms'))[location.pathname.split('/').pop()].playerId)) === seats[code].playerId, 'Zed is in the same seat');
+  check((await tv.locator('.tv-big').innerText()) === promptBefore, 'the TV shows the same prompt');
+  await sleep(500);
+  check(JSON.stringify([...host.state.view.voted].sort()) === JSON.stringify(votedBefore), 'the votes already cast are still cast');
+  check((await tv.locator('.foot-players li.offline').count()) === 0, 'everyone shows as connected on the TV');
+
+  // Carry on: Zed votes and the others finish the round.
+  await phone.locator('.pick[data-act="vote"]').first().tap();
+  check(await hostSeesVote(zed), 'a tap after the restart reaches the room');
+  for (const b of [ana, dee]) await b.req({ t: 'act', type: 'vote', payload: b.state.view.players.find((id) => id !== b.state.view.me) });
+  await phone.locator('.mlt-result').waitFor({ timeout: 10_000 });
+  await tv.locator('.tv-result').waitFor({ timeout: 10_000 });
+  check(true, 'the round finished on the phone and the TV');
+  await tvCtx.close();
+}
+check(errors.length === 0, `no page errors after the restart${errors.length ? `: ${errors[0]}` : ''}`);
 
 await browser.close();
 for (const b of bots) b.ws.close();

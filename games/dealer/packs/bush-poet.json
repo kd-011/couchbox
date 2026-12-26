@@ -1,0 +1,62 @@
+{
+  "id": "bush-poet",
+  "title": "Bush Poet",
+  "emoji": "🌿",
+  "blurb": "A laid-back voice from the shade of a gum tree.",
+  "tags": [
+    "aussie"
+  ],
+  "order": 110,
+  "content": {
+    "first": [
+      "Strewth, first go! Dealer, shout the table a sip.",
+      "Spot on, mate. Not a hint in sight.",
+      "That be a ripper of a call, first time.",
+      "The dealer just copped it on the chin.",
+      "Fair dinkum, nailed it in one!",
+      "That's a beauty. Dealer, drink up.",
+      "No worries, no hints, no mercy.",
+      "The guesser's got the nous. The dealer's got a drink."
+    ],
+    "second": [
+      "Took a couple of goes, but she's right.",
+      "A bit of help and a bit of luck. Good on ya.",
+      "Not the prettiest, but it counts, mate.",
+      "The dealer's streak is a goner.",
+      "Second time lucky. The dealer's not chuffed.",
+      "Got there in the end. No dramas.",
+      "A hint and a hunch. Sweet as.",
+      "Off the hook, mate. Nicely done."
+    ],
+    "close": [
+      "Close enough for a barbie, not for the points.",
+      "Nearly had her, mate. The dealer's chuffed.",
+      "A bee's whisker off. That is all it was, mate.",
+      "So near and yet so far. Small sip, small laugh.",
+      "A whisker out, and the dealer's on the board.",
+      "Not quite, mate. Better luck next card.",
+      "That's a shame. Drink your sip.",
+      "Close, but no cigar. Or no snag."
+    ],
+    "wide": [
+      "Crikey, that was a mile off, mate.",
+      "You've gone and got lost in the scrub.",
+      "That guess was away with the fairies.",
+      "Drink the gap, mate. The board was right there.",
+      "Wide as the Nullarbor, that one.",
+      "A big miss, and the dealer's laughing.",
+      "That went down like a lead balloon.",
+      "Strewth. Count the board next time, mate."
+    ],
+    "pass": [
+      "Three in a row, dealer! Time to shout the next lot.",
+      "Good run, mate. Now hand over the deck.",
+      "Three beaten. Let someone else have a crack.",
+      "A ripper streak. Pass the cards on, will ya?",
+      "Three down. The deal moves on, no worries.",
+      "The dealer's had a good innings. Time to swap.",
+      "Three out of three. Sweet as, pass them along.",
+      "A top run, mate. New dealer's up."
+    ]
+  }
+}

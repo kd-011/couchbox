@@ -1,0 +1,175 @@
+{
+  "id": "zoo-gossip",
+  "title": "Zoo Gossip",
+  "emoji": "🦜",
+  "blurb": "What the animals are really saying.",
+  "tags": [
+    "animals",
+    "nature"
+  ],
+  "order": 130,
+  "content": {
+    "prompts": [
+      {
+        "id": "zg01",
+        "text": "What the penguin says to the new arrival"
+      },
+      {
+        "id": "zg02",
+        "text": "A terrible name for a lion"
+      },
+      {
+        "id": "zg03",
+        "text": "The worst thing to say to a parrot"
+      },
+      {
+        "id": "zg04",
+        "text": "What the giraffe thinks when it sees you"
+      },
+      {
+        "id": "zg05",
+        "text": "A rejected animal for the Olympics"
+      },
+      {
+        "id": "zg06",
+        "text": "What the sloth says about Monday"
+      },
+      {
+        "id": "zg07",
+        "text": "The worst pet for a first apartment"
+      },
+      {
+        "id": "zg08",
+        "text": "A bad slogan for a petting zoo"
+      },
+      {
+        "id": "zg09",
+        "text": "What the monkey throws and why"
+      },
+      {
+        "id": "zg10",
+        "text": "The worst place to hide a snake"
+      },
+      {
+        "id": "zg11",
+        "text": "A terrible name for a cat who hates everyone"
+      },
+      {
+        "id": "zg12",
+        "text": "What the elephant never forgets"
+      },
+      {
+        "id": "zg13",
+        "text": "The worst thing to bring to the aquarium"
+      },
+      {
+        "id": "zg14",
+        "text": "A rejected breed of dog"
+      },
+      {
+        "id": "zg15",
+        "text": "What the seagull does to your chips"
+      },
+      {
+        "id": "zg16",
+        "text": "The worst thing a zookeeper can say at the start of a shift"
+      },
+      {
+        "id": "zg17",
+        "text": "A terrible name for a pet hedgehog"
+      },
+      {
+        "id": "zg18",
+        "text": "What the goat is really screaming about"
+      },
+      {
+        "id": "zg19",
+        "text": "The worst job for an octopus"
+      },
+      {
+        "id": "zg20",
+        "text": "A bad idea for a pet shop name"
+      },
+      {
+        "id": "zg21",
+        "text": "What the owl thinks it knows"
+      },
+      {
+        "id": "zg22",
+        "text": "The worst thing to hear from the vet"
+      },
+      {
+        "id": "zg23",
+        "text": "A terrible new pet trend"
+      },
+      {
+        "id": "zg24",
+        "text": "What the horse said to the farmer"
+      },
+      {
+        "id": "zg25",
+        "text": "The worst animal to have as a flatmate"
+      },
+      {
+        "id": "zg26",
+        "text": "A bad name for a chicken"
+      },
+      {
+        "id": "zg27",
+        "text": "What the crow tells the others"
+      },
+      {
+        "id": "zg28",
+        "text": "The worst thing to hear at the farm"
+      },
+      {
+        "id": "zg29",
+        "text": "A rejected nursery rhyme about a duck"
+      },
+      {
+        "id": "zg30",
+        "text": "What the bear thinks of camping"
+      },
+      {
+        "id": "zg31",
+        "text": "The worst thing to feed a seagull"
+      },
+      {
+        "id": "zg32",
+        "text": "A terrible name for a baby panda"
+      },
+      {
+        "id": "zg33",
+        "text": "The worst talent for a dancing bear"
+      },
+      {
+        "id": "zg34",
+        "text": "What the cow sees from the paddock"
+      },
+      {
+        "id": "zg35",
+        "text": "A bad name for a pet rock"
+      },
+      {
+        "id": "zg36",
+        "text": "What the pig says at the bacon factory"
+      },
+      {
+        "id": "zg37",
+        "text": "The worst thing a spider can say in your bedroom"
+      },
+      {
+        "id": "zg38",
+        "text": "A rejected tagline for a pet food brand"
+      },
+      {
+        "id": "zg39",
+        "text": "What the fish says when you tap the glass"
+      },
+      {
+        "id": "zg40",
+        "text": "The worst thing to put in a bird's cage"
+      }
+    ]
+  }
+}

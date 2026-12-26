@@ -1,0 +1,111 @@
+/* Mashup: a billboard is a plate in the game's colour with ink type; the
+   rest is the kit. Phone sizes first, TV sizes under .tv-surface in vw. */
+
+.mu-stage { width: 100%; gap: 14px; }
+.mu-stage > .q { margin: 0; }
+
+/* the billboard */
+.mu-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 18px 18px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: left;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35), 0 22px 40px -24px var(--accent);
+  animation: mu-up 0.5s var(--spring) both;
+}
+.mu-kind { font: 750 12px var(--body); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+.mu-thing { font: 800 32px/0.98 var(--display); font-stretch: 80%; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.mu-line { margin: 0; font: 650 17px/1.25 var(--body); overflow-wrap: anywhere; }
+.mu-board.champ .mu-thing { font-size: 40px; }
+@keyframes mu-up { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+
+.mu-vs { color: var(--dim); font: 800 14px var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* the two sides of a duel are one tap each */
+.mu-slab { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; border-radius: 22px; transition: transform 0.25s var(--spring), opacity 0.25s; }
+button.mu-slab:active { transform: scale(0.98); }
+.mu-slab.on { transform: scale(1.02); }
+.mu-slab.on .mu-board { box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35), 0 0 0 4px var(--text), 0 22px 40px -20px var(--accent); }
+.mu-slab.off, .mu-slab.mine { opacity: 0.6; }
+.mu-yours { position: absolute; top: 12px; right: 14px; padding: 2px 10px; border-radius: 999px; background: var(--accent-ink); color: var(--accent); font: 800 13px var(--display); }
+.mu-ring { display: flex; align-items: stretch; justify-content: center; gap: 14px; width: 100%; }
+.mu-ring .mu-slab { flex: 1; }
+
+.mu-pips { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; color: var(--dim); font: 700 14px var(--body); font-variant-numeric: tabular-nums; }
+.mu-pips i { width: 12px; height: 12px; border-radius: 99px; background: var(--surface-3); transition: background 0.25s, transform 0.25s var(--spring); }
+.mu-pips i.in { background: var(--accent); transform: scale(1.15); }
+.mu-pips span { margin-left: 6px; }
+
+/* writing and building */
+.mu-write, .mu-build { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 480px; text-align: left; }
+.mu-field { display: flex; flex-direction: column; gap: 6px; }
+.mu-field span { color: var(--dim); font: 650 14px/1.25 var(--body); }
+.mu-mine { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 480px; }
+.mu-mine li { padding: 6px 12px; border-radius: 14px; background: var(--surface); font: 650 15px var(--body); }
+.mu-opts { display: flex; flex-direction: column; gap: 8px; }
+.mu-opt { position: relative; display: block; }
+.mu-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.mu-opt span { display: block; min-height: 52px; padding: 14px 16px; border-radius: 18px; background: var(--surface); box-shadow: var(--press); font: 650 16px/1.25 var(--body); transition: transform 0.2s var(--spring), background 0.2s, color 0.2s; }
+.mu-opt input:active + span { transform: scale(0.98); }
+.mu-opt input:checked + span { background: var(--accent); color: var(--accent-ink); font-weight: 750; }
+.mu-opt input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* result and crown */
+.mu-result .mu-res { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 480px; transition: opacity 0.3s; }
+.mu-res.lose { opacity: 0.55; }
+.mu-res.lose .mu-board { background: var(--surface-2); color: var(--text); box-shadow: none; padding: 10px 16px 12px; gap: 4px; }
+.mu-res.lose .mu-thing { font-size: 22px; }
+.mu-res.lose .mu-line { font-size: 15px; }
+.mu-res.lose .mu-kind { display: none; }
+.mu-tally { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; }
+.mu-crowned { padding: 2px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 800 14px var(--display); }
+.mu-voters { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--dim); font: 700 14px var(--body); }
+.mu-voters b { margin-left: 4px; }
+.mu-credits { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.mu-credit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 480px; }
+.mu-credit li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 18px; background: var(--surface); min-width: 0; }
+.mu-credit small { color: var(--dim); font: 700 13px var(--body); }
+.mu-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.mu-who b { font: 750 15px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-delta { display: flex; gap: 6px; }
+
+/* the bracket, TV only */
+.mu-tree { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; justify-content: center; gap: 1.4vw; width: 100%; }
+.mu-col > ul { list-style: none; margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-around; gap: 0.6vw; }
+.mu-slot { display: flex; flex-direction: column; gap: 2px; width: 15vw; padding: 0.6vw 0.9vw; border-radius: 1vw; background: var(--surface); font: 650 1.25vw/1.25 var(--body); }
+.mu-slot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); }
+.mu-slot .won { color: var(--text); font-weight: 800; }
+.mu-slot .out { color: var(--faint); text-decoration: line-through; }
+.mu-slot.live { background: color-mix(in oklab, var(--accent) 30%, var(--surface)); }
+.mu-bye { background: var(--surface-2); }
+
+/* TV */
+.tv-surface .mu-stage { gap: 1.2vw; }
+.tv-surface .mu-board { padding: 1.6vw 2vw; border-radius: 1.8vw; gap: 0.7vw; }
+.tv-surface .mu-kind { font-size: 1.1vw; }
+.tv-surface .mu-thing { font-size: 3.4vw; }
+.tv-surface .mu-line { font-size: 1.8vw; }
+.tv-surface .mu-board.champ .mu-thing { font-size: 4.6vw; }
+.tv-surface .mu-board.champ .mu-line { font-size: 2.2vw; }
+.tv-surface .mu-vs { font-size: 1.6vw; align-self: center; }
+.tv-surface .mu-ring { gap: 1.6vw; max-width: 80vw; }
+.tv-surface .mu-result .mu-res { max-width: 44vw; }
+.tv-surface .mu-credit { max-width: 52vw; gap: 0.8vw; }
+.tv-surface .mu-credit li { padding: 0.8vw; border-radius: 1.4vw; }
+.tv-surface .mu-credit small { font-size: 1.1vw; }
+.tv-surface .mu-who b { font-size: 1.5vw; }
+.tv-surface .mu-pips { font-size: 1.2vw; }
+.tv-surface .mu-pips i { width: 1vw; height: 1vw; }
+.tv-surface .mu-crowned, .tv-surface .mu-voters { font-size: 1.2vw; }
+
+/* the shared one-phone screen stacks the duel */
+.mu-duel .mu-ring { flex-direction: column; align-items: center; }
+.tv-surface .mu-duel .mu-ring { flex-direction: row; }
+.tv-surface .mu-result { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; justify-items: center; column-gap: 1.6vw; }
+.tv-surface .mu-result > :not(.mu-res):not(.mu-vs) { grid-column: 1 / -1; }

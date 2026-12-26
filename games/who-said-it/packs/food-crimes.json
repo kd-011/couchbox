@@ -1,0 +1,183 @@
+{
+  "id": "food-crimes",
+  "title": "Food Crimes",
+  "emoji": "🍕",
+  "blurb": "Guilty pleasures, kitchen disasters and the meals you would defend to the death.",
+  "tags": [
+    "food",
+    "silly"
+  ],
+  "order": 40,
+  "content": {
+    "prompts": [
+      {
+        "text": "The meal I could eat every week for the rest of my life is...",
+        "spicy": false
+      },
+      {
+        "text": "The food crime I commit that I am not sorry about is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I have ever cooked is...",
+        "spicy": false
+      },
+      {
+        "text": "The snack I eat when nobody is looking is...",
+        "spicy": false
+      },
+      {
+        "text": "The topping that should never be on a pizza is...",
+        "spicy": false
+      },
+      {
+        "text": "The restaurant I would take a stranger to first is...",
+        "spicy": false
+      },
+      {
+        "text": "The food I pretend to like but secretly hate is...",
+        "spicy": false
+      },
+      {
+        "text": "My go-to dinner when I cannot be bothered is...",
+        "spicy": false
+      },
+      {
+        "text": "The weirdest food combination I enjoy is...",
+        "spicy": false
+      },
+      {
+        "text": "The kitchen disaster I will never forget involved...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always order when I eat out is...",
+        "spicy": false
+      },
+      {
+        "text": "The fast food order I get that is a little embarrassing is...",
+        "spicy": false
+      },
+      {
+        "text": "The food I have eaten that I should not have trusted is...",
+        "spicy": false
+      },
+      {
+        "text": "The breakfast I would pick over any other meal is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I put sauce on that I should not is...",
+        "spicy": false
+      },
+      {
+        "text": "The last thing I ate straight from the fridge was...",
+        "spicy": false
+      },
+      {
+        "text": "The dish I make that I think is better than anyone else's is...",
+        "spicy": false
+      },
+      {
+        "text": "The drink I order that people always judge is...",
+        "spicy": false
+      },
+      {
+        "text": "The leftover I protect in the fridge is...",
+        "spicy": false
+      },
+      {
+        "text": "The food I have eaten for three days in a row is...",
+        "spicy": false
+      },
+      {
+        "text": "The sandwich I would defend to the death is...",
+        "spicy": false
+      },
+      {
+        "text": "The dessert I cannot say no to is...",
+        "spicy": false
+      },
+      {
+        "text": "The ingredient I put in everything is...",
+        "spicy": false
+      },
+      {
+        "text": "The food I was forced to eat as a kid is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do to a toastie, burger or taco that I should not is...",
+        "spicy": false
+      },
+      {
+        "text": "The cereal I still eat as an adult is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have eaten at midnight that I am proud of is...",
+        "spicy": false
+      },
+      {
+        "text": "The food I would hate to be stuck with on a desert island is...",
+        "spicy": false
+      },
+      {
+        "text": "The vegetable I refuse to touch is...",
+        "spicy": false
+      },
+      {
+        "text": "The one dish I am convinced I cook perfectly is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I order on a night out that I regret every time is...",
+        "spicy": false
+      },
+      {
+        "text": "The chip, snack or lolly I always fight for the last of is...",
+        "spicy": false
+      },
+      {
+        "text": "The takeaway I get when I am feeling sorry for myself is...",
+        "spicy": false
+      },
+      {
+        "text": "The way I eat chips or fries that other people find weird is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have burnt that set off the smoke alarm is...",
+        "spicy": false
+      },
+      {
+        "text": "The most I have ever spent on a single meal is for...",
+        "spicy": false
+      },
+      {
+        "text": "The most I have ever eaten after a big night out is...",
+        "spicy": true
+      },
+      {
+        "text": "The worst thing I have cooked to impress a date is...",
+        "spicy": true
+      },
+      {
+        "text": "The weirdest thing I have eaten on a dare is...",
+        "spicy": true
+      },
+      {
+        "text": "The drunk order I will never live down is...",
+        "spicy": true
+      },
+      {
+        "text": "The meal I have cried over at a restaurant is...",
+        "spicy": true
+      },
+      {
+        "text": "The strangest thing I have eaten off the floor is...",
+        "spicy": true
+      }
+    ]
+  }
+}

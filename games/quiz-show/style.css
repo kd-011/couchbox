@@ -64,7 +64,7 @@
 .qs-opt.pick.on, .qs-opt.on { background: var(--oc); color: var(--oi); transform: translateY(-2px) scale(1.02); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 0 0 3px var(--text), 0 16px 30px -16px var(--oc); }
 .qs-opt > .i { margin-left: auto; flex: none; }
 .qs-shape { flex: none; width: 26px; height: 26px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.2)); }
-.qs-opt-text { min-width: 0; overflow-wrap: anywhere; }
+.qs-opt-text { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .qs-opts.chosen .qs-opt:not(.on) { opacity: 0.4; filter: saturate(0.6); }
 .qs-opts.revealed .qs-opt.dim { opacity: 0.28; filter: grayscale(0.7); }
 .qs-opts.revealed .qs-opt.right { animation: qs-right 0.6s var(--spring) both; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 0 0 3px var(--text), 0 18px 40px -14px var(--oc); }
@@ -99,6 +99,8 @@
 
 /* reveal */
 .qs-reveal { gap: 12px; }
+.qs-reveal-body { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding: 4px 0; }
+.qs-countin { justify-content: center; }
 .qs-mine { font: 800 clamp(30px, 10vw, 44px)/1 var(--display); font-stretch: 80%; letter-spacing: -0.02em; animation: qs-slam 0.5s var(--spring) both; }
 .qs-mine b { color: var(--good); }
 .qs-mine.hit { color: var(--text); }
@@ -143,11 +145,11 @@
 /* the TV */
 .tv-surface .qs-stage { gap: 1.6vw; }
 .tv-surface .qs-stage .q { font-size: 3.4vw; max-width: 60vw; }
-.tv-surface .qs-kicker { font-size: 1.1vw; padding: 0.5vw 1.2vw; }
+.tv-surface .qs-kicker { font-size: 1.2vw; padding: 0.5vw 1.2vw; }
 .tv-surface .qs-board-title { font-size: 3.2vw; }
 .tv-surface .qs-board { width: 66vw; gap: 0.8vw; padding: 1vw; border-radius: 2vw; }
 .tv-surface .qs-tile { min-height: 9vw; border-radius: 1.2vw; gap: 0.5vw; }
-.tv-surface .qs-tile-type { font-size: 0.85vw; }
+.tv-surface .qs-tile-type { font-size: 1.2vw; }
 .tv-surface .qs-tile-cat { font-size: 1.9vw; }
 .tv-surface .qs-tile.used .qs-tile-cat { font-size: 1.3vw; }
 .tv-surface .qs-left { font-size: 1.2vw; }
@@ -168,7 +170,7 @@
 .tv-surface .qs-standings .scores .pts, .tv-surface .qs-final .scores .pts { font-size: 2vw; }
 .tv-surface .qs-headline { font-size: 6.4vw; }
 .tv-surface .qs-final-pts { font-size: 1.6vw; }
-.tv-surface .qs-don { font-size: 0.9vw; }
+.tv-surface .qs-don { font-size: 1.2vw; }
 .tv-surface .qs-don-who { font-size: 1.3vw; }
 .tv-surface .qs-streak { font-size: 1vw; }
 
@@ -176,3 +178,6 @@
   .qs-buzz { animation: none; }
 }
 .tv-surface .qs-final .winner-avs .av { --s: 8vw !important; }
+
+/* the shared reveal's cover scales up as it lifts: clip it so a phone never wobbles sideways */
+.qs-reveal .mt-reveal { overflow-x: clip; width: calc(100% + 28px); margin-inline: -14px; padding-inline: 14px; }

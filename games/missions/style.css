@@ -1,0 +1,189 @@
+/* Missions: a mission track across the top, a lit table below. The crew side
+   is green, the saboteur side is red, the game colour does the rest. */
+
+.mi-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; text-align: center; }
+.mi-stage > .q { margin: 0; }
+
+/* the mission track */
+.mi-track { display: grid; justify-items: center; gap: 10px; width: 100%; }
+.mi-discs { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 10px; }
+.mi-disc { display: grid; justify-items: center; gap: 4px; min-width: 54px; }
+.mi-disc b {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--surface-2); color: var(--dim); font: 800 24px/1 var(--display); font-stretch: 82%;
+  font-variant-numeric: tabular-nums; box-shadow: var(--press);
+  transition: transform 0.3s var(--spring), background 0.3s, color 0.3s;
+}
+.mi-disc span { min-height: 15px; color: var(--dim); font-size: 13px; font-weight: 700; }
+.mi-disc.cur b { background: var(--accent); color: var(--accent-ink); transform: scale(1.12); }
+.mi-disc.success b { background: var(--good); color: #06210f; }
+.mi-disc.fail b { background: var(--bad); color: #2b0606; }
+.mi-rej { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--dim); font-size: 14px; font-weight: 700; }
+.mi-pips { display: inline-flex; gap: 5px; }
+.mi-pips i { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-3); }
+.mi-pips i.on { background: var(--bad); animation: pop-in 0.4s var(--spring) both; }
+
+/* your role, small */
+.mi-chip { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 14px 6px 12px; border-radius: 999px; background: var(--surface); color: var(--dim); font-size: 14px; }
+.mi-chip b { font: 800 15px var(--display); font-stretch: 86%; letter-spacing: 0.04em; text-transform: uppercase; color: var(--good); }
+.mi-chip.bad b { color: var(--bad); }
+.mi-chip.scout b { color: var(--accent); }
+.mi-known { display: inline-flex; gap: 4px; }
+
+/* the role card */
+.mi-role {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 24px; border-radius: 28px;
+  background: var(--surface-2); width: min(100%, 360px);
+  box-shadow: 0 24px 44px -24px rgba(0, 0, 0, 0.9);
+  animation: mi-card 0.6s var(--ease) both;
+}
+@keyframes mi-card { from { opacity: 0; transform: perspective(900px) rotateY(80deg); } }
+.mi-role-tag { color: var(--dim); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mi-role-name { font: 800 clamp(40px, 13vw, 54px)/1 var(--display); font-stretch: 78%; letter-spacing: -0.02em; text-transform: uppercase; color: var(--good); }
+.mi-role-line { color: var(--dim); font-size: 15px; max-width: 28ch; }
+.mi-role.bad { background: #3a0f1c; }
+.mi-role.bad .mi-role-name { color: #ff6a6a; }
+.mi-role.scout .mi-role-name { color: var(--accent); }
+.mi-role-known { display: grid; gap: 8px; width: 100%; margin-top: 8px; color: var(--dim); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.mi-role-known ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mi-role-known li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.28); color: var(--text); text-transform: none; letter-spacing: 0; }
+
+/* the team */
+.mi-slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
+.mi-slots li { display: grid; justify-items: center; gap: 6px; min-width: 64px; font: 700 15px var(--display); }
+.mi-slots li.full { animation: pop-in 0.4s var(--spring) both; }
+.mi-slots li.empty i { display: block; width: 52px; height: 52px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--surface-3); }
+.mi-slots li.full.done .av { box-shadow: 0 0 0 3px var(--good); }
+.mi-slots li.full.done span::after { content: ' \2713'; color: var(--good); }
+.pick-grid + .btn { margin-top: 4px; }
+
+/* approve / reject, pass / fail */
+.mi-calls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 480px; }
+.mi-call {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 132px;
+  padding: 16px 10px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--press);
+  color: var(--text); font: 800 26px/1 var(--display); font-stretch: 84%; letter-spacing: -0.02em;
+  transition: transform 0.25s var(--spring), background 0.25s, color 0.25s, opacity 0.25s, box-shadow 0.25s;
+}
+.mi-call:active { transform: scale(0.96); }
+.mi-call.approve, .mi-call.success { color: var(--good); }
+.mi-call.reject, .mi-call.fail { color: var(--bad); }
+.mi-call.on.approve, .mi-call.on.success { background: var(--good); color: #06210f; transform: scale(1.02); }
+.mi-call.on.reject, .mi-call.on.fail { background: var(--bad); color: #2b0606; transform: scale(1.02); }
+.mi-calls.picked .mi-call:not(.on) { opacity: 0.45; transform: scale(0.97); }
+
+/* picking a team: compact, so Send team stays on screen */
+.mi-picks { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.mi-picks .pick { min-height: 84px; gap: 6px; padding: 10px 6px; font-size: 16px; }
+.mi-stage { gap: 14px; }
+
+/* the vote, laid bare */
+.mi-splits { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; width: min(100%, 560px); }
+.mi-split { display: grid; align-content: start; gap: 10px; padding: 14px; border-radius: 22px; background: var(--surface); text-align: left; animation: rise 0.5s var(--ease) 1.2s both; }
+.mi-split h3 { display: flex; justify-content: space-between; align-items: center; margin: 0; font: 800 18px/1 var(--display); font-stretch: 84%; }
+.mi-split.yes h3 { color: var(--good); }
+.mi-split.no h3 { color: var(--bad); }
+.mi-split ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mi-split li { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 15px; }
+.mi-split li.none { color: var(--faint); font-weight: 600; }
+
+.mi-verdict { margin: 0; font: 800 clamp(40px, 12vw, 60px)/0.95 var(--display); font-stretch: 76%; letter-spacing: -0.03em; }
+.mi-verdict.ok { color: var(--good); }
+.mi-verdict.bad { color: var(--bad); }
+.mi-sub { margin: 0 auto; color: var(--dim); font-size: 16px; max-width: 38ch; }
+.mi-winner-teaser { margin: 0; font: 800 24px/1.1 var(--display); font-stretch: 86%; color: var(--amber); animation: pop-in 0.5s var(--spring) 1.4s both; }
+
+/* the mission's cards, shuffled */
+.mi-cards { list-style: none; margin: 18px 0 6px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.mi-card {
+  display: grid; justify-items: center; align-content: center; gap: 4px; width: 84px; height: 112px; border-radius: 18px;
+  background: var(--surface-2); box-shadow: var(--press); font: 800 17px var(--display); font-stretch: 86%;
+  animation: mi-flip 0.55s var(--spring) calc(var(--hold, 900ms) + 0.5s + var(--i) * 0.3s) both;
+}
+.mi-card.success { background: var(--good); color: #06210f; }
+.mi-card.fail { background: var(--bad); color: #2b0606; }
+@keyframes mi-flip { from { opacity: 0; transform: perspective(700px) rotateY(90deg) scale(0.8); } }
+
+/* history: every team, every vote, every result */
+.mi-hist { width: 100%; max-width: 520px; text-align: left; }
+.mi-hist .sec { margin: 8px 0 8px; }
+.mi-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mi-row {
+  display: grid; grid-template-columns: auto auto 1fr; grid-template-areas: "m led out" "team team team" "votes votes votes";
+  align-items: center; gap: 8px 10px; padding: 12px 14px; border-radius: 18px; background: var(--surface);
+}
+.mi-m { grid-area: m; }
+.mi-led { grid-area: led; }
+.mi-out { grid-area: out; }
+.mi-row-team { grid-area: team; }
+.mi-row-votes { grid-area: votes; }
+.mi-m { font: 800 15px var(--display); font-stretch: 84%; }
+.mi-led { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font-size: 13px; }
+.mi-out { justify-self: end; font: 800 14px var(--display); font-stretch: 86%; letter-spacing: 0.02em; color: var(--dim); }
+.mi-row.ok .mi-out { color: var(--good); }
+.mi-row.bad .mi-out { color: var(--bad); }
+.mi-row.live .mi-out { color: var(--accent); }
+.mi-row.rej { opacity: 0.7; }
+.mi-row-team { display: flex; flex-wrap: wrap; gap: 6px; }
+.mi-row-votes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.mi-yes, .mi-no { display: inline-flex; align-items: center; gap: 4px; }
+.mi-yes > .i { color: var(--good); }
+.mi-no > .i { color: var(--bad); }
+
+/* game over */
+.mi-final-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: min(100%, 420px); }
+.mi-final-roles li { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--surface); animation: rise 0.45s var(--ease) both; }
+.mi-final-roles li:nth-child(2) { animation-delay: 0.08s; }
+.mi-final-roles li:nth-child(3) { animation-delay: 0.16s; }
+.mi-final-roles li:nth-child(n + 4) { animation-delay: 0.24s; }
+.mi-final-roles li span:not(.av) { flex: 1; text-align: left; font: 750 17px var(--display); }
+.mi-final-roles li b { color: var(--dim); font-size: 13px; font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; }
+.mi-final-roles li.bad { background: #3a0f1c; }
+.mi-final-roles li.bad b { color: #ff8a8a; }
+.mi-headline { margin: 0; font: 800 clamp(46px, 14vw, 66px)/0.92 var(--display); font-stretch: 76%; letter-spacing: -0.035em; animation: pop-in 0.6s var(--spring) both; }
+.mi-headline.ok { color: var(--good); }
+
+/* the TV: type on the shared scale, history as a side column that never scrolls */
+.mi-side { width: 40vw; }
+.mi-side .mi-hist { max-width: none; }
+.tv-surface .mi-disc { min-width: 4.4vw; }
+.tv-surface .mi-disc b { width: 4.2vw; height: 4.2vw; font-size: 2vw; }
+.tv-surface .mi-disc span { font-size: 1vw; min-height: 1.3vw; }
+.tv-surface .mi-rej { font-size: 1.2vw; }
+.tv-surface .mi-pips i { width: 1vw; height: 1vw; }
+.tv-surface .mi-slots { gap: 1.2vw 2vw; }
+.tv-surface .mi-slots li { font-size: 1.4vw; min-width: 6vw; }
+.tv-surface .mi-slots li.empty i { width: 4.4vw; height: 4.4vw; }
+.tv-surface .mi-verdict { font-size: 5.4vw; }
+.tv-surface .mi-sub { font-size: 1.5vw; }
+.tv-surface .mi-splits { width: min(46vw, 760px); gap: 1.2vw; }
+.tv-surface .mi-split { padding: 1.2vw; border-radius: 1.6vw; gap: 0.8vw; }
+.tv-surface .mi-split h3 { font-size: 1.8vw; }
+.tv-surface .mi-split li { font-size: 1.4vw; gap: 0.8vw; }
+.tv-surface .mi-card { width: 7vw; height: 9.5vw; border-radius: 1.4vw; font-size: 1.5vw; }
+.tv-surface .mi-cards { gap: 1.2vw; margin: 1.6vw 0 0.6vw; }
+.tv-surface .mi-winner-teaser { font-size: 2.2vw; }
+.tv-surface .mi-hist .sec { font-size: 1.2vw; margin: 0 0 0.4vw; }
+/* One line per proposal. The row height shrinks with the count (--n) so 25
+   proposals still fit the 900px screen, and faces shrink with the widest row
+   (--seats) so a 10-player row fits the 40vw column: nothing is dropped or
+   clipped. About 19vw of each row is padding, gaps, labels and icons. */
+.tv-surface .mi-rows { --rh: clamp(1.5vw, calc(66vh / var(--n)), 3vw); gap: 0.25vw; }
+.tv-surface .mi-row {
+  grid-template-columns: auto auto auto 1fr auto; grid-template-areas: "m led team votes out";
+  min-height: var(--rh); padding: 0.15vw 0.8vw; border-radius: 0.8vw; gap: 0 0.7vw;
+  font-size: calc(var(--rh) * 0.42);
+}
+.tv-surface .mi-w, .tv-surface .mi-led small { display: none; }
+.tv-surface .mi-m { font-size: min(calc(var(--rh) * 0.46), 1.2vw); min-width: 2.6vw; }
+.tv-surface .mi-m::before { content: 'M'; }
+.tv-surface .mi-out { font-size: min(calc(var(--rh) * 0.42), 1.1vw); white-space: nowrap; }
+.tv-surface .mi-row-team, .tv-surface .mi-row-votes { gap: 0.15vw; min-width: 0; }
+.tv-surface .mi-row-team { flex-wrap: nowrap; }
+.tv-surface .mi-row-votes { gap: 0.15vw 0.5vw; }
+.tv-surface .mi-hist .av { --s: min(calc(var(--rh) * 0.66), calc(21vw / var(--seats, 16))) !important; flex: none; }
+.tv-surface .mi-hist .i { width: min(calc(var(--rh) * 0.4), 1vw); height: min(calc(var(--rh) * 0.4), 1vw); flex: none; }
+.tv-surface .mi-final-roles { max-width: 40vw; }
+.tv-surface .mi-final-roles li span:not(.av) { font-size: 1.4vw; }
+.tv-surface .mi-final-roles li b { font-size: 1.1vw; }
+.tv-surface .mi-headline { font-size: 6vw; }

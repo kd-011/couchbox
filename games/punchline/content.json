@@ -1,0 +1,272 @@
+{
+  "prompts": [
+    {
+      "id": "b01",
+      "text": "The worst thing to say to a police officer who pulls you over"
+    },
+    {
+      "id": "b02",
+      "text": "A terrible name for a dog"
+    },
+    {
+      "id": "b03",
+      "text": "What your phone is really thinking when you scroll at 3am"
+    },
+    {
+      "id": "b04",
+      "text": "The worst possible flavour of ice cream"
+    },
+    {
+      "id": "b05",
+      "text": "A rejected Olympic sport"
+    },
+    {
+      "id": "b06",
+      "text": "Something you should never say at a funeral"
+    },
+    {
+      "id": "b07",
+      "text": "The title of your autobiography"
+    },
+    {
+      "id": "b08",
+      "text": "A bad slogan for a funeral home"
+    },
+    {
+      "id": "b09",
+      "text": "The worst thing to find in your sandwich"
+    },
+    {
+      "id": "b10",
+      "text": "What the pigeons are plotting"
+    },
+    {
+      "id": "b11",
+      "text": "A terrible thing to yell in a library"
+    },
+    {
+      "id": "b12",
+      "text": "The worst superpower to have in a crowded lift"
+    },
+    {
+      "id": "b13",
+      "text": "A name for a very slow racehorse"
+    },
+    {
+      "id": "b14",
+      "text": "What grandma is actually thinking at Christmas lunch"
+    },
+    {
+      "id": "b15",
+      "text": "The worst first line of a wedding speech"
+    },
+    {
+      "id": "b16",
+      "text": "Something a robot should never learn to do"
+    },
+    {
+      "id": "b17",
+      "text": "A terrible reason to call in sick"
+    },
+    {
+      "id": "b18",
+      "text": "The worst thing to shout during a quiet movie"
+    },
+    {
+      "id": "b19",
+      "text": "An unlikely sequel nobody asked for"
+    },
+    {
+      "id": "b20",
+      "text": "The worst advice a fortune cookie could give"
+    },
+    {
+      "id": "b21",
+      "text": "A bad name for a boat"
+    },
+    {
+      "id": "b22",
+      "text": "What the barista writes on your cup when you are not looking"
+    },
+    {
+      "id": "b23",
+      "text": "The most useless app you could download"
+    },
+    {
+      "id": "b24",
+      "text": "A lie you tell at every job interview"
+    },
+    {
+      "id": "b25",
+      "text": "The worst thing to hear from the pilot mid-flight"
+    },
+    {
+      "id": "b26",
+      "text": "A name for a very grumpy ghost"
+    },
+    {
+      "id": "b27",
+      "text": "What the moon would say if it could talk"
+    },
+    {
+      "id": "b28",
+      "text": "A terrible theme for a kids' birthday party"
+    },
+    {
+      "id": "b29",
+      "text": "Something that sounds fake but is probably true about your town"
+    },
+    {
+      "id": "b30",
+      "text": "A new rule for the group chat"
+    },
+    {
+      "id": "b31",
+      "text": "The worst gift to give on a first anniversary"
+    },
+    {
+      "id": "b32",
+      "text": "What the weather forecaster really means by 'a chance of showers'"
+    },
+    {
+      "id": "b33",
+      "text": "A bad name for a perfume"
+    },
+    {
+      "id": "b34",
+      "text": "The least reassuring thing a doctor can say"
+    },
+    {
+      "id": "b35",
+      "text": "Something to put on a very honest CV"
+    },
+    {
+      "id": "b36",
+      "text": "The worst place to propose"
+    },
+    {
+      "id": "b37",
+      "text": "A surprising item in a bag of trail mix"
+    },
+    {
+      "id": "b38",
+      "text": "What your cat does when you leave the house"
+    },
+    {
+      "id": "b39",
+      "text": "A terrible tagline for a hospital"
+    },
+    {
+      "id": "b40",
+      "text": "The most suspicious thing to say while holding a shovel"
+    },
+    {
+      "id": "b41",
+      "text": "A name for a band made up of accountants"
+    },
+    {
+      "id": "b42",
+      "text": "What the sat nav says right before it gives up"
+    },
+    {
+      "id": "b43",
+      "text": "The worst mascot for a bank"
+    },
+    {
+      "id": "b44",
+      "text": "A rejected flavour of potato chip"
+    },
+    {
+      "id": "b45",
+      "text": "Something not to Google at work"
+    },
+    {
+      "id": "b46",
+      "text": "The worst thing to say when meeting the in-laws"
+    },
+    {
+      "id": "b47",
+      "text": "A bad name for a pet goldfish"
+    },
+    {
+      "id": "b48",
+      "text": "What the squirrel said to the dog"
+    },
+    {
+      "id": "b49",
+      "text": "A very disappointing superhero catchphrase"
+    },
+    {
+      "id": "b50",
+      "text": "The worst thing to whisper during a first kiss",
+      "spicy": true
+    },
+    {
+      "id": "b51",
+      "text": "Something you do when you are home alone and think nobody will ever know",
+      "spicy": true
+    },
+    {
+      "id": "b52",
+      "text": "A terrible pickup line for a funeral",
+      "spicy": true
+    },
+    {
+      "id": "b53",
+      "text": "The most embarrassing thing to be caught doing by your boss",
+      "spicy": true
+    },
+    {
+      "id": "b54",
+      "text": "A bad name for an adult shop",
+      "spicy": true
+    },
+    {
+      "id": "b55",
+      "text": "The worst thing to hear a stranger moan in the next hotel room",
+      "spicy": true
+    },
+    {
+      "id": "b56",
+      "text": "What you would say if your phone auto-sent your search history to your mum",
+      "spicy": true
+    },
+    {
+      "id": "b57",
+      "text": "The most awkward thing to say after a one night stand",
+      "spicy": true
+    },
+    {
+      "id": "b58",
+      "text": "A rejected title for a dating app",
+      "spicy": true
+    },
+    {
+      "id": "b59",
+      "text": "What the group chat knows about you that your family does not",
+      "spicy": true
+    },
+    {
+      "id": "b60",
+      "text": "The worst thing to find in a partner's bedside drawer",
+      "spicy": true
+    },
+    {
+      "id": "b61",
+      "text": "Something that sounds rude but is actually a cheese",
+      "spicy": true
+    }
+  ],
+  "standIns": [
+    "I plead the fifth.",
+    "No comment.",
+    "Redacted.",
+    "My lawyer says no.",
+    "Ask me again later.",
+    "Left blank, on purpose.",
+    "Honestly, no idea.",
+    "Still thinking about it.",
+    "This answer is on hold.",
+    "Skipped. Judge me."
+  ]
+}

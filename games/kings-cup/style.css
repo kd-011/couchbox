@@ -1,0 +1,109 @@
+/* Kings Cup: one playing card as the hero, a rail for what stays pinned.
+   Game colour from --accent. */
+
+.kc-stage { gap: 18px; }
+.kc-body { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.kc-prompt { max-width: 20ch; font-stretch: 80%; line-height: 1.04; letter-spacing: -0.02em; animation: kc-in 0.45s var(--spring) both; }
+.kc-subject { font-size: clamp(34px, 11vw, 52px) !important; font-stretch: 78%; letter-spacing: -0.03em; animation: kc-in 0.45s var(--spring) both; }
+.kc-action { font-size: clamp(34px, 11vw, 52px) !important; font-stretch: 78%; }
+.kc-mini { color: var(--dim); font: 700 15px var(--display); }
+.kc-headline { font: 800 clamp(34px, 10vw, 52px)/0.98 var(--display); font-stretch: 78%; letter-spacing: -0.03em; max-width: 16ch; animation: kc-in 0.45s var(--spring) both; }
+@keyframes kc-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+
+/* the card */
+.kc-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; width: 100%; max-width: 440px; padding: 16px 20px; border-radius: 22px; background: #fff4dd; color: #1b1626; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.35); text-align: left; }
+.kc-card.red { --ink: #d6334a; }
+.kc-rank { display: flex; flex-direction: column; align-items: center; min-width: 54px; color: var(--ink, #1b1626); font: 800 52px/0.9 var(--display); font-stretch: 78%; }
+.kc-rank i { font-style: normal; font-size: 34px; line-height: 1; }
+.kc-face h2 { font: 800 26px/1 var(--display); font-stretch: 80%; letter-spacing: -0.02em; margin-bottom: 4px; }
+.kc-face p { color: #4b4358; font-size: 15px; font-weight: 600; line-height: 1.3; }
+
+.kc-pile { position: relative; width: 150px; height: 210px; margin: 8px 0; }
+.kc-pile span { position: absolute; inset: 0; border-radius: 18px; background: var(--accent); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); }
+.kc-pile span:nth-child(1) { transform: translate(-8px, 8px) rotate(-4deg); filter: brightness(0.7); }
+.kc-pile span:nth-child(2) { transform: translate(4px, 4px) rotate(2deg); filter: brightness(0.85); }
+.kc-pile b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font: 800 64px var(--display); font-stretch: 78%; }
+.kc-draw { max-width: 440px; }
+
+/* the rail */
+.kc-rail { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 10px; }
+.kc-kings { display: flex; justify-content: center; gap: 8px; color: var(--faint); }
+.kc-kings span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.4s var(--spring); }
+.kc-kings span.on { background: var(--accent); color: var(--accent-ink); transform: scale(1.08); }
+.kc-kings.hot span:nth-child(4) { animation: kc-hot 1s ease-in-out infinite; }
+@keyframes kc-hot { 50% { transform: scale(1.18); } }
+.kc-rules { display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0; }
+.kc-rule { padding: 10px 14px; border-radius: 16px; background: var(--surface); text-align: left; font-weight: 700; animation: kc-in 0.4s var(--spring) both; }
+.kc-rule.master { background: var(--surface-2); }
+.kc-rule-head { display: flex; align-items: center; gap: 10px; }
+.kc-catch summary { margin-top: 8px; color: var(--accent); font: 700 13px var(--display); cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.kc-catch-grid { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 6px; }
+.kc-mates { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kc-mate { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--dim); }
+
+/* controls */
+.kc-chain { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; list-style: none; padding: 0; }
+.kc-chain li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface); color: var(--dim); font-weight: 700; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.kc-chain li.may { background: var(--accent); color: var(--accent-ink); }
+.kc-chain li.done { background: var(--surface-3); color: var(--good); }
+.kc-clock { font-variant-numeric: tabular-nums; }
+
+.kc-pad { width: 100%; max-width: 440px; min-height: 34vh; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 24px; border: 0; border-radius: 30px; font: 800 clamp(34px, 11vw, 52px)/1 var(--display); font-stretch: 78%; letter-spacing: -0.02em; text-align: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.kc-pad.wait { background: var(--surface-3); color: var(--dim); }
+.kc-pad.go { background: var(--good); color: #05210f; animation: kc-go 0.25s var(--spring) both; }
+.kc-pad.bad { background: var(--bad); color: #fff; }
+.kc-pad.done { background: var(--surface-2); color: var(--good); }
+.kc-pad.static { pointer-events: none; }
+button.kc-pad:active { transform: scale(0.97); }
+@keyframes kc-go { from { transform: scale(0.94); } }
+
+.kc-yesno .pick { min-height: 120px; font: 800 22px var(--display); font-stretch: 84%; flex-direction: column; gap: 8px; }
+.kc-yesno .pick:first-child.on { background: var(--accent); color: var(--accent-ink); }
+.kc-yesno .pick:last-child.on { background: var(--text); color: var(--bg); }
+
+.kc-speaker { display: flex; align-items: center; gap: 14px; }
+.kc-speaker strong { font: 800 24px var(--display); font-stretch: 84%; }
+
+.kc-form { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.kc-form input { width: 100%; min-height: 56px; padding: 0 16px; border-radius: 16px; font-size: 20px; }
+
+.kc-cup { width: 120px; height: 120px; display: grid; place-items: center; border-radius: 50%; color: var(--accent-ink); background: linear-gradient(to top, var(--accent) calc(var(--fill, 0.25) * 100%), var(--surface-2) 0); transition: background 0.6s var(--ease); }
+.kc-cup.full { --fill: 1; width: 150px; height: 150px; animation: kc-overflow 1.2s var(--spring) both; }
+@keyframes kc-overflow { 0% { transform: scale(0.7); } 60% { transform: scale(1.12); box-shadow: 0 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent); } 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
+.kc-finale { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 12px 0; }
+.kc-final { gap: 18px; }
+.kc-fl, .kc-fr { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+
+.kc-votes, .kc-order { display: flex; flex-direction: column; gap: 6px; list-style: none; padding: 0; color: var(--dim); font-weight: 700; }
+.kc-votes li, .kc-order li { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.kc-votes .hit { color: var(--accent); }
+.kc-result .scores { width: 100%; max-width: 440px; }
+
+/* the TV */
+.tv-surface .kc-card { max-width: 46vw; padding: 2vw 2.6vw; gap: 2.4vw; border-radius: 2vw; }
+.tv-surface .kc-rank { font-size: 7vw; min-width: 7vw; }
+.tv-surface .kc-rank i { font-size: 4.4vw; }
+.tv-surface .kc-face h2 { font-size: 3.6vw; margin-bottom: 0.6vw; }
+.tv-surface .kc-face p { font-size: 1.7vw; }
+.tv-surface .kc-pile { width: 16vw; height: 22vw; }
+.tv-surface .kc-pile b { font-size: 7vw; }
+.tv-surface .kc-subject, .tv-surface .kc-action { font-size: 6vw !important; }
+.tv-surface .kc-prompt { max-width: 46vw; font-size: 3.6vw !important; }
+.tv-surface .kc-headline { font-size: 5.4vw; max-width: 50vw; }
+.tv-surface .kc-pad { min-height: 30vh; max-width: 46vw; font-size: 5vw; }
+.tv-surface .kc-speaker strong { font-size: 2.2vw; }
+.tv-surface .kc-speaker .av { --s: 6vw !important; }
+.tv-surface .kc-chain li { font-size: 1.5vw; padding: 0.4vw 1.4vw 0.4vw 0.4vw; }
+.tv-surface .kc-kings span { width: 3vw; height: 3vw; }
+.tv-surface .kc-rail { max-width: none; }
+.tv-surface .kc-rule { font-size: 1.4vw; padding: 1vw 1.4vw; }
+.tv-surface .kc-mates { font-size: 1.4vw; }
+.tv-surface .kc-votes, .tv-surface .kc-order { font-size: 1.5vw; }
+.tv-surface .kc-cup { width: 12vw; height: 12vw; }
+.tv-surface .kc-cup.full { width: 15vw; height: 15vw; }
+.tv-surface .kc-mini { font-size: 1.5vw; }
+
+.tv-surface .kc-final { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3vw; max-width: 88vw; }
+.tv-surface .kc-final .scores { max-width: 36vw; }
+.tv-surface .kc-final .scores li { font-size: 1.4vw; padding: 0.6vw 1.2vw; }
+.tv-surface .kc-fl .drinks { max-width: 36vw; }

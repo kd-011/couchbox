@@ -1,0 +1,44 @@
+{
+  "id": "bad-decisions",
+  "title": "Bad Decisions",
+  "emoji": "🍺",
+  "blurb": "Things that seemed like a great idea at the time.",
+  "tags": [
+    "nasty"
+  ],
+  "order": 80,
+  "content": {
+    "categories": [
+      "Things you do after your fourth drink",
+      "Reasons you woke up somewhere strange",
+      "Things you text at two in the morning",
+      "Dares you should not take",
+      "Things you lose on a night out",
+      "Foods you eat when you are drunk",
+      "Things that sound better after a few drinks",
+      "Songs you sing on a bad karaoke night",
+      "Things you tell a stranger at a bar",
+      "Bad ideas at a wedding",
+      "Things you wake up with",
+      "Ways to ruin a party",
+      "Things you promise and never do",
+      "Things you regret buying",
+      "Tattoos you would regret",
+      "Reasons to get kicked out of a bar",
+      "Things you do to impress someone",
+      "Things you do for a bet",
+      "Excuses for a hangover",
+      "Things you do on a stag or hen night",
+      "Ways to end up in a taxi",
+      "Things you say that you wish you could take back",
+      "Things you should not do on a first date",
+      "Drinking games that go wrong",
+      "Things you shout at the telly",
+      "Reasons for a very bad haircut",
+      "Things you do when you are bored at a party",
+      "Things you cannot unsend",
+      "Things you do in a hotel room",
+      "Awful pickup lines"
+    ]
+  }
+}

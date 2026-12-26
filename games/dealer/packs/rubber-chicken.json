@@ -1,0 +1,62 @@
+{
+  "id": "rubber-chicken",
+  "title": "Stand-up Comic",
+  "emoji": "🐔",
+  "blurb": "A tired comedian working the room, one card at a time.",
+  "tags": [
+    "silly"
+  ],
+  "order": 120,
+  "content": {
+    "first": [
+      "First call? What are you, psychic? Dealer, drink.",
+      "Right on the money. I'd say it was luck, but I'm polite.",
+      "No hint needed. The dealer's face says it all.",
+      "A clean hit. My ex never got anything that right.",
+      "That's a lot of confidence. And it paid off.",
+      "Dealer's drinking, and honestly, so am I.",
+      "One call. Done. Some of us have to work for a living.",
+      "Round of applause. Or at least a gentle slap on the back."
+    ],
+    "second": [
+      "Two goes, and now they act like it's talent.",
+      "A hint and a hit. Like a first date, but better.",
+      "It took a minute, but the room is with you.",
+      "The dealer's streak is dead. A moment of silence.",
+      "You got there. So did the bus, eventually.",
+      "Not first time, but we all had to learn.",
+      "A comeback! I love a comeback.",
+      "Second attempt, same smile. Keep it going."
+    ],
+    "close": [
+      "So close! That's me on a dating app.",
+      "A tiny miss. The dealer enjoys it quietly.",
+      "Almost. That's my whole career summed up.",
+      "One rank off. It's the little things.",
+      "So near and yet so wrong. Small sip.",
+      "I've had closer calls with my mother-in-law.",
+      "That was almost a joke. Nearly landed.",
+      "A near miss. The dealer takes the points, politely."
+    ],
+    "wide": [
+      "That guess bombed harder than my last set.",
+      "Not close. Not even in the postcode.",
+      "That was a wild one. Tough crowd, tough board.",
+      "Drink the gap. That was a long way off.",
+      "I would heckle, but I'm too busy laughing.",
+      "That's the guess of a person who didn't count.",
+      "A huge miss. The dealer's buying a lottery ticket.",
+      "Brave. Wrong. Drink."
+    ],
+    "pass": [
+      "Three in a row! The dealer's got a hit special on their hands.",
+      "A perfect streak. Time to give someone else the mic.",
+      "Three beaten. Next dealer, don't bomb it.",
+      "That's the dealer's set done. Thanks, you've been great.",
+      "Three out of three. Pass the deck, I'm exhausted.",
+      "The dealer owns the room. Now share it.",
+      "A flawless run. Now hand over the cards.",
+      "Three down. Let someone else get the laughs."
+    ]
+  }
+}

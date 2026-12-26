@@ -1,0 +1,150 @@
+{
+  "id": "classic",
+  "title": "The Classic Set",
+  "emoji": "👑",
+  "blurb": "The traditional layout: waterfall on the ace, a Question Master on the queen, the cup on the kings.",
+  "tags": [
+    "classic"
+  ],
+  "order": 1,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Waterfall",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "race",
+        "title": "Floor",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch the floor"
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "race",
+        "title": "Heaven",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Hands in the air"
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Types of pasta",
+      "Things in a bathroom",
+      "Famous duos",
+      "Board game pieces",
+      "Kinds of cheese",
+      "Things you plug in",
+      "Things with wheels",
+      "Breakfast cereals",
+      "Items in a toolbox",
+      "Things at a beach",
+      "Card games",
+      "Fruit you can eat whole"
+    ],
+    "rhymes": [
+      "cat",
+      "light",
+      "door",
+      "bear",
+      "train",
+      "moon",
+      "shoe",
+      "ring",
+      "cake",
+      "star",
+      "rain",
+      "boat"
+    ],
+    "points": [
+      "Most likely to cry at an advert",
+      "Most likely to win this game",
+      "Most likely to fall asleep first tonight",
+      "Most likely to text an ex",
+      "Most likely to get lost with a map",
+      "Most likely to adopt six cats",
+      "Most likely to be late to their own party",
+      "Most likely to be famous one day",
+      "Most likely to forget a birthday",
+      "Most likely to talk to a stranger on a plane",
+      "Most likely to cheat at cards",
+      "Most likely to get the next round in"
+    ],
+    "traits": [
+      "I have sung in a car with the windows down",
+      "I have pretended to know a song I did not",
+      "I have walked into a glass door",
+      "I have eaten food off the floor",
+      "I have waved at someone who was not waving at me",
+      "I have fallen asleep in a cinema",
+      "I have forgotten someone's name straight after hearing it",
+      "I have sent a message to the wrong person",
+      "I have laughed at a bad moment",
+      "I have kept a gift I did not like",
+      "I have lied about my age",
+      "I have been locked out of my own home"
+    ]
+  }
+}

@@ -6,6 +6,8 @@
 
 /* writing */
 .sb-submit { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; width: 100%; }
+.sb-stocked { margin: 0; color: var(--dim); font-weight: 650; }
+.sb-stocked b { font: 800 22px var(--display); color: var(--text); margin-right: 4px; }
 .sb-pips { display: flex; gap: 8px; }
 .sb-pips span { width: 34px; height: 10px; border-radius: 999px; background: var(--surface-3); transition: background 0.3s var(--ease); }
 .sb-pips span.on { background: var(--accent); animation: pop-in 0.4s var(--spring) both; }
@@ -55,6 +57,9 @@
 .sb-cleared { color: var(--good); }
 .sb-caught { color: var(--bad); font-size: clamp(32px, 10vw, 46px); }
 .sb-ended { color: var(--dim); font-size: clamp(28px, 9vw, 40px); }
+.sb-cleared-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.sb-countin { justify-content: center; }
+.mt-reveal .sb-cleared { animation: none; }
 @keyframes sb-slam { from { opacity: 0; transform: scale(1.5) rotate(-3deg); } }
 .sb-held { font: 800 26px var(--display); font-stretch: 82%; color: var(--dim); text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 3px; }
 .sb-got-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: 440px; }
@@ -90,4 +95,7 @@
 .tv-surface .sb-bowl::before, .tv-surface .sb-bowl::after { width: 3.6vw; height: 5vw; }
 .tv-surface .sb-bowl::before { left: 4.2vw; }
 .tv-surface .sb-bowl::after { right: 4.6vw; }
-.tv-surface .sb-round .pill { font-size: 1.1vw; padding: 0.35vw 0.9vw; }
+.tv-surface .sb-round .pill { font-size: 1.2vw; padding: 0.35vw 0.9vw; }
+
+/* the shared reveal's cover scales up as it lifts: clip it so a phone never wobbles sideways */
+.sb-recap .mt-reveal { overflow-x: clip; }

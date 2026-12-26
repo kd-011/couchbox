@@ -1,0 +1,197 @@
+{
+  "id": "pub-night",
+  "title": "Pub Night",
+  "emoji": "🍻",
+  "blurb": "Last drinks, bad rounds and the bloke at the bar.",
+  "tags": [
+    "pub",
+    "drinking"
+  ],
+  "order": 100,
+  "content": {
+    "prompts": [
+      {
+        "id": "pb01",
+        "text": "A terrible name for a pub"
+      },
+      {
+        "id": "pb02",
+        "text": "The worst thing to say when it is your round"
+      },
+      {
+        "id": "pb03",
+        "text": "What the bartender really thinks when you say 'surprise me'"
+      },
+      {
+        "id": "pb04",
+        "text": "The worst karaoke song choice"
+      },
+      {
+        "id": "pb05",
+        "text": "A pub game that should be banned"
+      },
+      {
+        "id": "pb06",
+        "text": "The world's most unconvincing excuse for leaving early"
+      },
+      {
+        "id": "pb07",
+        "text": "What the pub quiz team is called when they take it too seriously"
+      },
+      {
+        "id": "pb08",
+        "text": "The worst topic to bring up after three beers"
+      },
+      {
+        "id": "pb09",
+        "text": "Something a man says right before doing a dare"
+      },
+      {
+        "id": "pb10",
+        "text": "The worst thing to order at a fancy cocktail bar"
+      },
+      {
+        "id": "pb11",
+        "text": "A new craft beer with a terrible name"
+      },
+      {
+        "id": "pb12",
+        "text": "What the bouncer says to the guy who has had enough"
+      },
+      {
+        "id": "pb13",
+        "text": "The worst person to share a taxi home with"
+      },
+      {
+        "id": "pb14",
+        "text": "A bad name for a pub cat"
+      },
+      {
+        "id": "pb15",
+        "text": "The worst thing to hear when the bartender looks at the till"
+      },
+      {
+        "id": "pb16",
+        "text": "What your drunk self texts the group chat"
+      },
+      {
+        "id": "pb17",
+        "text": "A pub meal that should never have been invented"
+      },
+      {
+        "id": "pb18",
+        "text": "The worst way to start a fight at the pub"
+      },
+      {
+        "id": "pb19",
+        "text": "Something the regular at the end of the bar knows that nobody else does"
+      },
+      {
+        "id": "pb20",
+        "text": "A rejected cocktail name"
+      },
+      {
+        "id": "pb21",
+        "text": "What every pub toilet wall has in common"
+      },
+      {
+        "id": "pb22",
+        "text": "The worst thing to do at a quiz night"
+      },
+      {
+        "id": "pb23",
+        "text": "A terrible drinking game rule"
+      },
+      {
+        "id": "pb24",
+        "text": "The worst thing to whisper to the bartender"
+      },
+      {
+        "id": "pb25",
+        "text": "What the pub dog does when nobody is looking"
+      },
+      {
+        "id": "pb26",
+        "text": "Something that should never be deep fried at a pub"
+      },
+      {
+        "id": "pb27",
+        "text": "The best way to avoid shouting your round"
+      },
+      {
+        "id": "pb28",
+        "text": "A bad name for a hangover cure"
+      },
+      {
+        "id": "pb29",
+        "text": "What the jukebox plays when nobody is paying attention"
+      },
+      {
+        "id": "pb30",
+        "text": "The worst thing to say to a bouncer"
+      },
+      {
+        "id": "pb31",
+        "text": "A rejected beer slogan"
+      },
+      {
+        "id": "pb32",
+        "text": "The worst thing to discover in your pocket the next morning"
+      },
+      {
+        "id": "pb33",
+        "text": "What happens at the pub after midnight"
+      },
+      {
+        "id": "pb34",
+        "text": "Something you only say after the fourth pint"
+      },
+      {
+        "id": "pb35",
+        "text": "The worst card game to play drunk"
+      },
+      {
+        "id": "pb36",
+        "text": "A bad tip for the pub quiz"
+      },
+      {
+        "id": "pb37",
+        "text": "What the pub landlord really thinks of the Sunday roast"
+      },
+      {
+        "id": "pb38",
+        "text": "The worst person at the pool table"
+      },
+      {
+        "id": "pb39",
+        "text": "Something you texted your ex after last drinks",
+        "spicy": true
+      },
+      {
+        "id": "pb40",
+        "text": "The worst thing to wake up next to after a big night",
+        "spicy": true
+      },
+      {
+        "id": "pb41",
+        "text": "A drunk confession that ruins the party",
+        "spicy": true
+      },
+      {
+        "id": "pb42",
+        "text": "The worst place you have ever woken up after the pub",
+        "spicy": true
+      },
+      {
+        "id": "pb43",
+        "text": "A drinking game dare nobody should accept",
+        "spicy": true
+      },
+      {
+        "id": "pb44",
+        "text": "What you do in the taxi home that you will deny forever",
+        "spicy": true
+      }
+    ]
+  }
+}

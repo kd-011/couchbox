@@ -1,41 +1,18 @@
 # Werewolf
 
-A handful of players are secretly werewolves. Everyone else is the village.
-Each night the wolves hunt. Each day the village argues and lynches someone.
-Repeat until one side is wiped out.
+Wolves hide in the village. Each night they eat one villager, each day the village lynches someone. The village wins when every wolf is gone, the wolves win when they equal everyone else.
 
-1. **Roles are dealt in secret.** Everyone gets a role: Werewolf, Seer,
-   Doctor, or Villager. The number of wolves scales with the table (1 under
-   8 players, 2 from 8, 3 from 12) and is always kept a minority.
-2. **Night falls.** The werewolves secretly pick who to kill (they can see
-   and change each other's pick until everyone's chosen, or the clock runs
-   out). If a Seer is in play, they learn one player's true role. If a
-   Doctor is in play, they pick one player to protect. They are never told
-   whether it mattered.
-3. **Dawn breaks.** The village learns who died in the night, and that
-   player's role, or that nobody died.
-4. **Discuss.** The village argues it out before the timer runs out.
-5. **Vote.** Everyone still alive votes to lynch someone. On one phone, vote
-   out loud and the host taps who got voted out. A tie means nobody is out.
-6. **The lynched player's role is revealed.** If a side has now won, the
-   host reveals the full ending. Otherwise, night falls again.
-7. **Dead players become ghosts.** You can keep watching everything in the
-   open, but you take no more night actions and don't vote.
+1. **Night.** After a 3, 2, 1, everyone closes their eyes. Wolves pick a victim, the seer checks one player's role, the doctor protects one player. One prompt each, one timer. Villagers just wait.
+2. **Dawn.** The village learns who died and what they were, or that nobody did.
+3. **Day.** Argue, then vote. A tie lynches nobody. The lynched player's role is shown.
+4. Dead players become ghosts: they watch, but cannot act or vote. Repeat from night.
 
-**Village wins** once every werewolf is gone. **Werewolves win** once the
-living wolves are at least as many as everyone else still standing.
+**Default table:** 1 wolf under 7 players, 2 from 7, 3 from 12. Seer and doctor are on. At 6 that is 1 wolf, a seer, a doctor and 3 villagers; at 8, 2 wolves, a seer, a doctor and 4 villagers.
 
-**Scores (every tier):** village wins, every survivor scores 1. Werewolves
-win, every surviving wolf scores 2.
+**Scores (every tier):** village wins, every survivor scores 1. Wolves win, every surviving wolf scores 2.
 
-**Drinking:** village wins, every werewolf (caught or not) drinks 3.
-Werewolves win, every surviving villager drinks 2.
+**Drinking:** village wins, every wolf drinks 3. Wolves win, every surviving villager drinks 2.
 
-**Deadly:** whoever the village lynches takes a shot on the way out, right
-as their role is revealed. Each new night may also bring a Deadly card:
-Shot Roulette, Tall Poppy, a Waterfall or a water round.
+**Deadly:** whoever the village lynches takes a shot as their role is revealed. Each night may bring a Deadly card.
 
-**Play again** deals a fresh game with new roles and resets scores for the
-new game.
-
-All narration and flavour text is original to this build.
+On one phone, the host hands it to each role in turn at night and taps who the group voted out by day. Play again deals fresh roles and resets scores. All narration is original.

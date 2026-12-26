@@ -1,0 +1,44 @@
+{
+  "id": "group-chat-crimes",
+  "title": "Group Chat Crimes",
+  "emoji": "📱",
+  "blurb": "Everything that gets you muted.",
+  "tags": [
+    "nasty"
+  ],
+  "order": 120,
+  "content": {
+    "categories": [
+      "Things that get you muted",
+      "Messages sent at the wrong time",
+      "Emojis that mean something rude",
+      "Things you send to the wrong chat",
+      "Reasons to leave a group chat",
+      "Things you do while a call is ringing",
+      "Annoying things in a group chat",
+      "Things you say to dodge a plan",
+      "Messages you never answer",
+      "Things you do when someone sends a long voice note",
+      "Excuses for a late reply",
+      "Things you say to a person who always cancels",
+      "Things you screenshot",
+      "Things you post and delete",
+      "Things in your camera roll you do not show",
+      "Things you search at night",
+      "Things you do when someone posts an old photo of you",
+      "Things you stalk online",
+      "Things you buy online late at night",
+      "Reasons to block a person",
+      "Things you say about someone who left the chat",
+      "Rude things to say behind someone's back",
+      "Apps you hide",
+      "Things you do with your phone in the bathroom",
+      "Passwords people use",
+      "Things you do when your battery is low",
+      "Things you lie about on social media",
+      "Reasons for a very long text",
+      "Things you do when you are left on read",
+      "Things people say in a family chat"
+    ]
+  }
+}

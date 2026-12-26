@@ -1,0 +1,175 @@
+{
+  "id": "fair-dinkum",
+  "title": "Fair Dinkum",
+  "emoji": "🦘",
+  "blurb": "Servos, snags, sunburn and sheilas named Shazza.",
+  "tags": [
+    "aussie",
+    "local"
+  ],
+  "order": 20,
+  "content": {
+    "prompts": [
+      {
+        "id": "au01",
+        "text": "A terrible name for a servo meat pie"
+      },
+      {
+        "id": "au02",
+        "text": "What the magpie says as it swoops you"
+      },
+      {
+        "id": "au03",
+        "text": "The worst thing to bring to a barbie"
+      },
+      {
+        "id": "au04",
+        "text": "A new Aussie slang word nobody knows yet"
+      },
+      {
+        "id": "au05",
+        "text": "The worst thing to say to a snake on the track"
+      },
+      {
+        "id": "au06",
+        "text": "What the kangaroo thinks of tourists"
+      },
+      {
+        "id": "au07",
+        "text": "A rejected name for a ute"
+      },
+      {
+        "id": "au08",
+        "text": "The worst place to leave your thongs"
+      },
+      {
+        "id": "au09",
+        "text": "Something every Aussie dad says at the barbecue"
+      },
+      {
+        "id": "au10",
+        "text": "A bad slogan for the beach"
+      },
+      {
+        "id": "au11",
+        "text": "The worst thing to find in your swimmers after a wave"
+      },
+      {
+        "id": "au12",
+        "text": "What the drop bear tells the new backpacker"
+      },
+      {
+        "id": "au13",
+        "text": "A terrible name for a footy team"
+      },
+      {
+        "id": "au14",
+        "text": "The worst thing to bring up with a bloke from the other state"
+      },
+      {
+        "id": "au15",
+        "text": "What the bush turkey did to your campsite"
+      },
+      {
+        "id": "au16",
+        "text": "A bad name for a sausage sizzle"
+      },
+      {
+        "id": "au17",
+        "text": "The worst thing to say when the cricket is on"
+      },
+      {
+        "id": "au18",
+        "text": "Something you should never leave in a hot car in January"
+      },
+      {
+        "id": "au19",
+        "text": "What the croc whispers to the fisherman"
+      },
+      {
+        "id": "au20",
+        "text": "A very Australian reason to call in sick"
+      },
+      {
+        "id": "au21",
+        "text": "The worst Christmas lunch in thirty-eight degrees"
+      },
+      {
+        "id": "au22",
+        "text": "A terrible way to cool down at a music festival"
+      },
+      {
+        "id": "au23",
+        "text": "What the lifeguard says when you ignore the flags"
+      },
+      {
+        "id": "au24",
+        "text": "The worst thing to say to a bloke wearing a cork hat"
+      },
+      {
+        "id": "au25",
+        "text": "A bad name for a roadhouse"
+      },
+      {
+        "id": "au26",
+        "text": "Something that goes wrong on every camping trip"
+      },
+      {
+        "id": "au27",
+        "text": "What the cockatoo says when it steals your chips"
+      },
+      {
+        "id": "au28",
+        "text": "The worst thing to yell across a beach"
+      },
+      {
+        "id": "au29",
+        "text": "A rejected sunscreen slogan"
+      },
+      {
+        "id": "au30",
+        "text": "The worst person to have on your pub trivia team"
+      },
+      {
+        "id": "au31",
+        "text": "Something a mate says right before the ute gets bogged"
+      },
+      {
+        "id": "au32",
+        "text": "A bad name for a surf school"
+      },
+      {
+        "id": "au33",
+        "text": "What the possum is doing on your roof at 2am"
+      },
+      {
+        "id": "au34",
+        "text": "The worst thing to find in the outback"
+      },
+      {
+        "id": "au35",
+        "text": "A terrible Aussie idea for a pizza topping"
+      },
+      {
+        "id": "au36",
+        "text": "What the wombat said to the tourist"
+      },
+      {
+        "id": "au37",
+        "text": "The worst way to ask for a cold one"
+      },
+      {
+        "id": "au38",
+        "text": "Something not to do at the Melbourne Cup"
+      },
+      {
+        "id": "au39",
+        "text": "A bad time for the fire ban to start"
+      },
+      {
+        "id": "au40",
+        "text": "The worst gift to give a mate for his fortieth"
+      }
+    ]
+  }
+}

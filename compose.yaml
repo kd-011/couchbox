@@ -6,9 +6,13 @@ services:
       - "8969:8969"
     volumes:
       - packs:/data
+      - rooms:/app/data
+    # Give a stop time to save the open rooms.
+    stop_grace_period: 15s
     # environment:
     #   GAMES_SITE_URL: https://games.example.com
     #   GAMES_CONTACT_EMAIL: you@example.com
 
 volumes:
   packs:
+  rooms:

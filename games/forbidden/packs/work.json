@@ -1,0 +1,401 @@
+{
+  "id": "work",
+  "title": "Nine to Five",
+  "emoji": "💼",
+  "blurb": "Meetings that should have been emails, and the fridge nobody cleans.",
+  "order": 110,
+  "content": {
+    "cards": [
+      {
+        "word": "Meeting",
+        "taboo": [
+          "boardroom",
+          "agenda",
+          "discuss",
+          "table",
+          "minutes"
+        ]
+      },
+      {
+        "word": "Boss",
+        "taboo": [
+          "manager",
+          "employee",
+          "work",
+          "office",
+          "charge"
+        ]
+      },
+      {
+        "word": "Resume",
+        "taboo": [
+          "job",
+          "cv",
+          "apply",
+          "experience",
+          "interview"
+        ]
+      },
+      {
+        "word": "Interview",
+        "taboo": [
+          "job",
+          "questions",
+          "hire",
+          "candidate",
+          "nervous"
+        ]
+      },
+      {
+        "word": "Salary",
+        "taboo": [
+          "pay",
+          "money",
+          "wage",
+          "month",
+          "earn"
+        ]
+      },
+      {
+        "word": "Promotion",
+        "taboo": [
+          "raise",
+          "better",
+          "job",
+          "move",
+          "up"
+        ]
+      },
+      {
+        "word": "Photocopier",
+        "taboo": [
+          "paper",
+          "copy",
+          "machine",
+          "office",
+          "jam"
+        ]
+      },
+      {
+        "word": "Deadline",
+        "taboo": [
+          "due",
+          "date",
+          "finish",
+          "time",
+          "late"
+        ]
+      },
+      {
+        "word": "Lunch break",
+        "taboo": [
+          "eat",
+          "midday",
+          "rest",
+          "work",
+          "hour"
+        ]
+      },
+      {
+        "word": "Uniform",
+        "taboo": [
+          "wear",
+          "work",
+          "same",
+          "school",
+          "outfit"
+        ]
+      },
+      {
+        "word": "Plumber",
+        "taboo": [
+          "pipes",
+          "leak",
+          "tap",
+          "tools",
+          "fix"
+        ]
+      },
+      {
+        "word": "Electrician",
+        "taboo": [
+          "wires",
+          "power",
+          "sparky",
+          "shock",
+          "cables"
+        ]
+      },
+      {
+        "word": "Teacher",
+        "taboo": [
+          "school",
+          "class",
+          "students",
+          "lesson",
+          "board"
+        ]
+      },
+      {
+        "word": "Nurse",
+        "taboo": [
+          "hospital",
+          "patient",
+          "care",
+          "ward",
+          "doctor"
+        ]
+      },
+      {
+        "word": "Firefighter",
+        "taboo": [
+          "hose",
+          "flames",
+          "truck",
+          "rescue",
+          "ladder"
+        ]
+      },
+      {
+        "word": "Chef",
+        "taboo": [
+          "kitchen",
+          "cook",
+          "restaurant",
+          "hat",
+          "food"
+        ]
+      },
+      {
+        "word": "Waiter",
+        "taboo": [
+          "restaurant",
+          "serve",
+          "table",
+          "tip",
+          "menu"
+        ]
+      },
+      {
+        "word": "Pilot",
+        "taboo": [
+          "plane",
+          "fly",
+          "cockpit",
+          "captain",
+          "aeroplane"
+        ]
+      },
+      {
+        "word": "Farmer",
+        "taboo": [
+          "crops",
+          "tractor",
+          "field",
+          "animals",
+          "barn"
+        ]
+      },
+      {
+        "word": "Lawyer",
+        "taboo": [
+          "court",
+          "law",
+          "client",
+          "suit",
+          "judge"
+        ]
+      },
+      {
+        "word": "Accountant",
+        "taboo": [
+          "numbers",
+          "tax",
+          "money",
+          "books",
+          "calculator"
+        ]
+      },
+      {
+        "word": "Dentist",
+        "taboo": [
+          "teeth",
+          "drill",
+          "mouth",
+          "cavity",
+          "chair"
+        ]
+      },
+      {
+        "word": "Postie",
+        "taboo": [
+          "letters",
+          "mail",
+          "deliver",
+          "bike",
+          "parcel"
+        ]
+      },
+      {
+        "word": "Cleaner",
+        "taboo": [
+          "mop",
+          "dust",
+          "tidy",
+          "bucket",
+          "vacuum"
+        ]
+      },
+      {
+        "word": "Receptionist",
+        "taboo": [
+          "front",
+          "desk",
+          "phone",
+          "greet",
+          "visitors"
+        ]
+      },
+      {
+        "word": "Intern",
+        "taboo": [
+          "unpaid",
+          "learn",
+          "young",
+          "student",
+          "coffee"
+        ]
+      },
+      {
+        "word": "Retirement",
+        "taboo": [
+          "stop",
+          "work",
+          "old",
+          "pension",
+          "quit"
+        ]
+      },
+      {
+        "word": "Commute",
+        "taboo": [
+          "travel",
+          "work",
+          "train",
+          "daily",
+          "journey"
+        ]
+      },
+      {
+        "word": "Overtime",
+        "taboo": [
+          "extra",
+          "hours",
+          "late",
+          "work",
+          "pay"
+        ]
+      },
+      {
+        "word": "Cubicle",
+        "taboo": [
+          "desk",
+          "office",
+          "partition",
+          "small",
+          "workspace"
+        ]
+      },
+      {
+        "word": "Paycheque",
+        "taboo": [
+          "wages",
+          "money",
+          "bank",
+          "week",
+          "pay"
+        ]
+      },
+      {
+        "word": "Day off",
+        "taboo": [
+          "holiday",
+          "rest",
+          "leave",
+          "work",
+          "free"
+        ]
+      },
+      {
+        "word": "Whiteboard",
+        "taboo": [
+          "marker",
+          "wipe",
+          "meeting",
+          "write",
+          "classroom"
+        ]
+      },
+      {
+        "word": "Coffee machine",
+        "taboo": [
+          "office",
+          "cup",
+          "brew",
+          "espresso",
+          "break"
+        ]
+      },
+      {
+        "word": "Job offer",
+        "taboo": [
+          "hired",
+          "accept",
+          "employer",
+          "contract",
+          "position"
+        ]
+      },
+      {
+        "word": "Carpenter",
+        "taboo": [
+          "wood",
+          "saw",
+          "furniture",
+          "hammer",
+          "build"
+        ]
+      },
+      {
+        "word": "Mechanic",
+        "taboo": [
+          "car",
+          "engine",
+          "garage",
+          "repair",
+          "spanner"
+        ]
+      },
+      {
+        "word": "Zookeeper",
+        "taboo": [
+          "animals",
+          "feed",
+          "cage",
+          "zoo",
+          "enclosure"
+        ]
+      },
+      {
+        "word": "Lifeguard",
+        "taboo": [
+          "pool",
+          "beach",
+          "rescue",
+          "whistle",
+          "swim"
+        ]
+      }
+    ]
+  }
+}

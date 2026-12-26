@@ -16,11 +16,6 @@ function waitLine(ids, ui, verb, noun) {
   return ids.length <= 3 && named.length <= 48 ? named : `Waiting for ${ids.length} more ${noun}`;
 }
 
-// Ask the platform for one confetti burst, once per key.
-function confetti(ui, key) {
-  return ui.raw(`data-fx="confetti" data-fx-key="${ui.esc(key)}"`);
-}
-
 // What this player picked in the reveal: 'truth', 'fooled', or null.
 function myOutcome(view) {
   const r = view.result;
@@ -143,7 +138,7 @@ function resultCard(view, ui) {
       ${hitRows}
       <li class="fo-truth ${found ? 'is-mine' : ''}" style="--d:${truthAt}s">
         <span class="fo-truth-h">${ui.icon('check', 20)} The truth</span>
-        <span class="fo-truth-text">${truth.text}</span>
+        <div class="fo-truth-text">${ui.reveal(html`${truth.text}`, { key: `fo-truth-${view.gameKey}-${view.round}`, hold: Math.min(4000, Math.round((truthAt + 0.35) * 1000)), label: 'The truth' })}</div>
         <span class="fo-lie-meta">${finders.length
           ? html`<span class="fo-fooled">found by ${finders.map((id) => ui.avatar(id, 26))}</span><b class="fo-pts">+1 each</b>`
           : html`<span class="fo-fooled">Nobody found it</span>`}</span>
@@ -152,7 +147,7 @@ function resultCard(view, ui) {
     <div class="fo-after">
       ${r.perfectBy ? html`<p class="fo-perfect">${ui.name(r.perfectBy)} wrote a perfect fake</p>` : ''}
       ${ui.drinks(r.drinks)}
-      ${view.scores ? html`<h3 class="sec">Scores after round ${view.round} of ${view.roundsTotal}</h3>${ui.scores(view.scores)}` : ''}
+      ${view.scores ? html`<h3 class="sec">Scores after round ${view.round} of ${view.roundsTotal}</h3>${ui.scores(view.scores, { prev: view.prevScores })}` : ''}
       ${view.lastRound ? ui.deadlyNote(LAST_NOTE) : ''}
     </div>
   </div>`;
@@ -182,7 +177,9 @@ function finalCard(view, ui) {
     : tops.length === 1 ? `${ui.name(tops[0].id)} wins`
       : tops.length === board.length ? 'Dead heat' : `${tops.map((r) => ui.name(r.id)).join(' and ')} tie`;
   return html`<div class="fo-final">
-    <div class="fo-final-winner" ${best > 0 ? confetti(ui, `fo-final-${view.gameKey}`) : ''}>${best > 0 && tops.length < board.length ? html`<div class="fo-final-avs">${tops.map((r) => ui.avatar(r.id, 72))}</div>` : ''}<h2>${headline}</h2></div>
+    ${best > 0 && tops.length < board.length
+    ? ui.winner(tops.map((r) => r.id), { sub: ui.plural(best, 'point'), key: `fo-final-${view.gameKey}` })
+    : html`<div class="fo-final-winner"><h2>${headline}</h2></div>`}
     ${ui.scores(board)}
     ${teamBoard(view, ui)}
     ${ui.drinks(view.final.drinks)}
@@ -259,7 +256,7 @@ export function player(view, ui) {
 export function tv(view, ui) {
   const { html } = ui;
   if (view.final) return html`<div class="tv-stage">${finalCard(view, ui)}</div>`;
-  const scores = view.scores ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
+  const scores = view.scores ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8, prev: view.phase === 'result' ? view.prevScores : null })}</aside>` : '';
   switch (view.phase) {
     case 'write':
       return html`<div class="tv-stage">

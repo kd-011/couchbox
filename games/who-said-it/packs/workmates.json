@@ -1,0 +1,183 @@
+{
+  "id": "workmates",
+  "title": "Workmates",
+  "emoji": "💼",
+  "blurb": "Meetings, bosses, and everything you quietly do between nine and five.",
+  "tags": [
+    "work",
+    "office"
+  ],
+  "order": 50,
+  "content": {
+    "prompts": [
+      {
+        "text": "The thing I do in meetings when I am bored is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst job I have ever had was...",
+        "spicy": false
+      },
+      {
+        "text": "The strangest thing I have done on a work call is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I pretend to understand at work is...",
+        "spicy": false
+      },
+      {
+        "text": "My most overused work phrase is...",
+        "spicy": false
+      },
+      {
+        "text": "The dumbest reason I have ever called in sick is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I secretly love about my job is...",
+        "spicy": false
+      },
+      {
+        "text": "If I quit tomorrow, the first thing I would do is...",
+        "spicy": false
+      },
+      {
+        "text": "The best excuse I have given for missing a deadline is...",
+        "spicy": false
+      },
+      {
+        "text": "The job I would do for free is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing in my desk drawer I would never show anyone is...",
+        "spicy": false
+      },
+      {
+        "text": "The nickname my colleagues probably have for me is...",
+        "spicy": false
+      },
+      {
+        "text": "The email I wrote and never sent was about...",
+        "spicy": false
+      },
+      {
+        "text": "My lunch break is usually spent...",
+        "spicy": false
+      },
+      {
+        "text": "The part of a workday I dread most is...",
+        "spicy": false
+      },
+      {
+        "text": "The most embarrassing thing I have said in a work chat is...",
+        "spicy": false
+      },
+      {
+        "text": "The strangest thing I have ever been asked to do at work is...",
+        "spicy": false
+      },
+      {
+        "text": "The job I wanted when I was ten was...",
+        "spicy": false
+      },
+      {
+        "text": "The skill I would put on my CV that is not strictly true is...",
+        "spicy": false
+      },
+      {
+        "text": "The best part of working from home is...",
+        "spicy": false
+      },
+      {
+        "text": "The most overused thing in my work wardrobe is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do at my desk that gets me odd looks is...",
+        "spicy": false
+      },
+      {
+        "text": "The colleague I would swap lives with for a day is...",
+        "spicy": false
+      },
+      {
+        "text": "The most annoying thing a coworker does is...",
+        "spicy": false
+      },
+      {
+        "text": "My real job title should be...",
+        "spicy": false
+      },
+      {
+        "text": "The meeting that should have been an email was about...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I do when I get to work is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I would change about my workplace is...",
+        "spicy": false
+      },
+      {
+        "text": "The most trouble I have been in at work was for...",
+        "spicy": false
+      },
+      {
+        "text": "My ideal Friday afternoon at work looks like...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I never share in the office fridge is...",
+        "spicy": false
+      },
+      {
+        "text": "The work event I fake being sick for is...",
+        "spicy": false
+      },
+      {
+        "text": "The compliment I got at work that I still think about is...",
+        "spicy": false
+      },
+      {
+        "text": "The one thing I take home from work every single time is...",
+        "spicy": false
+      },
+      {
+        "text": "If I was the boss for one day, I would...",
+        "spicy": false
+      },
+      {
+        "text": "The office rule I break every day is...",
+        "spicy": false
+      },
+      {
+        "text": "The most inappropriate thing I have said to a coworker is...",
+        "spicy": true
+      },
+      {
+        "text": "The workplace crush I will never admit to was on...",
+        "spicy": true
+      },
+      {
+        "text": "The most unprofessional thing I have done after a work party is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I did at the Christmas party I hope nobody remembers is...",
+        "spicy": true
+      },
+      {
+        "text": "The rumour about me at work that I secretly enjoy is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I have said about my boss that I would never repeat to their face is...",
+        "spicy": true
+      }
+    ]
+  }
+}

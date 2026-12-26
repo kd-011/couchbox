@@ -48,6 +48,8 @@ export const meta = {
 export const curated = { itemLabel: 'word', required: ['easy', 'medium', 'hard'] };
 
 const MAX_POINTS = 3000;
+// 3, 2, 1, Go between the drawer tapping Start and the first stroke: the draw clock starts at Go.
+const COUNT_IN_MS = 3_400;
 const SAFE_COLORS = ['#1f2430', '#ff5d73', '#51cf66', '#ffb347', '#4dabf7', '#9d7bff', '#ffffff', '#000000'];
 
 const ids = (state) => state.players.map((p) => p.id);
@@ -97,6 +99,7 @@ function startReady(state, ctx) {
   state.phase = 'ready';
   state.turn = null;
   state.word = null;
+  state.swapped = false;
   state.canvas = { strokes: [], live: null };
   stopTimer(state);
   nextWord(state, ctx);
@@ -219,10 +222,27 @@ export function act(state, a, ctx) {
     case 'start': {
       if (state.phase !== 'ready') return fail('A turn is already running.');
       if (!(a.host || a.from === guesser(state))) return fail('Only the drawer or the host can start.');
-      state.turn = { correct: [], pointCount: 0, drinks: [], audienceCorrect: [], misses: {} };
+      state.turn = {
+        correct: [], pointCount: 0, drinks: [], audienceCorrect: [], misses: {},
+        prevScores: Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0])),
+      };
       state.canvas = { strokes: [], live: null };
+      startTimer(state, COUNT_IN_MS, ctx.now, 'go');
+      state.phase = 'countIn';
+      return;
+    }
+    case 'go':
+      if (!a.system) return fail('Only the clock can do that.');
+      if (state.phase !== 'countIn') return;
       startTimer(state, state.options.drawSeconds * 1000, ctx.now, 'timeUp');
       state.phase = 'draw';
+      return;
+    case 'swapWord': {
+      if (state.phase !== 'ready') return fail('Swap before you start drawing.');
+      if (!(a.host || a.from === guesser(state))) return fail('Only the drawer can swap the word.');
+      if (state.swapped) return fail('You already swapped once.');
+      state.swapped = true;
+      nextWord(state, ctx);
       return;
     }
     case 'startStroke': {
@@ -391,11 +411,13 @@ function common(state) {
     timer: state.timer || null,
     canvas: state.canvas,
     correctIds: t ? t.correct.map((c) => c.id) : [],
+    // Public the moment someone gets it: who, and what it scored. Never the word.
+    correct: t ? t.correct.map((c) => ({ id: c.id, points: c.points })) : [],
     correctCount: t ? t.correct.length : 0,
     eligibleCount: Math.max(0, ids(state).length - 1),
     // Public: who has not guessed a drawing right yet this game.
     neverGot: ids(state).filter((id) => !state.gotEver[id]),
-    recap: state.phase === 'turnEnd' && t ? { correct: t.correct, lastWord: state.lastWord, drinks: t.drinks } : null,
+    recap: state.phase === 'turnEnd' && t ? { correct: t.correct, lastWord: state.lastWord, drinks: t.drinks, prevScores: t.prevScores } : null,
     scores: leaderboard(state, ids(state)),
     final: state.final,
     toast: state.toast || null,
@@ -426,6 +448,7 @@ export function playerView(state, playerId) {
   // word never appears there: the drawer must remember it.
   if (isDrawer && (state.phase === 'ready' || (state.phase === 'draw' && state.mode === 'room'))) {
     view.word = state.word;
+    if (state.phase === 'ready') view.canSwap = !state.swapped;
   }
   if (!isDrawer && state.phase === 'draw') {
     view.gotIt = base.correctIds.includes(playerId);

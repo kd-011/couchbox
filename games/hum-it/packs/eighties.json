@@ -1,0 +1,190 @@
+{
+  "id": "eighties",
+  "title": "The Eighties",
+  "emoji": "📼",
+  "blurb": "Synths, big hair and every school disco you ever went to.",
+  "tags": [
+    "decade"
+  ],
+  "order": 40,
+  "content": {
+    "songs": [
+      {
+        "title": "Take On Me",
+        "artist": "a-ha"
+      },
+      {
+        "title": "Billie Jean",
+        "artist": "Michael Jackson"
+      },
+      {
+        "title": "Beat It",
+        "artist": "Michael Jackson"
+      },
+      {
+        "title": "Thriller",
+        "artist": "Michael Jackson"
+      },
+      {
+        "title": "Girls Just Want to Have Fun",
+        "artist": "Cyndi Lauper"
+      },
+      {
+        "title": "Time After Time",
+        "artist": "Cyndi Lauper"
+      },
+      {
+        "title": "Like a Virgin",
+        "artist": "Madonna"
+      },
+      {
+        "title": "Material Girl",
+        "artist": "Madonna"
+      },
+      {
+        "title": "Holiday",
+        "artist": "Madonna"
+      },
+      {
+        "title": "Livin' on a Prayer",
+        "artist": "Bon Jovi"
+      },
+      {
+        "title": "Africa",
+        "artist": "Toto"
+      },
+      {
+        "title": "Sweet Dreams (Are Made of This)",
+        "artist": "Eurythmics"
+      },
+      {
+        "title": "Don't You (Forget About Me)",
+        "artist": "Simple Minds"
+      },
+      {
+        "title": "Every Breath You Take",
+        "artist": "The Police"
+      },
+      {
+        "title": "Roxanne",
+        "artist": "The Police"
+      },
+      {
+        "title": "Total Eclipse of the Heart",
+        "artist": "Bonnie Tyler"
+      },
+      {
+        "title": "Eye of the Tiger",
+        "artist": "Survivor"
+      },
+      {
+        "title": "Footloose",
+        "artist": "Kenny Loggins"
+      },
+      {
+        "title": "Jump",
+        "artist": "Van Halen"
+      },
+      {
+        "title": "Pour Some Sugar on Me",
+        "artist": "Def Leppard"
+      },
+      {
+        "title": "Walk Like an Egyptian",
+        "artist": "The Bangles"
+      },
+      {
+        "title": "Eternal Flame",
+        "artist": "The Bangles"
+      },
+      {
+        "title": "Never Gonna Give You Up",
+        "artist": "Rick Astley"
+      },
+      {
+        "title": "Karma Chameleon",
+        "artist": "Culture Club"
+      },
+      {
+        "title": "Wake Me Up Before You Go-Go",
+        "artist": "Wham!"
+      },
+      {
+        "title": "Last Christmas",
+        "artist": "Wham!"
+      },
+      {
+        "title": "Careless Whisper",
+        "artist": "George Michael"
+      },
+      {
+        "title": "Faith",
+        "artist": "George Michael"
+      },
+      {
+        "title": "Tainted Love",
+        "artist": "Soft Cell"
+      },
+      {
+        "title": "Don't Stop Believin'",
+        "artist": "Journey"
+      },
+      {
+        "title": "Come On Eileen",
+        "artist": "Dexys Midnight Runners"
+      },
+      {
+        "title": "Rio",
+        "artist": "Duran Duran"
+      },
+      {
+        "title": "Hungry Like the Wolf",
+        "artist": "Duran Duran"
+      },
+      {
+        "title": "Heaven Is a Place on Earth",
+        "artist": "Belinda Carlisle"
+      },
+      {
+        "title": "I Wanna Dance with Somebody",
+        "artist": "Whitney Houston"
+      },
+      {
+        "title": "Sweet Child o' Mine",
+        "artist": "Guns N' Roses"
+      },
+      {
+        "title": "Take My Breath Away",
+        "artist": "Berlin"
+      },
+      {
+        "title": "The Final Countdown",
+        "artist": "Europe"
+      },
+      {
+        "title": "99 Red Balloons",
+        "artist": "Nena"
+      },
+      {
+        "title": "Video Killed the Radio Star",
+        "artist": "The Buggles"
+      },
+      {
+        "title": "Everybody Wants to Rule the World",
+        "artist": "Tears for Fears"
+      },
+      {
+        "title": "Shout",
+        "artist": "Tears for Fears"
+      },
+      {
+        "title": "Flashdance What a Feeling",
+        "artist": "Irene Cara"
+      },
+      {
+        "title": "Nothing Compares 2 U",
+        "artist": "Sinead O'Connor"
+      }
+    ]
+  }
+}

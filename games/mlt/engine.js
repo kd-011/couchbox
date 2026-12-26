@@ -63,6 +63,7 @@ function deal(state, ctx) {
   state.prompt = prompt;
   state.votes = {};
   state.audienceVotes = {};
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
   state.result = null;
   state.timer = null;
   state.phase = 'vote';
@@ -84,10 +85,12 @@ export function init(ctx) {
     waiting: [],
     used: [],
     scores: {},
+    prevScores: {},
     prompt: null,
     votes: {},
     result: null,
     final: null,
+    gameKey: String(ctx.now),
     mode: ctx.mode,
     variant: ctx.variant,
     options: ctx.options,
@@ -158,14 +161,20 @@ function resolve(state, winners, fromPass = false) {
   for (const [voter, target] of Object.entries(state.audienceVotes || {})) {
     if (!winners.includes(target)) drinks.push(sip(state, voter, 1, 'picked wrong'));
   }
-  state.result = { winners, votes, unanimous: crowned, crownedTeamId, drinks: drinks.filter(Boolean) };
+  // How many votes each player got, for the crown's tally. Empty on one phone, where the table calls the winner.
+  const counts = {};
+  for (const target of Object.values(votes)) counts[target] = (counts[target] || 0) + 1;
+  state.result = { winners, votes, counts, unanimous: crowned, crownedTeamId, drinks: drinks.filter(Boolean) };
   stopTimer(state);
   state.phase = 'reveal';
 }
 
 function finish(state) {
+  const board = leaderboard(state, ids(state));
+  const best = board.length ? board[0].score : 0;
   state.final = {
-    board: leaderboard(state, ids(state)),
+    board,
+    winners: best > 0 ? board.filter((r) => r.score === best).map((r) => r.id) : [],
     teamBoard: state.teams ? teamLeaderboard(state, state.teams) : null,
   };
   state.phase = 'final';
@@ -224,6 +233,7 @@ export function act(state, a, ctx) {
       if (state.phase !== 'final') return fail('The game is still going.');
       state.scores = {};
       state.round = 1;
+      state.gameKey = String(ctx.now);
       deal(state, ctx);
       return;
     default:
@@ -257,11 +267,13 @@ function common(state) {
     phase: state.phase,
     round: state.round,
     roundsTotal: state.options.rounds,
+    gameKey: state.gameKey || '',
     prompt: state.prompt,
     players: ids(state),
     waiting: state.waiting,
     voted: ids(state).filter((id) => state.votes[id]),
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
     final: state.final,
     // Deadly telegraph: can a crown pour a shot right now? Not during the 3 minute gap after a moment.
     shotLive: isDeadly(state) && ids(state).length >= 3 && deadlyReady(state),

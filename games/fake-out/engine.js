@@ -70,6 +70,8 @@ function deal(state, ctx) {
     if (p) state.players.push({ id: p.id, name: p.name, color: p.color });
   }
   state.waiting = [];
+  // What the reveal counts each score up from.
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
   state.prompt = { id: prompt.id, text: prompt.text, answer: prompt.answer };
   state.fakes = {};
   state.voteOptions = null;
@@ -323,6 +325,7 @@ function common(state) {
     totalPlayers: ids(state).length,
     lastRound: state.round >= state.options.rounds,
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
     audienceCount: (state.audience || []).length,
     teams: state.teams,
     gameKey: state.gameKey || '',

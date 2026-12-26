@@ -1,0 +1,52 @@
+{
+  "first": [
+    "Dead on, first go. The dealer pays.",
+    "Called it cold. Hand over the drink, dealer.",
+    "First call, no hint needed. That is nerve.",
+    "The dealer's poker face just cracked.",
+    "Straight shot. Somebody has been counting.",
+    "One call, one card, one very unhappy dealer.",
+    "Nobody saw that coming, least of all the dealer.",
+    "The board gave it away and the guesser took it."
+  ],
+  "second": [
+    "Got there in the end. Nicely done.",
+    "The hint did the work. The nerve was all theirs.",
+    "Second call, safe landing. The dealer sulks.",
+    "Right on the second go. Keep that streak broken.",
+    "Wobbled, then nailed it. The dealer's streak is gone.",
+    "A hint and a hunch, and the card is theirs.",
+    "Late, but it counts. The dealer starts again.",
+    "Phew. The guesser lives to call another day."
+  ],
+  "close": [
+    "So close it hurts. The dealer will take it.",
+    "A near miss is still a miss. Points to the dealer.",
+    "Within touching distance. Not quite touching.",
+    "That stings more than a big miss would.",
+    "Almost. The dealer is delighted anyway.",
+    "One rank off and the dealer is grinning.",
+    "The card was right there. The guesser walked past it.",
+    "A small gap, a small sip, a big smirk."
+  ],
+  "wide": [
+    "Not even in the same postcode.",
+    "That was a guess made with the eyes shut.",
+    "The board was right there and was ignored.",
+    "A big miss. The dealer is having a lovely evening.",
+    "Wide enough to drive a truck through.",
+    "The hint pointed one way and the guess went the other.",
+    "Count the board next time. It is free.",
+    "Bold call. Wrong, but bold. Drink up."
+  ],
+  "pass": [
+    "Three guessers down. The dealer's reign is over.",
+    "That is three in a row. Hand over the deck.",
+    "A perfect streak, and now the seat moves on.",
+    "Three beaten. The next dealer has a lot to live up to.",
+    "The dealer ran the table. Time to share.",
+    "Hat trick done. The deck changes hands.",
+    "Nobody could touch the dealer. Until now, for the seat.",
+    "Three out of three. Take a bow, then pass the cards."
+  ]
+}

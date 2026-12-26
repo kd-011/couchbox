@@ -1,0 +1,391 @@
+{
+  "id": "aussie",
+  "title": "Aussie Life",
+  "emoji": "🦘",
+  "blurb": "Servos, arvos and the great sausage sizzle. Lounge room Australia.",
+  "order": 30,
+  "content": {
+    "cards": [
+      {
+        "word": "Barbecue",
+        "taboo": [
+          "grill",
+          "snag",
+          "backyard",
+          "tongs",
+          "summer"
+        ]
+      },
+      {
+        "word": "Thongs",
+        "taboo": [
+          "feet",
+          "flip",
+          "beach",
+          "rubber",
+          "sandals"
+        ]
+      },
+      {
+        "word": "Servo",
+        "taboo": [
+          "petrol",
+          "fuel",
+          "station",
+          "pump",
+          "pie"
+        ]
+      },
+      {
+        "word": "Ute",
+        "taboo": [
+          "truck",
+          "tradie",
+          "tray",
+          "utility",
+          "car"
+        ]
+      },
+      {
+        "word": "Tradie",
+        "taboo": [
+          "plumber",
+          "sparky",
+          "builder",
+          "tools",
+          "ute"
+        ]
+      },
+      {
+        "word": "Footy",
+        "taboo": [
+          "league",
+          "ball",
+          "oval",
+          "kick",
+          "weekend"
+        ]
+      },
+      {
+        "word": "Arvo",
+        "taboo": [
+          "afternoon",
+          "after",
+          "lunch",
+          "evening",
+          "aussie"
+        ]
+      },
+      {
+        "word": "Bogan",
+        "taboo": [
+          "flanno",
+          "mullet",
+          "rough",
+          "redneck",
+          "ute"
+        ]
+      },
+      {
+        "word": "Sausage sizzle",
+        "taboo": [
+          "bread",
+          "onions",
+          "snag",
+          "fundraiser",
+          "hardware"
+        ]
+      },
+      {
+        "word": "Meat pie",
+        "taboo": [
+          "pastry",
+          "sauce",
+          "footy",
+          "mince",
+          "bakery"
+        ]
+      },
+      {
+        "word": "Lamington",
+        "taboo": [
+          "coconut",
+          "chocolate",
+          "sponge",
+          "cake",
+          "square"
+        ]
+      },
+      {
+        "word": "Pavlova",
+        "taboo": [
+          "meringue",
+          "cream",
+          "fruit",
+          "dessert",
+          "christmas"
+        ]
+      },
+      {
+        "word": "Kookaburra",
+        "taboo": [
+          "laugh",
+          "bird",
+          "bush",
+          "tree",
+          "aussie"
+        ]
+      },
+      {
+        "word": "Outback",
+        "taboo": [
+          "desert",
+          "red",
+          "remote",
+          "middle",
+          "nowhere"
+        ]
+      },
+      {
+        "word": "Billy",
+        "taboo": [
+          "tea",
+          "campfire",
+          "boil",
+          "swagman",
+          "pot"
+        ]
+      },
+      {
+        "word": "Swimmers",
+        "taboo": [
+          "beach",
+          "togs",
+          "costume",
+          "pool",
+          "wear"
+        ]
+      },
+      {
+        "word": "Sunscreen",
+        "taboo": [
+          "slip",
+          "slop",
+          "slap",
+          "burn",
+          "lotion"
+        ]
+      },
+      {
+        "word": "Bushfire",
+        "taboo": [
+          "flames",
+          "summer",
+          "smoke",
+          "firefighters",
+          "trees"
+        ]
+      },
+      {
+        "word": "Dunny",
+        "taboo": [
+          "toilet",
+          "outback",
+          "loo",
+          "bathroom",
+          "outhouse"
+        ]
+      },
+      {
+        "word": "Cricket",
+        "taboo": [
+          "bat",
+          "wicket",
+          "test",
+          "bowler",
+          "innings"
+        ]
+      },
+      {
+        "word": "Surf lifesaver",
+        "taboo": [
+          "beach",
+          "flags",
+          "rescue",
+          "patrol",
+          "swim"
+        ]
+      },
+      {
+        "word": "Didgeridoo",
+        "taboo": [
+          "instrument",
+          "blow",
+          "drone",
+          "indigenous",
+          "wooden"
+        ]
+      },
+      {
+        "word": "Boomerang",
+        "taboo": [
+          "throw",
+          "return",
+          "curved",
+          "hunting",
+          "fly"
+        ]
+      },
+      {
+        "word": "Magpie",
+        "taboo": [
+          "swoop",
+          "spring",
+          "bird",
+          "helmet",
+          "attack"
+        ]
+      },
+      {
+        "word": "Cockatoo",
+        "taboo": [
+          "white",
+          "screech",
+          "crest",
+          "parrot",
+          "bird"
+        ]
+      },
+      {
+        "word": "Great Barrier Reef",
+        "taboo": [
+          "coral",
+          "queensland",
+          "diving",
+          "snorkel",
+          "fish"
+        ]
+      },
+      {
+        "word": "Opera House",
+        "taboo": [
+          "sydney",
+          "sails",
+          "harbour",
+          "building",
+          "concert"
+        ]
+      },
+      {
+        "word": "Bottle shop",
+        "taboo": [
+          "beer",
+          "alcohol",
+          "drive",
+          "drinks",
+          "buy"
+        ]
+      },
+      {
+        "word": "Chook",
+        "taboo": [
+          "chicken",
+          "hen",
+          "backyard",
+          "eggs",
+          "coop"
+        ]
+      },
+      {
+        "word": "Rego",
+        "taboo": [
+          "car",
+          "registration",
+          "renew",
+          "plates",
+          "paperwork"
+        ]
+      },
+      {
+        "word": "Bitumen",
+        "taboo": [
+          "road",
+          "tar",
+          "hot",
+          "asphalt",
+          "black"
+        ]
+      },
+      {
+        "word": "Sheila",
+        "taboo": [
+          "woman",
+          "girl",
+          "lady",
+          "aussie",
+          "mate"
+        ]
+      },
+      {
+        "word": "Mate",
+        "taboo": [
+          "friend",
+          "buddy",
+          "pal",
+          "aussie",
+          "good"
+        ]
+      },
+      {
+        "word": "Stubby",
+        "taboo": [
+          "beer",
+          "bottle",
+          "holder",
+          "cold",
+          "short"
+        ]
+      },
+      {
+        "word": "Daggy",
+        "taboo": [
+          "uncool",
+          "unfashionable",
+          "nerdy",
+          "dorky",
+          "style"
+        ]
+      },
+      {
+        "word": "Jumper",
+        "taboo": [
+          "woolly",
+          "warm",
+          "sweater",
+          "winter",
+          "knitted"
+        ]
+      },
+      {
+        "word": "Smoko",
+        "taboo": [
+          "break",
+          "cigarette",
+          "morning",
+          "tea",
+          "work"
+        ]
+      },
+      {
+        "word": "Dim sim",
+        "taboo": [
+          "steamed",
+          "fried",
+          "takeaway",
+          "chinese",
+          "soy"
+        ]
+      }
+    ]
+  }
+}

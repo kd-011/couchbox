@@ -1,0 +1,153 @@
+{
+  "id": "pointing-party",
+  "title": "Pointing Party",
+  "emoji": "👉",
+  "blurb": "Three pointing votes and two confessions. Somebody always gets named.",
+  "tags": [
+    "votes"
+  ],
+  "order": 4,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Waterfall",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "race",
+        "title": "Floor",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch the floor"
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "10",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Things couples argue about",
+      "Excuses for being late",
+      "Things to say at a wedding",
+      "Reasons to leave a party",
+      "Things in a group chat",
+      "Awkward things to say",
+      "Red flags",
+      "Things to do on a first date",
+      "Things you whisper",
+      "Bad pick-up lines",
+      "Gifts nobody wants",
+      "Things to blame on the dog"
+    ],
+    "rhymes": [
+      "friend",
+      "gossip",
+      "secret",
+      "point",
+      "blame",
+      "guilty",
+      "name",
+      "shame",
+      "vote",
+      "claim",
+      "drama",
+      "spill"
+    ],
+    "points": [
+      "Most likely to start the drama",
+      "Most likely to leave without saying goodbye",
+      "Most likely to get a tattoo they regret",
+      "Most likely to marry first",
+      "Most likely to be the last one standing",
+      "Most likely to dance on a table",
+      "Most likely to tell a secret",
+      "Most likely to cry at a wedding",
+      "Most likely to ghost a group chat",
+      "Most likely to flirt with the waiter",
+      "Most likely to fall for a scam",
+      "Most likely to win a talent show",
+      "Most likely to post an embarrassing photo",
+      "Most likely to survive a zombie apocalypse"
+    ],
+    "traits": [
+      "I have read a message I was not meant to see",
+      "I have lied to get out of plans",
+      "I have pretended to like a gift",
+      "I have been the one who started the gossip",
+      "I have laughed at the wrong moment",
+      "I have stalked someone online",
+      "I have had a crush on a friend's partner",
+      "I have taken the blame for something I did not do",
+      "I have gone to a party I did not want to",
+      "I have cried at a film in public",
+      "I have slept in on an important day",
+      "I have said \"I'm on my way\" while still at home",
+      "I have regretted a text",
+      "I have been dumped by message"
+    ]
+  }
+}

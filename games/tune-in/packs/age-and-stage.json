@@ -1,0 +1,193 @@
+{
+  "id": "age-and-stage",
+  "title": "Age and Stage",
+  "emoji": "🎂",
+  "tags": [
+    "life"
+  ],
+  "blurb": "Birthdays, bedtimes and grown-up behaviour: where does it land on the age scale?",
+  "content": {
+    "spectrums": [
+      {
+        "left": "Only a teenager would",
+        "right": "Only a grandparent would"
+      },
+      {
+        "left": "A twenty-something thing",
+        "right": "A fifty-something thing"
+      },
+      {
+        "left": "Peak childhood",
+        "right": "Peak adulthood"
+      },
+      {
+        "left": "Too young to understand",
+        "right": "Too old to care"
+      },
+      {
+        "left": "Acts like a toddler",
+        "right": "Acts like a retiree"
+      },
+      {
+        "left": "Mid-life crisis purchase",
+        "right": "Quarter-life crisis purchase"
+      },
+      {
+        "left": "Sounds like a parent",
+        "right": "Sounds like a kid"
+      },
+      {
+        "left": "Staying up late: young",
+        "right": "Early nights: old"
+      },
+      {
+        "left": "Takes a nap with pride",
+        "right": "Never naps, never will"
+      },
+      {
+        "left": "Birthday party for kids",
+        "right": "Birthday party for adults"
+      },
+      {
+        "left": "Embarrassing at 15",
+        "right": "Embarrassing at 45"
+      },
+      {
+        "left": "Sensible hobby",
+        "right": "Hobby for the young at heart"
+      },
+      {
+        "left": "Dad joke",
+        "right": "Teenager joke"
+      },
+      {
+        "left": "Thinks they know everything",
+        "right": "Knows they know nothing"
+      },
+      {
+        "left": "Ten-year-old behaviour",
+        "right": "Eighty-year-old behaviour"
+      },
+      {
+        "left": "Wears it well at any age",
+        "right": "Needs to retire it"
+      },
+      {
+        "left": "School night",
+        "right": "Weekend lie-in"
+      },
+      {
+        "left": "Gets a hangover at 20",
+        "right": "Gets a hangover at 40"
+      },
+      {
+        "left": "Only fun when you are young",
+        "right": "Only fun when you are older"
+      },
+      {
+        "left": "Kids' table",
+        "right": "Adults' table"
+      },
+      {
+        "left": "First car energy",
+        "right": "Fifth car energy"
+      },
+      {
+        "left": "Backyard cricket age",
+        "right": "Bowls club age"
+      },
+      {
+        "left": "Learning to drive",
+        "right": "Learning to retire"
+      },
+      {
+        "left": "Mum's advice",
+        "right": "Dad's advice"
+      },
+      {
+        "left": "Old head on young shoulders",
+        "right": "Young head on old shoulders"
+      },
+      {
+        "left": "Bedtime at seven",
+        "right": "Bedtime at ten"
+      },
+      {
+        "left": "Too young for a credit card",
+        "right": "Too old for a bunk bed"
+      },
+      {
+        "left": "Peak school-holiday boredom",
+        "right": "Peak retirement boredom"
+      },
+      {
+        "left": "A phase",
+        "right": "A lifestyle"
+      },
+      {
+        "left": "Child's play",
+        "right": "Grown-up business"
+      },
+      {
+        "left": "Pocket money problem",
+        "right": "Mortgage problem"
+      },
+      {
+        "left": "Dancing at a wedding at 18",
+        "right": "Dancing at a wedding at 58"
+      },
+      {
+        "left": "Lunchbox snack",
+        "right": "Cheese platter"
+      },
+      {
+        "left": "Class clown",
+        "right": "Office clown"
+      },
+      {
+        "left": "Hand-me-down",
+        "right": "Heirloom"
+      },
+      {
+        "left": "Too cool for school",
+        "right": "Too cool for retirement"
+      },
+      {
+        "left": "Acts their shoe size",
+        "right": "Acts their age"
+      },
+      {
+        "left": "Wise beyond their years",
+        "right": "Young at heart"
+      },
+      {
+        "left": "Always lost on the way there",
+        "right": "Always early to everything"
+      },
+      {
+        "left": "Learned it from the internet",
+        "right": "Learned it from the old days"
+      },
+      {
+        "left": "Playground rule",
+        "right": "House rule"
+      },
+      {
+        "left": "Doesn't remember a time before phones",
+        "right": "Remembers dial-up"
+      },
+      {
+        "left": "Weekend sport at eight",
+        "right": "Weekend sport at fifty"
+      },
+      {
+        "left": "Thinks it is old",
+        "right": "Is actually old"
+      },
+      {
+        "left": "Bin night wisdom",
+        "right": "Birthday night wisdom"
+      }
+    ]
+  }
+}

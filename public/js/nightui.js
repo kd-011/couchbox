@@ -39,10 +39,10 @@ export function standingsHTML(d, { big = false, still = false } = {}) {
       return ui.html`<li style="--i:${i};--w:${Math.round((r.points / max) * 100)}%;--c:${p.color}" class="${r.rank === 1 && r.points > 0 ? 'top' : ''}">
         <span class="nt-rank">${r.rank}</span>
         ${ui.avatar(p, big ? 64 : 36)}
-        <span class="nt-name">${p.name}</span>
+        <span class="nt-name">${p.name}${r.rank === 1 && r.points > 0 ? ui.html`<span class="nt-crown">${ui.icon('crown', big ? 30 : 18)}</span>` : ''}</span>
         <span class="nt-bar" aria-hidden="true"><i></i></span>
         ${r.delta ? ui.html`<span class="nt-delta">+${r.delta}</span>` : ui.html`<span class="nt-delta zero"></span>`}
-        <b class="nt-pts">${r.points}</b>
+        <b class="nt-pts" data-count-from="${r.points - r.delta}" ${r.delta && !still ? ui.raw(`data-fx="count" data-fx-key="nt-${ui.esc(r.id)}-${night.played.length}-${r.points}"`) : ''}>${r.points}</b>
         ${drinking ? ui.html`<span class="nt-tally" title="Sips and shots tonight">${ui.icon('glass', big ? 22 : 13)}${t ? t.sips : 0}${shots ? ui.html` ${ui.icon('shot', big ? 22 : 13)}${t ? t.shots : 0}` : ''}</span>` : ''}
       </li>`;
     })}</ol>
@@ -50,6 +50,11 @@ export function standingsHTML(d, { big = false, still = false } = {}) {
       ? ui.html`<div class="nt-next" style="${ui.themeVars(next)}"><span>Up next</span>${ui.raw(gameIcon(next, big ? 64 : 30))}<strong>${next.name}</strong></div>`
       : ui.html`<p class="nt-endq">${n ? 'Nothing queued. One more game, or the awards?' : 'Pick the first game of the night.'}</p>`}
   </div>`;
+}
+
+// Fire the standings' count-ups (and any other data-fx in `root`) once; call after the markup is in.
+export function play(root, { silent = false } = {}) {
+  fx.fromMarkup(root, ['#ffb347', '#f7f3ff'], { silent });
 }
 
 // d: { night, players, drink }
@@ -67,7 +72,7 @@ export function recapHTML(d, { big = false, ceremony = false, still = false } = 
     const champ = a.key === 'points';
     return ui.html`<li class="aw ${champ ? 'aw-champ' : ''}" style="--i:${i};--gap:${ceremony ? AWARD_GAP_MS : 90}ms">
       <span class="aw-title">${champ ? ui.icon('trophy', big ? 40 : 20) : ''}${a.title}</span>
-      <span class="aw-who">${a.winners.map((id) => ui.html`<span>${ui.avatar(byId.get(id), big ? (champ ? 120 : 72) : (champ ? 60 : 36))}<b>${(byId.get(id) || {}).name || 'Someone'}</b></span>`)}</span>
+      <span class="aw-who">${a.winners.map((id) => ui.html`<span>${ui.avatar(byId.get(id), big ? (champ ? 150 : 72) : (champ ? 72 : 36))}<b>${(byId.get(id) || {}).name || 'Someone'}</b></span>`)}</span>
       <span class="aw-why">${a.blurb} · ${a.label}</span>
     </li>`;
   };
@@ -77,6 +82,35 @@ export function recapHTML(d, { big = false, ceremony = false, still = false } = 
     ${list.length ? ui.html`<ol class="aw-list">${list.map(card)}</ol>` : ui.html`<p class="nt-endq">No awards yet: finish a game first.</p>`}
   </div>`;
 }
+
+// The night going into the crew record (room.night.crew.moment, set by the server when the awards open).
+// Same rows as the standings, but the number is the crew's lifetime points and the chip is what tonight
+// added. Empty when nobody at the table is in the crew.
+export function crewHTML(d, { big = false, still = false, title = false } = {}) {
+  const rows = (d.night.crew && d.night.crew.moment) || [];
+  const byId = new Map(d.players.map((p) => [p.id, p]));
+  const list = rows.filter((r) => byId.has(r.id));
+  if (!list.length) return '';
+  const max = Math.max(1, ...list.map((r) => r.points));
+  return ui.html`<div class="nt nt-crew ${big ? 'nt-big' : ''} ${still ? 'nt-still' : ''}">
+    <p class="nt-kicker">${ui.icon('users', big ? 30 : 16)}<span>Added to the crew record</span></p>
+    ${title ? ui.html`<h2 class="nt-title">The Crew</h2>` : ''}
+    <ol class="nt-board">${list.map((r, i) => {
+      const p = byId.get(r.id);
+      return ui.html`<li style="--i:${i};--w:${Math.round((r.points / max) * 100)}%;--c:${p.color}" class="${r.champion ? 'top' : ''}">
+        <span class="nt-rank">${r.rank}</span>
+        ${ui.avatar(p, big ? 64 : 36)}
+        <span class="nt-name">${p.name}${r.champion ? ui.html`<span class="nt-crown">${ui.icon('crown', big ? 30 : 18)}</span>` : ''}</span>
+        <span class="nt-bar" aria-hidden="true"><i></i></span>
+        ${r.gain ? ui.html`<span class="nt-delta">+${r.gain}</span>` : ui.html`<span class="nt-delta zero"></span>`}
+        <b class="nt-pts" data-count-from="${r.points - r.gain}" ${r.gain && !still ? ui.raw(`data-fx="count" data-fx-key="crew-${ui.esc(r.id)}-${r.points}"`) : ''}>${r.points}</b>
+      </li>`;
+    })}</ol>
+  </div>`;
+}
+
+// How long the TV ceremony runs for `count` awards, so the crew moment can follow it.
+export const ceremonyMs = (count) => Math.min(count, 7) * AWARD_GAP_MS + 4500;
 
 // Sound for the TV ceremony, in step with the CSS stagger.
 export function playCeremony(count) {
@@ -266,16 +300,42 @@ export async function shareRecap(d, btn) {
 }
 
 // Pick a game for the night. list: game metas; returns an id or null.
-export async function pickGameSheet(title, list, { players = 0, current = null } = {}) {
+// lead: one line above the list. onAdd(id): keep the sheet open and call back on
+// every tap (lining up several games takes one sheet, not one per game); the
+// sheet then returns null when it is closed.
+export async function pickGameSheet(title, list, { players = 0, current = null, lead = '', onAdd = null, queued = [] } = {}) {
+  const counts = new Map();
+  for (const id of queued) counts.set(id, (counts.get(id) || 0) + 1);
   const v = await ui.sheet({
     title,
-    body: ui.html`<div class="pick-games">${list.map((g) => {
+    className: 'sheet-pick',
+    body: ui.html`${lead ? ui.html`<p class="sheet-text">${lead}</p>` : ''}<div class="pick-games">${list.map((g, i) => {
       const fits = !players || (players >= g.minPlayers && players <= g.maxPlayers);
-      return ui.html`<button class="game-row" data-value="${g.id}" style="${ui.themeVars(g)}" ${fits ? '' : 'disabled'}>
+      const n = counts.get(g.id) || 0;
+      return ui.html`<button class="game-row" ${onAdd ? 'data-add' : 'data-value'}="${g.id}" style="${ui.themeVars(g)};--i:${i}" ${fits ? '' : 'disabled'}>
         <span class="game-row-ico">${ui.raw(gameIcon(g, 28))}</span>
         <span class="game-row-text"><strong>${g.name}</strong><span>${fits ? `${g.minPlayers}-${g.maxPlayers} players` : `Needs ${g.minPlayers}-${g.maxPlayers} players`}</span></span>
-        ${g.id === current ? ui.icon('check', 20) : ''}</button>`;
+        ${onAdd ? ui.html`<b class="pick-n" ${n ? '' : 'hidden'}>${n ? `x${n}` : ''}</b>` : g.id === current ? ui.icon('check', 20) : ''}</button>`;
     })}</div>`,
+    actions: onAdd ? [{ label: 'Done', tone: 'primary', value: null }] : [],
+    onOpen(wrap) {
+      if (!onAdd) return;
+      wrap.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', async () => {
+        const id = b.dataset.add;
+        b.classList.add('busy');
+        const ok = await onAdd(id);
+        b.classList.remove('busy');
+        if (!ok) return;
+        const n = (counts.get(id) || 0) + 1;
+        counts.set(id, n);
+        const badge = b.querySelector('.pick-n');
+        badge.hidden = false;
+        badge.textContent = `x${n}`;
+        badge.classList.remove('bump');
+        void badge.offsetWidth;
+        badge.classList.add('bump');
+      }));
+    },
   });
   return v || null;
 }

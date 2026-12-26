@@ -1,0 +1,44 @@
+{
+  "id": "kitchen-table",
+  "title": "Kitchen Table",
+  "emoji": "🍳",
+  "blurb": "Food, drink and the stuff in your fridge.",
+  "tags": [
+    "easy"
+  ],
+  "order": 10,
+  "content": {
+    "categories": [
+      "Breakfast cereals",
+      "Things in a fridge door",
+      "Toast toppings",
+      "Types of cheese",
+      "Things you put in a salad",
+      "Hot drinks",
+      "Soft drinks and fizzy drinks",
+      "Kinds of bread",
+      "Things you cook on a barbecue",
+      "Sauces and condiments",
+      "Fruits that grow on trees",
+      "Takeaway foods",
+      "Things in a pantry",
+      "Vegetables you eat raw",
+      "Sandwich fillings",
+      "Things you bake",
+      "Cooking tools",
+      "Types of potato dish",
+      "Things you dip chips in",
+      "Desserts",
+      "Spices and herbs",
+      "Things that come in a can",
+      "Flavours of crisps",
+      "Foods you eat with your hands",
+      "Types of soup",
+      "Things you find in a lunchbox",
+      "Fast food chains",
+      "Sweets and lollies",
+      "Foods that are yellow",
+      "Things you put on a pizza"
+    ]
+  }
+}

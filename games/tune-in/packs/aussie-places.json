@@ -1,0 +1,193 @@
+{
+  "id": "aussie-places",
+  "title": "Where in Oz",
+  "emoji": "🌏",
+  "tags": [
+    "aussie"
+  ],
+  "blurb": "Capital cities, country towns and beaches: where does it sit on the map of Australia?",
+  "content": {
+    "spectrums": [
+      {
+        "left": "Overrated Aussie town",
+        "right": "Underrated Aussie town"
+      },
+      {
+        "left": "Better than Sydney",
+        "right": "Worse than Sydney"
+      },
+      {
+        "left": "Perth: isolated",
+        "right": "Perth: just right"
+      },
+      {
+        "left": "Worth the drive to the coast",
+        "right": "Not worth the drive"
+      },
+      {
+        "left": "Proper beach town",
+        "right": "Just a car park by the sea"
+      },
+      {
+        "left": "Melbourne weather",
+        "right": "Perth weather"
+      },
+      {
+        "left": "A pub with a view",
+        "right": "A view with no pub"
+      },
+      {
+        "left": "Outback adventure",
+        "right": "Outback nightmare"
+      },
+      {
+        "left": "Brisbane humid",
+        "right": "Hobart chilly"
+      },
+      {
+        "left": "Tourist trap",
+        "right": "Local secret"
+      },
+      {
+        "left": "Better as a day trip",
+        "right": "Better as a week away"
+      },
+      {
+        "left": "Road trip classic",
+        "right": "Never driving there again"
+      },
+      {
+        "left": "Adelaide: hidden gem",
+        "right": "Adelaide: overlooked for a reason"
+      },
+      {
+        "left": "Gold Coast: a laugh",
+        "right": "Gold Coast: too much"
+      },
+      {
+        "left": "Cairns: paradise",
+        "right": "Cairns: too hot to enjoy"
+      },
+      {
+        "left": "Canberra: underrated",
+        "right": "Canberra: overrated"
+      },
+      {
+        "left": "Darwin: peak adventure",
+        "right": "Darwin: too sticky"
+      },
+      {
+        "left": "Tasmania: a bucket-list trip",
+        "right": "Tasmania: too far for a weekend"
+      },
+      {
+        "left": "Bush walk that is lovely",
+        "right": "Bush walk that is a slog"
+      },
+      {
+        "left": "Caravan park holiday",
+        "right": "Resort holiday"
+      },
+      {
+        "left": "Camping at its best",
+        "right": "Camping at its worst"
+      },
+      {
+        "left": "A town with one pub",
+        "right": "A town with three bakeries"
+      },
+      {
+        "left": "Big Thing worth stopping at",
+        "right": "Big Thing not worth the stop"
+      },
+      {
+        "left": "The Nullarbor: epic",
+        "right": "The Nullarbor: endless"
+      },
+      {
+        "left": "Where you would retire",
+        "right": "Where you would never retire"
+      },
+      {
+        "left": "Great for a bucks weekend",
+        "right": "Great for a quiet weekend"
+      },
+      {
+        "left": "Perfect for a first caravan trip",
+        "right": "Needs a four-wheel drive"
+      },
+      {
+        "left": "Best surf break",
+        "right": "Best swimming beach"
+      },
+      {
+        "left": "The good side of the river",
+        "right": "The other side of the river"
+      },
+      {
+        "left": "Sunrise spot",
+        "right": "Sunset spot"
+      },
+      {
+        "left": "Worth a long weekend",
+        "right": "Worth a whole week"
+      },
+      {
+        "left": "Fish and chips by the water",
+        "right": "Fancy dinner on the water"
+      },
+      {
+        "left": "Country pub counter meal",
+        "right": "City pub counter meal"
+      },
+      {
+        "left": "Bakery stop on the highway",
+        "right": "Servo stop on the highway"
+      },
+      {
+        "left": "Where the footy crowd is loudest",
+        "right": "Where nobody cares about footy"
+      },
+      {
+        "left": "The best lookout",
+        "right": "The most crowded lookout"
+      },
+      {
+        "left": "Peak summer holiday spot",
+        "right": "Peak winter getaway"
+      },
+      {
+        "left": "Small town: charming",
+        "right": "Small town: nothing to do"
+      },
+      {
+        "left": "Big city: buzzing",
+        "right": "Big city: exhausting"
+      },
+      {
+        "left": "Ferry ride worth taking",
+        "right": "Ferry ride to skip"
+      },
+      {
+        "left": "Best pie in the country",
+        "right": "Worst pie in the country"
+      },
+      {
+        "left": "Great markets",
+        "right": "Overpriced markets"
+      },
+      {
+        "left": "Where my family goes every year",
+        "right": "Where I have never been"
+      },
+      {
+        "left": "A suburb that is up and coming",
+        "right": "A suburb that has peaked"
+      },
+      {
+        "left": "Waterfront worth paying for",
+        "right": "Waterfront not worth the price"
+      }
+    ]
+  }
+}

@@ -41,7 +41,7 @@ export async function pass({ page, variant, h }) {
   // other game's pass driver), so match on the moment's title (teamShot's
   // "<Team> takes shots", always present) rather than the Bomb "why" text in
   // its sub-line, which the auto-dismiss handler does not keep around.
-  await page.locator('.cw-final .cw-win').waitFor();
+  await page.locator('.cw-final .mt-winner').waitFor();
   if (variant !== 'standard' && !(await page.locator('.cw-final .drink').count())) throw new Error('no drinks on the final screen');
   if (variant === 'deadly') await h.expectMoment(page, /takes shots/i, 'deadly-takeover');
   await h.shot(page, 'final');
@@ -62,7 +62,7 @@ export async function room({ players, tv, variant, h }) {
   await h.shot(tv, 'tv-guess');
   const tapper = await tapWord(players, bombWord);
   await h.shot(tapper, 'bomb-tap');
-  for (const p of [...players, tv]) await p.locator('.cw-final .cw-win').waitFor({ timeout: 10_000 });
+  for (const p of [...players, tv]) await p.locator('.cw-final .mt-winner').waitFor({ timeout: 10_000 });
   if (variant !== 'standard') {
     let sawDrink = false;
     for (const p of players) if (await p.locator('.cw-final .drink').count()) sawDrink = true;

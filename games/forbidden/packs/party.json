@@ -1,0 +1,401 @@
+{
+  "id": "party",
+  "title": "Party Time",
+  "emoji": "🎉",
+  "blurb": "Streamers, speeches and the one mate who never leaves.",
+  "order": 90,
+  "content": {
+    "cards": [
+      {
+        "word": "Balloon",
+        "taboo": [
+          "air",
+          "float",
+          "pop",
+          "helium",
+          "party"
+        ]
+      },
+      {
+        "word": "Birthday cake",
+        "taboo": [
+          "candles",
+          "slice",
+          "sing",
+          "blow",
+          "icing"
+        ]
+      },
+      {
+        "word": "Piñata",
+        "taboo": [
+          "stick",
+          "candy",
+          "hit",
+          "hang",
+          "blindfold"
+        ]
+      },
+      {
+        "word": "Confetti",
+        "taboo": [
+          "paper",
+          "throw",
+          "colourful",
+          "wedding",
+          "scatter"
+        ]
+      },
+      {
+        "word": "Dance floor",
+        "taboo": [
+          "boogie",
+          "music",
+          "disco",
+          "club",
+          "move"
+        ]
+      },
+      {
+        "word": "Karaoke",
+        "taboo": [
+          "sing",
+          "microphone",
+          "lyrics",
+          "bar",
+          "screen"
+        ]
+      },
+      {
+        "word": "Hangover",
+        "taboo": [
+          "headache",
+          "morning",
+          "drinking",
+          "sick",
+          "night"
+        ]
+      },
+      {
+        "word": "Disco ball",
+        "taboo": [
+          "sparkle",
+          "mirrors",
+          "spin",
+          "dance",
+          "light"
+        ]
+      },
+      {
+        "word": "Fancy dress",
+        "taboo": [
+          "costume",
+          "party",
+          "theme",
+          "outfit",
+          "dressed"
+        ]
+      },
+      {
+        "word": "Wedding",
+        "taboo": [
+          "bride",
+          "groom",
+          "marry",
+          "ring",
+          "church"
+        ]
+      },
+      {
+        "word": "Speech",
+        "taboo": [
+          "microphone",
+          "talk",
+          "toast",
+          "audience",
+          "podium"
+        ]
+      },
+      {
+        "word": "Toast",
+        "taboo": [
+          "cheers",
+          "glass",
+          "speech",
+          "clink",
+          "raise"
+        ]
+      },
+      {
+        "word": "Champagne",
+        "taboo": [
+          "bubbles",
+          "cork",
+          "pop",
+          "fizz",
+          "celebrate"
+        ]
+      },
+      {
+        "word": "Guest list",
+        "taboo": [
+          "invite",
+          "names",
+          "party",
+          "door",
+          "invited"
+        ]
+      },
+      {
+        "word": "Party hat",
+        "taboo": [
+          "cone",
+          "head",
+          "birthday",
+          "pointy",
+          "elastic"
+        ]
+      },
+      {
+        "word": "Sleepover",
+        "taboo": [
+          "pyjamas",
+          "friends",
+          "night",
+          "bed",
+          "kids"
+        ]
+      },
+      {
+        "word": "Surprise party",
+        "taboo": [
+          "secret",
+          "shout",
+          "hidden",
+          "birthday",
+          "jump"
+        ]
+      },
+      {
+        "word": "Streamers",
+        "taboo": [
+          "paper",
+          "hang",
+          "colourful",
+          "decorate",
+          "party"
+        ]
+      },
+      {
+        "word": "Gift wrap",
+        "taboo": [
+          "present",
+          "paper",
+          "ribbon",
+          "tape",
+          "birthday"
+        ]
+      },
+      {
+        "word": "Present",
+        "taboo": [
+          "gift",
+          "wrapped",
+          "birthday",
+          "open",
+          "box"
+        ]
+      },
+      {
+        "word": "Barbecue",
+        "taboo": [
+          "grill",
+          "sausage",
+          "outdoor",
+          "summer",
+          "tongs"
+        ]
+      },
+      {
+        "word": "Cocktail",
+        "taboo": [
+          "drink",
+          "umbrella",
+          "mix",
+          "bar",
+          "glass"
+        ]
+      },
+      {
+        "word": "Playlist",
+        "taboo": [
+          "songs",
+          "music",
+          "shuffle",
+          "tracks",
+          "speaker"
+        ]
+      },
+      {
+        "word": "Bouncy castle",
+        "taboo": [
+          "jump",
+          "inflatable",
+          "kids",
+          "air",
+          "party"
+        ]
+      },
+      {
+        "word": "Photo booth",
+        "taboo": [
+          "props",
+          "pictures",
+          "strip",
+          "curtain",
+          "snap"
+        ]
+      },
+      {
+        "word": "Dress code",
+        "taboo": [
+          "wear",
+          "formal",
+          "invitation",
+          "outfit",
+          "theme"
+        ]
+      },
+      {
+        "word": "Plus one",
+        "taboo": [
+          "guest",
+          "date",
+          "bring",
+          "extra",
+          "wedding"
+        ]
+      },
+      {
+        "word": "After party",
+        "taboo": [
+          "later",
+          "continue",
+          "night",
+          "event",
+          "home"
+        ]
+      },
+      {
+        "word": "Jelly",
+        "taboo": [
+          "wobble",
+          "party",
+          "dessert",
+          "set",
+          "kids"
+        ]
+      },
+      {
+        "word": "Party bag",
+        "taboo": [
+          "lolly",
+          "goodies",
+          "leaving",
+          "birthday",
+          "take"
+        ]
+      },
+      {
+        "word": "Bachelor party",
+        "taboo": [
+          "groom",
+          "last",
+          "night",
+          "wedding",
+          "mates"
+        ]
+      },
+      {
+        "word": "New Year",
+        "taboo": [
+          "midnight",
+          "countdown",
+          "resolution",
+          "fireworks",
+          "december"
+        ]
+      },
+      {
+        "word": "Cheers",
+        "taboo": [
+          "toast",
+          "glass",
+          "clink",
+          "drink",
+          "health"
+        ]
+      },
+      {
+        "word": "Candles",
+        "taboo": [
+          "birthday",
+          "wax",
+          "blow",
+          "flame",
+          "wish"
+        ]
+      },
+      {
+        "word": "Invitation",
+        "taboo": [
+          "invite",
+          "card",
+          "rsvp",
+          "party",
+          "send"
+        ]
+      },
+      {
+        "word": "Bartender",
+        "taboo": [
+          "drinks",
+          "bar",
+          "mix",
+          "pour",
+          "cocktail"
+        ]
+      },
+      {
+        "word": "Fireworks",
+        "taboo": [
+          "bang",
+          "sky",
+          "night",
+          "sparkle",
+          "explosion"
+        ]
+      },
+      {
+        "word": "Slow dance",
+        "taboo": [
+          "couple",
+          "romantic",
+          "music",
+          "sway",
+          "prom"
+        ]
+      },
+      {
+        "word": "Midnight",
+        "taboo": [
+          "twelve",
+          "evening",
+          "late",
+          "clock",
+          "dark"
+        ]
+      }
+    ]
+  }
+}

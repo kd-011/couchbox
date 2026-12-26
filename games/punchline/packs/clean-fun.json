@@ -1,0 +1,175 @@
+{
+  "id": "clean-fun",
+  "title": "Clean Fun",
+  "emoji": "🧸",
+  "blurb": "All ages, no rude bits. Safe for the whole family.",
+  "tags": [
+    "clean",
+    "family"
+  ],
+  "order": 40,
+  "content": {
+    "prompts": [
+      {
+        "id": "cf01",
+        "text": "A terrible name for a hamster"
+      },
+      {
+        "id": "cf02",
+        "text": "The worst thing to find in your lunchbox"
+      },
+      {
+        "id": "cf03",
+        "text": "What the cat is plotting at 3am"
+      },
+      {
+        "id": "cf04",
+        "text": "A rejected superhero whose only power is mild inconvenience"
+      },
+      {
+        "id": "cf05",
+        "text": "The worst birthday present for a grandparent"
+      },
+      {
+        "id": "cf06",
+        "text": "What the dog says when you come home"
+      },
+      {
+        "id": "cf07",
+        "text": "A silly name for a new kind of sandwich"
+      },
+      {
+        "id": "cf08",
+        "text": "The worst thing to hear at a school assembly"
+      },
+      {
+        "id": "cf09",
+        "text": "What the teacher really says when the class is loud"
+      },
+      {
+        "id": "cf10",
+        "text": "A name for a very slow snail"
+      },
+      {
+        "id": "cf11",
+        "text": "The most useless superpower"
+      },
+      {
+        "id": "cf12",
+        "text": "The worst thing to put on a pizza"
+      },
+      {
+        "id": "cf13",
+        "text": "A bad name for a pirate ship"
+      },
+      {
+        "id": "cf14",
+        "text": "What the toys do when you leave the room"
+      },
+      {
+        "id": "cf15",
+        "text": "A terrible excuse for not doing your homework"
+      },
+      {
+        "id": "cf16",
+        "text": "The worst thing to say to a clown"
+      },
+      {
+        "id": "cf17",
+        "text": "Something you should never feed a goldfish"
+      },
+      {
+        "id": "cf18",
+        "text": "What the moon thinks about us"
+      },
+      {
+        "id": "cf19",
+        "text": "A silly rule for a family board game"
+      },
+      {
+        "id": "cf20",
+        "text": "The worst pet to take on a bus"
+      },
+      {
+        "id": "cf21",
+        "text": "A new holiday that should exist"
+      },
+      {
+        "id": "cf22",
+        "text": "What the pillow whispers to you at night"
+      },
+      {
+        "id": "cf23",
+        "text": "A very bad name for a bakery"
+      },
+      {
+        "id": "cf24",
+        "text": "The worst place to hide during hide and seek"
+      },
+      {
+        "id": "cf25",
+        "text": "What your teddy bear thinks about your haircut"
+      },
+      {
+        "id": "cf26",
+        "text": "The worst talent to show at a talent show"
+      },
+      {
+        "id": "cf27",
+        "text": "A ridiculous thing a dragon might say at breakfast"
+      },
+      {
+        "id": "cf28",
+        "text": "What the spoon said to the fork"
+      },
+      {
+        "id": "cf29",
+        "text": "A terrible name for a cartoon dinosaur"
+      },
+      {
+        "id": "cf30",
+        "text": "The worst thing to hear from the school bus driver"
+      },
+      {
+        "id": "cf31",
+        "text": "Something that would make a terrible umbrella"
+      },
+      {
+        "id": "cf32",
+        "text": "The worst thing to sneeze out"
+      },
+      {
+        "id": "cf33",
+        "text": "A silly name for a baby giraffe"
+      },
+      {
+        "id": "cf34",
+        "text": "What your shoes say to each other all day"
+      },
+      {
+        "id": "cf35",
+        "text": "The worst reason to be late for the school bus"
+      },
+      {
+        "id": "cf36",
+        "text": "A new flavour of toothpaste nobody asked for"
+      },
+      {
+        "id": "cf37",
+        "text": "The most boring superhero team"
+      },
+      {
+        "id": "cf38",
+        "text": "The worst thing to build with blocks"
+      },
+      {
+        "id": "cf39",
+        "text": "What the wizard's pet owl is thinking"
+      },
+      {
+        "id": "cf40",
+        "text": "The strangest thing to put in a sandwich"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 // Werewolf: secret roles, a night of private hunting and watching, a day of
-// public accusation. Phases: night -> day -> discuss -> vote -> result ->
-// (night again) or final.
+// public accusation. Phases: dusk (count-in) -> night -> day -> discuss ->
+// vote -> result -> (dusk again) or final.
 //
 // Secrecy model: state.roles holds everyone's true role for the whole game,
 // server-side only. It never appears in a view until a player dies (their
@@ -15,6 +15,8 @@ import {
 } from '../_kit/kit.js';
 
 const DISCUSS_MS = 3 * 60_000;
+// 3, 2, 1, Go: everyone closes their eyes before the night clock starts.
+const DUSK_MS = 4000;
 
 export const meta = {
   id: 'werewolf',
@@ -39,7 +41,7 @@ export const meta = {
     {
       key: 'werewolves', label: 'Werewolves', type: 'choice', default: 'auto',
       choices: [{ value: 'auto', label: 'Auto' }, { value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }],
-      help: 'Auto: 1 under 8 players, 2 from 8, 3 from 12. Always kept a minority.',
+      help: 'Auto: 1 under 7 players, 2 from 7, 3 from 12. Always kept a minority.',
     },
     { key: 'seer', label: 'Seer', type: 'toggle', default: true },
     { key: 'doctor', label: 'Doctor', type: 'toggle', default: true },
@@ -57,12 +59,23 @@ const inGame = (state, id) => state.players.some((p) => p.id === id);
 const alive = (state) => ids(state).filter((id) => !state.dead[id]);
 const isAlive = (state, id) => inGame(state, id) && !state.dead[id];
 
-// How many wolves for n players: the Imposter scaling, but always clamped so
-// wolves stay a strict minority of the table.
+// How many wolves for n players: 1 under 7, 2 from 7, 3 from 12, always
+// clamped so wolves stay a strict minority of the table.
 function werewolfCount(n, choice) {
   const maxSafe = Math.max(1, Math.ceil(n / 2) - 1);
-  const want = choice === 'auto' ? (n >= 12 ? 3 : n >= 8 ? 2 : 1) : Number(choice) || 1;
+  const want = choice === 'auto' ? (n >= 12 ? 3 : n >= 7 ? 2 : 1) : Number(choice) || 1;
   return clamp(want, 1, maxSafe);
+}
+
+// What is in the box for n players: the default a table gets with no set-up
+// (6: 1 wolf, seer, doctor, 3 villagers. 7: 2 wolves. 8: 2 wolves, 4 villagers).
+// The key is `wolves`, not the role name, so a view that carries it never
+// trips the secrecy tests' check for the role string.
+export function roleSet(n, options) {
+  const wolves = werewolfCount(n, options.werewolves);
+  const seer = options.seer && n - wolves >= 1 ? 1 : 0;
+  const doctor = options.doctor && n - wolves - seer >= 1 ? 1 : 0;
+  return { wolves, seer, doctor, villagers: n - wolves - seer - doctor };
 }
 
 function tally(votes) {
@@ -83,8 +96,13 @@ function startNight(state, ctx) {
   state.seerPick = null;
   state.lastNightResult = null;
   state.result = null;
+  state.phase = 'dusk';
+  startTimer(state, DUSK_MS, ctx.now, 'duskTimeUp');
+}
+
+function beginNight(state, now) {
   state.phase = 'night';
-  startTimer(state, state.options.nightSeconds * 1000, ctx.now, 'nightTimeUp');
+  startTimer(state, state.options.nightSeconds * 1000, now, 'nightTimeUp');
 }
 
 // Fresh roles for everyone currently in the game (used by init and playAgain).
@@ -97,14 +115,10 @@ function dealNewGame(state, ctx) {
   }
   state.waiting = [];
   const shuffled = shuffle(ids(state), ctx.rng);
-  const wolfN = werewolfCount(shuffled.length, state.options.werewolves);
-  const wolves = shuffled.slice(0, wolfN);
-  let rest = shuffled.slice(wolfN);
+  const set = roleSet(shuffled.length, state.options);
   const roles = {};
-  for (const id of wolves) roles[id] = 'werewolf';
-  if (state.options.seer && rest.length) { roles[rest[0]] = 'seer'; rest = rest.slice(1); }
-  if (state.options.doctor && rest.length) { roles[rest[0]] = 'doctor'; rest = rest.slice(1); }
-  for (const id of rest) roles[id] = 'villager';
+  const deal = [['werewolf', set.wolves], ['seer', set.seer], ['doctor', set.doctor]].flatMap(([r, n]) => Array(n).fill(r));
+  shuffled.forEach((id, i) => { roles[id] = deal[i] || 'villager'; });
   state.roles = roles;
   state.dead = {};
   state.seerHistory = {};
@@ -261,6 +275,10 @@ export function act(state, a, ctx) {
       if (nightDone(state)) resolveNight(state, ctx);
       return;
     }
+    case 'duskTimeUp':
+      if (!a.system) return fail('Only the clock can do that.');
+      if (state.phase === 'dusk') beginNight(state, ctx.now);
+      return;
     case 'nightTimeUp':
       if (!a.system) return fail('Only the clock can do that.');
       if (state.phase === 'night') resolveNight(state, ctx);
@@ -362,7 +380,7 @@ export function removePlayer(state, id, ctx) {
   checkWin(state);
   // Someone leaving (not dying) can decide the game outright, e.g. the last
   // wolf walks out. There is no death to reveal, so skip straight to final.
-  if (state.winner && (state.phase === 'night' || state.phase === 'discuss' || state.phase === 'vote')) finalize(state);
+  if (state.winner && (state.phase === 'dusk' || state.phase === 'night' || state.phase === 'discuss' || state.phase === 'vote')) finalize(state);
 }
 
 function common(state) {
@@ -375,6 +393,7 @@ function common(state) {
     alive: alive(state),
     dead: ids(state).filter((id) => state.dead[id]),
     werewolfCount: roleCounts.filter((r) => r === 'werewolf').length,
+    roleSet: { wolves: roleCounts.filter((x) => x === 'werewolf').length, seer: roleCounts.filter((x) => x === 'seer').length, doctor: roleCounts.filter((x) => x === 'doctor').length, villagers: roleCounts.filter((x) => x === 'villager').length },
     rolesEnabled: { seer: !!state.options.seer, doctor: !!state.options.doctor },
     timer: state.timer || null,
     winner: state.winner || null,

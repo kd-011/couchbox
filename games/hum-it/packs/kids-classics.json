@@ -1,0 +1,191 @@
+{
+  "id": "kids-classics",
+  "title": "Kids and Nursery",
+  "emoji": "🧸",
+  "blurb": "Wiggles, nursery rhymes, Christmas and Waltzing Matilda.",
+  "tags": [
+    "kids",
+    "aussie"
+  ],
+  "order": 110,
+  "content": {
+    "songs": [
+      {
+        "title": "Waltzing Matilda",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Kookaburra Sits in the Old Gum Tree",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Click Go the Shears",
+        "artist": "Traditional"
+      },
+      {
+        "title": "I Am Australian",
+        "artist": "The Seekers"
+      },
+      {
+        "title": "Twinkle Twinkle Little Star",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Old MacDonald Had a Farm",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Row, Row, Row Your Boat",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Baa Baa Black Sheep",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Incy Wincy Spider",
+        "artist": "Traditional"
+      },
+      {
+        "title": "The Wheels on the Bus",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Happy Birthday to You",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Jingle Bells",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Silent Night",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Rudolph the Red-Nosed Reindeer",
+        "artist": "Gene Autry"
+      },
+      {
+        "title": "Hot Potato",
+        "artist": "The Wiggles"
+      },
+      {
+        "title": "Fruit Salad",
+        "artist": "The Wiggles"
+      },
+      {
+        "title": "Rock-a-Bye Your Bear",
+        "artist": "The Wiggles"
+      },
+      {
+        "title": "Toot Toot, Chugga Chugga, Big Red Car",
+        "artist": "The Wiggles"
+      },
+      {
+        "title": "Do the Propeller!",
+        "artist": "The Wiggles"
+      },
+      {
+        "title": "Bananas in Pyjamas",
+        "artist": "Bananas in Pyjamas"
+      },
+      {
+        "title": "Down by the Bay",
+        "artist": "Raffi"
+      },
+      {
+        "title": "Baby Beluga",
+        "artist": "Raffi"
+      },
+      {
+        "title": "The Hokey Pokey",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Head, Shoulders, Knees and Toes",
+        "artist": "Traditional"
+      },
+      {
+        "title": "If You're Happy and You Know It",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Five Little Ducks",
+        "artist": "Traditional"
+      },
+      {
+        "title": "London Bridge Is Falling Down",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Mary Had a Little Lamb",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Hickory Dickory Dock",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Pop Goes the Weasel",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Three Blind Mice",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Oranges and Lemons",
+        "artist": "Traditional"
+      },
+      {
+        "title": "The Grand Old Duke of York",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Jack and Jill",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Hey Diddle Diddle",
+        "artist": "Traditional"
+      },
+      {
+        "title": "Ring a Ring o' Roses",
+        "artist": "Traditional"
+      },
+      {
+        "title": "You've Got a Friend in Me",
+        "artist": "Randy Newman"
+      },
+      {
+        "title": "A Whole New World",
+        "artist": "Peabo Bryson and Regina Belle"
+      },
+      {
+        "title": "Circle of Life",
+        "artist": "Elton John"
+      },
+      {
+        "title": "How Far I'll Go",
+        "artist": "Auli'i Cravalho"
+      },
+      {
+        "title": "We Don't Talk About Bruno",
+        "artist": "Encanto Cast"
+      },
+      {
+        "title": "Baby Shark",
+        "artist": "Pinkfong"
+      },
+      {
+        "title": "Frosty the Snowman",
+        "artist": "Gene Autry"
+      },
+      {
+        "title": "Jingle Bell Rock",
+        "artist": "Bobby Helms"
+      }
+    ]
+  }
+}

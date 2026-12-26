@@ -1,0 +1,58 @@
+{
+  "id": "office-life",
+  "title": "Office Life",
+  "emoji": "💼",
+  "blurb": "Meetings, memos and the break room: forfeits for the nine to five.",
+  "tags": [
+    "work"
+  ],
+  "order": 20,
+  "content": {
+    "small": [
+      "Say \"circling back\" at the start of every sentence until the next flip.",
+      "Give a one word status update on your life.",
+      "Do an air high five with everyone in the room.",
+      "Answer an imaginary phone call in your best work voice.",
+      "Pretend to type an urgent email at top speed for ten seconds.",
+      "Stand up and say \"let's take this offline\" to someone.",
+      "Rate your own performance out of ten with a straight face.",
+      "Greet each player with a firm and formal handshake.",
+      "Nod seriously at everything anyone says for one card.",
+      "Say \"per my last email\" to the next person who speaks to you.",
+      "Give a thumbs up to every card that flips.",
+      "Do a polite fake laugh at the next joke, however bad.",
+      "Sit at attention like it is your first day.",
+      "Say thank you to every person who looks at you."
+    ],
+    "medium": [
+      "Run a two minute meeting about why you busted, with an agenda.",
+      "Do a performance review of the person on your left, kindly.",
+      "Give a presentation on the pot you just lost, with hand gestures.",
+      "Write a resignation speech and read it to the room.",
+      "Interview the person on your right for a job they clearly do not want.",
+      "Act out a day at the office in thirty seconds.",
+      "Announce a new company policy and make everyone agree.",
+      "Do your best impression of a boss walking in on a mistake.",
+      "Describe your job as if it were an action movie.",
+      "Give a motivational speech about cashing out, as an executive.",
+      "Introduce every player as a fake department head.",
+      "Pitch a ridiculous product to the room in under a minute.",
+      "Make a toast to the break room fridge."
+    ],
+    "big": [
+      "Run a full town hall about the game, with questions from the floor.",
+      "Perform a dramatic office romance scene with a stapler.",
+      "Read the results of your streak like a news presenter.",
+      "Interview three players for the role of your assistant, thoroughly.",
+      "Sing a farewell song for the colleague who just left, with feeling.",
+      "Perform a corporate team building exercise with everyone in the room.",
+      "Present your five year plan as a stand up comedy set.",
+      "Give an awards speech for Employee of the Month, accepting for yourself.",
+      "Perform a dramatic reading of an imaginary memo about the kitchen.",
+      "Be the room's receptionist until the next big bust, answering questions in character.",
+      "Do a conference call with an imaginary client who keeps cutting out.",
+      "Hold a stand-up meeting where nobody sits for a full minute.",
+      "Give a heartfelt farewell speech to the pot you lost."
+    ]
+  }
+}

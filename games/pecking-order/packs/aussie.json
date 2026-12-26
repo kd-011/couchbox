@@ -1,0 +1,219 @@
+{
+  "id": "aussie",
+  "title": "Arvo",
+  "emoji": "🦘",
+  "blurb": "Servos, beaches, bush and backyard cricket.",
+  "tags": [
+    "aussie"
+  ],
+  "order": 40,
+  "content": {
+    "themes": [
+      {
+        "topic": "Things to do at the beach",
+        "low": "Boring",
+        "high": "Peak Australia"
+      },
+      {
+        "topic": "Snags in bread",
+        "low": "Burnt",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Spiders in the house",
+        "low": "Tiny",
+        "high": "Run"
+      },
+      {
+        "topic": "Backyard cricket rules",
+        "low": "Cheating",
+        "high": "Fair"
+      },
+      {
+        "topic": "Things to say at the servo",
+        "low": "Strange",
+        "high": "Local"
+      },
+      {
+        "topic": "Thongs",
+        "low": "Blistering",
+        "high": "Comfortable"
+      },
+      {
+        "topic": "Road trip snacks",
+        "low": "Sad",
+        "high": "Champions"
+      },
+      {
+        "topic": "Heat levels in Perth",
+        "low": "Pleasant",
+        "high": "Surface of the sun"
+      },
+      {
+        "topic": "Pub names",
+        "low": "Boring",
+        "high": "Iconic"
+      },
+      {
+        "topic": "Long weekend plans",
+        "low": "Washing",
+        "high": "Beach and barbecue"
+      },
+      {
+        "topic": "Flies at the barbecue",
+        "low": "Occasional",
+        "high": "Biblical"
+      },
+      {
+        "topic": "Ute loads",
+        "low": "Light",
+        "high": "Shocking"
+      },
+      {
+        "topic": "Public holidays",
+        "low": "Pointless",
+        "high": "Sacred"
+      },
+      {
+        "topic": "Beach cricket bats",
+        "low": "Plastic",
+        "high": "Willow"
+      },
+      {
+        "topic": "Things to find in the shed",
+        "low": "Rubbish",
+        "high": "Treasure"
+      },
+      {
+        "topic": "Mowing the lawn",
+        "low": "Chore",
+        "high": "Therapy"
+      },
+      {
+        "topic": "Pavlova toppings",
+        "low": "Strange",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Outback distances",
+        "low": "Walking",
+        "high": "Not walking"
+      },
+      {
+        "topic": "Surf conditions",
+        "low": "Flat",
+        "high": "Epic"
+      },
+      {
+        "topic": "Sunscreen applications",
+        "low": "Missed spots",
+        "high": "Perfect coverage"
+      },
+      {
+        "topic": "Bush walks",
+        "low": "Death march",
+        "high": "Heaven"
+      },
+      {
+        "topic": "Snake sightings",
+        "low": "Tiny",
+        "high": "Serious"
+      },
+      {
+        "topic": "Dunny visits",
+        "low": "Quick",
+        "high": "Concerning"
+      },
+      {
+        "topic": "Aussie slang",
+        "low": "Cringe",
+        "high": "Fair dinkum"
+      },
+      {
+        "topic": "Fishing trips",
+        "low": "Skunked",
+        "high": "Biggest ever"
+      },
+      {
+        "topic": "Ways to say hello",
+        "low": "Rude",
+        "high": "Friendly"
+      },
+      {
+        "topic": "Paddling pool temperatures",
+        "low": "Freezing",
+        "high": "Soup"
+      },
+      {
+        "topic": "Roadside signs",
+        "low": "Boring",
+        "high": "Terrifying"
+      },
+      {
+        "topic": "Camping spots",
+        "low": "Unlucky",
+        "high": "Dream"
+      },
+      {
+        "topic": "Showers at the camping ground",
+        "low": "Tragic",
+        "high": "Lovely"
+      },
+      {
+        "topic": "School camp memories",
+        "low": "Nightmare",
+        "high": "Golden"
+      },
+      {
+        "topic": "Seagull behaviour",
+        "low": "Polite",
+        "high": "Criminal"
+      },
+      {
+        "topic": "Cooler contents",
+        "low": "Warm",
+        "high": "Frosty"
+      },
+      {
+        "topic": "Dog park rules",
+        "low": "Strict",
+        "high": "Lawless"
+      },
+      {
+        "topic": "Country pubs",
+        "low": "Scary",
+        "high": "Lovely"
+      },
+      {
+        "topic": "Summer storms",
+        "low": "Gentle",
+        "high": "Biblical"
+      },
+      {
+        "topic": "Neighbours",
+        "low": "Quiet",
+        "high": "Mad"
+      },
+      {
+        "topic": "Tradie lunches",
+        "low": "Light",
+        "high": "Heroic"
+      },
+      {
+        "topic": "Beach parking",
+        "low": "Easy",
+        "high": "Impossible"
+      },
+      {
+        "topic": "Sausage sizzles",
+        "low": "Burnt",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Meat pie fillings",
+        "low": "Mystery",
+        "high": "Gold"
+      }
+    ]
+  }
+}

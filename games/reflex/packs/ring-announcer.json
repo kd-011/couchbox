@@ -1,0 +1,62 @@
+{
+  "id": "ring-announcer",
+  "title": "Ring Announcer",
+  "emoji": "🥊",
+  "blurb": "Big voice, bigger entrances, ten seconds of glory.",
+  "tags": [
+    "silly"
+  ],
+  "order": 20,
+  "content": {
+    "win": [
+      "And the winner, by a clean knockout of the clock!",
+      "Down went the challenger, and up went the thumb!",
+      "A swift, savage and entirely legal victory!",
+      "Fastest fingers in the building, ladies and gentlemen!",
+      "That was over before the bell stopped ringing!",
+      "A crushing win, delivered with style!",
+      "The crowd goes wild, and so it should!",
+      "Pound for pound, the quickest thumb in the room!"
+    ],
+    "photo": [
+      "A split decision by a single heartbeat!",
+      "The judges needed a magnifying glass for that one!",
+      "A hair separated them, ladies and gentlemen!",
+      "What a fight! What a finish! What a margin!",
+      "So close the ref wanted a second opinion!",
+      "Both fighters landed it, and one landed first!",
+      "Down to the wire and over the line by a whisker!",
+      "A thriller, decided in the blink of an eye!"
+    ],
+    "foul": [
+      "Low blow! Well, early blow. That is a foul!",
+      "Hit before the bell! The referee waves it off!",
+      "A penalty for the eager beaver in the corner!",
+      "You cannot swing before the bell, champ!",
+      "Jumped the bell, and the crowd boos!",
+      "Disqualified for being far too keen!",
+      "The bell had not rung, and neither had common sense!",
+      "An illegal start, and the corner knows it!"
+    ],
+    "slow": [
+      "The bell rang and nobody came out swinging!",
+      "Both fighters left the ring in spirit!",
+      "A snoozefest, ladies and gentlemen! A snoozefest!",
+      "The crowd was ready, the fighters were not!",
+      "Not a punch thrown. Not a thumb lifted!",
+      "The referee is checking for a pulse in both corners!",
+      "A draw by sheer lack of effort!",
+      "The only knockout was the boredom!"
+    ],
+    "crown": [
+      "And still the undisputed champion of the lounge room!",
+      "The belt goes round the waist of a legend!",
+      "All the way through, and nobody laid a glove on them!",
+      "A champion is crowned, and the crowd is on its feet!",
+      "Take your belt, champ. You earned every inch of it!",
+      "The final bell, and the new king of the ring!",
+      "A reign begins tonight, folks!",
+      "The greatest of the night, and not a close one!"
+    ]
+  }
+}

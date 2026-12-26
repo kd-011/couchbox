@@ -1,0 +1,150 @@
+{
+  "id": "office-party",
+  "title": "Office Party",
+  "emoji": "💼",
+  "blurb": "Meetings, deadlines and the shared fridge. After-work edition.",
+  "tags": [
+    "work"
+  ],
+  "order": 9,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Fire Drill",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "5",
+        "kind": "race",
+        "title": "Floor",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch the floor"
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "8",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "9",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "race",
+        "title": "Stand",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Stand up"
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Policy",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Manager",
+        "text": "The drawer is Manager. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Things on a desk",
+      "Meeting buzzwords",
+      "Office snacks",
+      "Excuses for missing a deadline",
+      "Jobs you could have had",
+      "Things in a stationery cupboard",
+      "Email sign-offs",
+      "Reasons to work from home",
+      "Things you hear in a meeting",
+      "Things in an office kitchen",
+      "Spreadsheet functions",
+      "Ways to avoid a meeting"
+    ],
+    "rhymes": [
+      "desk",
+      "boss",
+      "meet",
+      "plan",
+      "deal",
+      "email",
+      "file",
+      "team",
+      "raise",
+      "break",
+      "shift",
+      "stress"
+    ],
+    "points": [
+      "Most likely to reply all by mistake",
+      "Most likely to be promoted first",
+      "Most likely to nap at their desk",
+      "Most likely to eat someone's lunch",
+      "Most likely to schedule a meeting about a meeting",
+      "Most likely to quit dramatically",
+      "Most likely to start a side hustle",
+      "Most likely to get lost in the building",
+      "Most likely to microwave fish",
+      "Most likely to be on mute and talking",
+      "Most likely to work late for no reason",
+      "Most likely to become CEO"
+    ],
+    "traits": [
+      "I have pretended to be on mute",
+      "I have eaten something from the shared fridge",
+      "I have replied all by mistake",
+      "I have slept at my desk",
+      "I have joined a meeting late and bluffed",
+      "I have said \"per my last email\"",
+      "I have pretended to work when the boss walked past",
+      "I have called in sick when I was not",
+      "I have taken credit for someone else's idea",
+      "I have been in a meeting that should have been an email",
+      "I have printed something personal at work",
+      "I have sent a message to the wrong chat"
+    ]
+  }
+}

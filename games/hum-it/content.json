@@ -1,0 +1,328 @@
+{
+  "songs": [
+    {
+      "title": "You're the Voice",
+      "artist": "John Farnham"
+    },
+    {
+      "title": "Pressure Down",
+      "artist": "John Farnham"
+    },
+    {
+      "title": "Chains",
+      "artist": "Tina Arena"
+    },
+    {
+      "title": "Sorrento Moon",
+      "artist": "Tina Arena"
+    },
+    {
+      "title": "My Island Home",
+      "artist": "Christine Anu"
+    },
+    {
+      "title": "Dumb Things",
+      "artist": "Paul Kelly"
+    },
+    {
+      "title": "To Her Door",
+      "artist": "Paul Kelly"
+    },
+    {
+      "title": "From Little Things Big Things Grow",
+      "artist": "Paul Kelly"
+    },
+    {
+      "title": "Choirgirl",
+      "artist": "Cold Chisel"
+    },
+    {
+      "title": "Listening",
+      "artist": "Pseudo Echo"
+    },
+    {
+      "title": "Hallelujah",
+      "artist": "Leonard Cohen"
+    },
+    {
+      "title": "Lean on Me",
+      "artist": "Bill Withers"
+    },
+    {
+      "title": "Ain't No Sunshine",
+      "artist": "Bill Withers"
+    },
+    {
+      "title": "Lovely Day",
+      "artist": "Bill Withers"
+    },
+    {
+      "title": "Three Little Birds",
+      "artist": "Bob Marley"
+    },
+    {
+      "title": "No Woman No Cry",
+      "artist": "Bob Marley"
+    },
+    {
+      "title": "Is This Love",
+      "artist": "Bob Marley"
+    },
+    {
+      "title": "Could You Be Loved",
+      "artist": "Bob Marley"
+    },
+    {
+      "title": "Redemption Song",
+      "artist": "Bob Marley"
+    },
+    {
+      "title": "What a Wonderful World",
+      "artist": "Louis Armstrong"
+    },
+    {
+      "title": "Fly Me to the Moon",
+      "artist": "Frank Sinatra"
+    },
+    {
+      "title": "New York, New York",
+      "artist": "Frank Sinatra"
+    },
+    {
+      "title": "My Way",
+      "artist": "Frank Sinatra"
+    },
+    {
+      "title": "I Got You Babe",
+      "artist": "Sonny and Cher"
+    },
+    {
+      "title": "Unchained Melody",
+      "artist": "The Righteous Brothers"
+    },
+    {
+      "title": "You've Lost That Lovin' Feelin'",
+      "artist": "The Righteous Brothers"
+    },
+    {
+      "title": "Can't Take My Eyes Off You",
+      "artist": "Frankie Valli"
+    },
+    {
+      "title": "Sherry",
+      "artist": "The Four Seasons"
+    },
+    {
+      "title": "Oh What a Night",
+      "artist": "The Four Seasons"
+    },
+    {
+      "title": "Under the Boardwalk",
+      "artist": "The Drifters"
+    },
+    {
+      "title": "Are You Gonna Go My Way",
+      "artist": "Lenny Kravitz"
+    },
+    {
+      "title": "Fly Away",
+      "artist": "Lenny Kravitz"
+    },
+    {
+      "title": "With or Without You",
+      "artist": "U2"
+    },
+    {
+      "title": "One",
+      "artist": "U2"
+    },
+    {
+      "title": "Where the Streets Have No Name",
+      "artist": "U2"
+    },
+    {
+      "title": "Sunday Bloody Sunday",
+      "artist": "U2"
+    },
+    {
+      "title": "Banana Pancakes",
+      "artist": "Jack Johnson"
+    },
+    {
+      "title": "Better Together",
+      "artist": "Jack Johnson"
+    },
+    {
+      "title": "I'm Yours",
+      "artist": "Jason Mraz"
+    },
+    {
+      "title": "I Won't Give Up",
+      "artist": "Jason Mraz"
+    },
+    {
+      "title": "Lucky",
+      "artist": "Jason Mraz"
+    },
+    {
+      "title": "Bubbly",
+      "artist": "Colbie Caillat"
+    },
+    {
+      "title": "Always Look on the Bright Side of Life",
+      "artist": "Monty Python"
+    },
+    {
+      "title": "Sunny Afternoon",
+      "artist": "The Kinks"
+    },
+    {
+      "title": "Waterloo Sunset",
+      "artist": "The Kinks"
+    },
+    {
+      "title": "Penny Lane",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "Strawberry Fields Forever",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "All You Need Is Love",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "Eleanor Rigby",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "A Hard Day's Night",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "Help!",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "Get Back",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "With a Little Help from My Friends",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "I Want to Hold Your Hand",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "She Loves You",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "Ob-La-Di, Ob-La-Da",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "Blackbird",
+      "artist": "The Beatles"
+    },
+    {
+      "title": "A Whiter Shade of Pale",
+      "artist": "Procol Harum"
+    },
+    {
+      "title": "House of the Rising Sun",
+      "artist": "The Animals"
+    },
+    {
+      "title": "Black Magic Woman",
+      "artist": "Santana"
+    },
+    {
+      "title": "Oye Como Va",
+      "artist": "Santana"
+    },
+    {
+      "title": "La Bamba",
+      "artist": "Ritchie Valens"
+    },
+    {
+      "title": "Tequila",
+      "artist": "The Champs"
+    },
+    {
+      "title": "Wipe Out",
+      "artist": "The Surfaris"
+    },
+    {
+      "title": "Misirlou",
+      "artist": "Dick Dale"
+    },
+    {
+      "title": "Surfin' U.S.A.",
+      "artist": "The Beach Boys"
+    },
+    {
+      "title": "Barbara Ann",
+      "artist": "The Beach Boys"
+    },
+    {
+      "title": "Kokomo",
+      "artist": "The Beach Boys"
+    },
+    {
+      "title": "I Get Around",
+      "artist": "The Beach Boys"
+    },
+    {
+      "title": "Fernando",
+      "artist": "ABBA"
+    },
+    {
+      "title": "Super Trouper",
+      "artist": "ABBA"
+    },
+    {
+      "title": "Chiquitita",
+      "artist": "ABBA"
+    },
+    {
+      "title": "Bad Romance",
+      "artist": "Lady Gaga"
+    },
+    {
+      "title": "Happy Together",
+      "artist": "The Turtles"
+    },
+    {
+      "title": "The Boys Are Back in Town",
+      "artist": "Thin Lizzy"
+    },
+    {
+      "title": "Sunshine of Your Love",
+      "artist": "Cream"
+    },
+    {
+      "title": "Free Fallin'",
+      "artist": "Tom Petty"
+    },
+    {
+      "title": "Learning to Fly",
+      "artist": "Tom Petty"
+    },
+    {
+      "title": "American Girl",
+      "artist": "Tom Petty"
+    },
+    {
+      "title": "Mr. Blue Sky",
+      "artist": "Electric Light Orchestra"
+    },
+    {
+      "title": "Don't Bring Me Down",
+      "artist": "Electric Light Orchestra"
+    }
+  ]
+}

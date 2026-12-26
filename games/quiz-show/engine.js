@@ -63,6 +63,11 @@ const TILES = { quick: 6, standard: 9, full: 12 };
 const ROUND_TYPES = ['multiple', 'buzzer', 'truefalse', 'emoji'];
 const TIMER_MS = { multiple: 15_000, truefalse: 7_000, emoji: 15_000 };
 const TEAM_COLORS = ['#5b8cff', '#ff5d73'];
+// 3, 2, 1 then Go: the question is shown and the clock starts at Go, so speed scoring is fair.
+const COUNT_IN_MS = 3_400;
+
+// What the standings count each contestant's score up from.
+const snapshotScores = (state) => Object.fromEntries(contestantIds(state).map((id) => [id, state.scores[id] || 0]));
 
 const contestantIds = (state) => state.contestants.map((c) => c.id);
 const inContestants = (state, id) => state.contestants.some((c) => c.id === id);
@@ -215,17 +220,25 @@ function buildBoard(state, ctx) {
 
 function startRoundFromTile(state, tile, ctx) {
   const q = drawQuestion(state, ctx, tile.category, tile.type);
+  state.prevScores = snapshotScores(state);
   state.round = {
     tile, question: q, type: tile.type, startedAt: ctx.now,
     answers: {}, buzzOrder: [], buzzWrong: [], buzzActive: null, winner: null,
     resolved: false, scoreDelta: {}, drinks: [], doubled: [], donShots: [], audienceBets: {},
   };
-  if (tile.type === 'buzzer') {
+  state.phase = 'countIn';
+  startTimer(state, COUNT_IN_MS, ctx.now, 'go');
+}
+
+// Go: the question goes up and its clock starts.
+function openRound(state, ctx) {
+  state.round.startedAt = ctx.now;
+  if (state.round.type === 'buzzer') {
     state.phase = 'buzzer';
     startTimer(state, 20_000, ctx.now, 'buzzWaitTimeUp');
   } else {
     state.phase = 'question';
-    startTimer(state, TIMER_MS[tile.type], ctx.now, 'timeUp');
+    startTimer(state, TIMER_MS[state.round.type], ctx.now, 'timeUp');
   }
 }
 
@@ -319,6 +332,7 @@ const normaliseGuess = (s) => String(s || '').toLowerCase().replace(/^(the|a|an)
 /* the final wager */
 
 function startWager(state) {
+  state.prevScores = snapshotScores(state);
   state.round = null;
   state.wager = { bids: {}, question: null, answers: {}, startedAt: 0, drinks: [] };
   state.phase = 'wager-bid';
@@ -467,6 +481,11 @@ export function act(state, a, ctx) {
       if (state.phase === 'buzzer' && state.round.buzzActive) buzzWrong(state, ctx, state.round.buzzActive);
       return;
 
+    case 'go':
+      if (!a.system) return fail('Only the clock can do that.');
+      if (state.phase === 'countIn') openRound(state, ctx);
+      return;
+
     case 'timeUp':
       if (!a.system) return fail('Only the clock can do that.');
       if (state.phase === 'question') resolveQuestion(state);
@@ -566,17 +585,6 @@ export function deadline(state) {
   return timerDeadline(state);
 }
 
-// Host Box: a live buzzer race with nobody in yet turns the box's button
-// into a physical buzzer for whichever player it is assigned to (room mode
-// only; in pass and play the quizmaster already holds the box). See
-// lib/hostbox.mjs buttonModeFor and docs/HOSTBOX-PROTOCOL.md.
-export function boxButton(state) {
-  if (state.mode === 'room' && state.phase === 'buzzer' && !state.round.buzzActive) {
-    return { mode: 'buzzer', label: 'Buzz in', action: { type: 'buzz', payload: null }, asHost: false };
-  }
-  return null;
-}
-
 /* late joiners and leavers */
 
 export function addPlayer(state, player) {
@@ -634,6 +642,7 @@ function common(state) {
     boardLeft: state.board.filter((t) => !t.used).length,
     timer: state.timer || null,
     scores: leaderboard(state, contestantIds(state)),
+    prevScores: state.prevScores || {},
     // Deadly: who is on Double or Nothing, and streaks building towards it.
     don: contestantIds(state).filter((cid) => onDouble(state, cid)),
     streaks: isDeadly(state) ? Object.fromEntries(contestantIds(state).map((cid) => [cid, streaksOf(state)[cid] || 0])) : {},
@@ -645,6 +654,11 @@ function common(state) {
     // it from a contestant's own memberIds.length.
     teamsOn: state.mode === 'pass' || state.teamsOn,
   };
+}
+
+// The tile is public (the board showed it); the question waits for Go.
+function countInViewPublic(state) {
+  return { type: state.round.type, categoryLabel: state.round.tile.label };
 }
 
 function roundViewPublic(state) {
@@ -704,6 +718,9 @@ export function playerView(state, playerId) {
   const mine = state.contestants.find((c) => c.memberIds.includes(playerId));
   const view = { ...base, me: playerId, myContestantId: mine ? mine.id : null };
   switch (state.phase) {
+    case 'countIn':
+      view.round = countInViewPublic(state);
+      return view;
     case 'question':
       view.round = { ...roundViewPublic(state), myAnswer: mine ? state.round.answers[mine.id]?.choice ?? null : null };
       return view;
@@ -736,6 +753,8 @@ export function playerView(state, playerId) {
 export function tvView(state) {
   const base = common(state);
   switch (state.phase) {
+    case 'countIn':
+      return { ...base, round: countInViewPublic(state) };
     case 'question':
       return { ...base, round: roundViewPublic(state) };
     case 'buzzer': {

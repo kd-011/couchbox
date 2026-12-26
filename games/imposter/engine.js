@@ -106,6 +106,8 @@ function deal(state, ctx) {
   state.seen = {};
   state.votes = {};
   state.result = null;
+  // The scores the round starts from, so the result can count the gain up.
+  state.prevScores = Object.fromEntries(ids.map((id) => [id, state.scores[id] || 0]));
   state.phase = 'reveal';
   stopTimer(state);
 }
@@ -282,6 +284,7 @@ function common(state) {
     impostersCount: state.imposters.length,
     timer: state.timer || null,
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
     seen: ids(state).filter((id) => state.seen[id]),
     voted: ids(state).filter((id) => state.votes[id]),
   };

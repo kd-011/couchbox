@@ -18,10 +18,32 @@ function nameList(ids, ui) {
   return n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}`;
 }
 
-// Ask the platform for one confetti burst, once per key.
-function confetti(ui, key) {
-  return ui.raw(`data-fx="confetti" data-fx-key="${ui.esc(key)}"`);
+// "2 wolves, a seer, a doctor, 3 villagers": what is in the box this game.
+function setLine(set) {
+  return [
+    set.wolves === 1 ? '1 wolf' : `${set.wolves} wolves`,
+    set.seer ? 'a seer' : '',
+    set.doctor ? 'a doctor' : '',
+    set.villagers ? (set.villagers === 1 ? '1 villager' : `${set.villagers} villagers`) : '',
+  ].filter(Boolean).join(', ');
 }
+
+// One key per moment, so a replay in a later game still plays.
+const momentKey = (kind, view) => `ww-${kind}-${view.gameKey}-${view.round}`;
+
+// The night clock: one ring at the top of every night screen, whatever the role.
+const nightClock = (view, ui) => ui.countdown(view.timer, { ring: true, size: 120 });
+
+function winnerMoment(view, ui) {
+  const f = view.final;
+  const villageWon = f.winner === 'village';
+  const side = f.alive.filter((id) => (f.roles[id] === 'werewolf') === !villageWon);
+  const sub = villageWon ? 'Every wolf has been found' : 'The pack outnumbers the village';
+  return ui.winner(side.length ? side : f.alive, { title: villageWon ? 'The village wins' : 'The werewolves win', sub, key: `ww-final-${view.gameKey}` });
+}
+
+// Scores reset each game and change only here, so every row counts up from 0.
+const scoreRows = (view, ui) => ui.scores(view.scores, { prev: Object.fromEntries(view.scores.map((r) => [r.id, 0])) });
 
 // The one-line "what do I do now" strip the platform shows under the top
 // bar on phones. Never called for the room TV. It only ever says what this
@@ -34,6 +56,7 @@ export function now(view, ui) {
     return host ? { text: 'Game over. Tap Play again for another', tone: 'act' } : { text: 'Game over. Every role is revealed', tone: 'watch' };
   }
   const decided = !!view.winner;
+  if (view.phase === 'dusk') return { text: 'Get ready to close your eyes', tone: 'watch' };
   if (ui.surface === 'shared') {
     switch (view.phase) {
       case 'night': return { text: 'Eyes closed. Night is falling', tone: 'watch' };
@@ -107,8 +130,8 @@ function nightScreen(view, ui) {
   if (!view.aliveMe) {
     return html`<div class="ww-stage ww-night">
       ${ghostLine(view, ui)}
+      ${nightClock(view, ui)}
       <h2 class="q">The village sleeps.</h2>
-      <p class="waiting-line">Something is moving out there. Watch quietly. ${ui.countdown(view.timer)}</p>
     </div>`;
   }
   if (view.myRole === 'werewolf') {
@@ -116,50 +139,62 @@ function nightScreen(view, ui) {
     const packLines = view.pack.ids.filter((id) => id !== view.me).map((id) => html`<li>${ui.avatar(id, 24)}<span>${ui.name(id)}</span>${ui.icon('back', 14)}<span>${view.pack.picks[id] ? ui.name(view.pack.picks[id]) : 'still deciding'}</span></li>`);
     return html`<div class="ww-stage ww-night">
       ${roleCard(view, ui)}
+      ${nightClock(view, ui)}
       <h2 class="q">Choose tonight's kill</h2>
       ${targetGrid(targets, ui, 'nightKill', view.myPick)}
       ${view.pack.ids.length > 1 ? html`<div class="ww-pack"><h3 class="sec">Your pack</h3><ul class="ww-pack-list">${packLines}</ul></div>` : ''}
-      <p class="waiting-line">${view.myPick ? `Set on ${ui.name(view.myPick)}. Tap another to switch.` : ''} ${ui.countdown(view.timer)}</p>
+      ${view.myPick ? html`<p class="waiting-line">Set on ${ui.name(view.myPick)}. Tap another to switch.</p>` : ''}
     </div>`;
   }
   if (view.myRole === 'seer' && view.myPick == null) {
     const targets = view.alive.filter((id) => id !== view.me);
     return html`<div class="ww-stage ww-night">
       ${roleCard(view, ui)}
+      ${nightClock(view, ui)}
       <h2 class="q">Peer into one soul</h2>
       ${targetGrid(targets, ui, 'seerCheck', view.myPick)}
-      <p class="waiting-line">One look only. ${ui.countdown(view.timer)}</p>
     </div>`;
   }
   if (view.myRole === 'seer') {
     const seen = view.seerHistory[view.round];
     return html`<div class="ww-stage ww-night">
       ${roleCard(view, ui)}
+      ${nightClock(view, ui)}
       <div class="ww-reveal">
         <span>The truth about ${ui.name(seen.targetId)}</span>
         <strong>${ROLE_LABEL[seen.role]}</strong>
       </div>
-      <p class="waiting-line">${ui.icon('check', 18)} Keep it to yourself. ${ui.countdown(view.timer)}</p>
+      <p class="waiting-line">${ui.icon('check', 18)} Keep it to yourself.</p>
     </div>`;
   }
   if (view.myRole === 'doctor' && view.myPick == null) {
     return html`<div class="ww-stage ww-night">
       ${roleCard(view, ui)}
+      ${nightClock(view, ui)}
       <h2 class="q">Who do you protect tonight?</h2>
       ${targetGrid(view.alive, ui, 'doctorSave', view.myPick)}
-      <p class="waiting-line">You won't be told if it mattered. ${ui.countdown(view.timer)}</p>
     </div>`;
   }
   if (view.myRole === 'doctor') {
     return html`<div class="ww-stage ww-night">
       ${roleCard(view, ui)}
-      <p class="waiting-line">${ui.icon('check', 18)} You're watching over ${ui.name(view.myPick)} tonight. ${ui.countdown(view.timer)}</p>
+      ${nightClock(view, ui)}
+      <p class="waiting-line">${ui.icon('check', 18)} You're watching over ${ui.name(view.myPick)} tonight.</p>
     </div>`;
   }
   return html`<div class="ww-stage ww-night">
     ${roleCard(view, ui)}
+    ${nightClock(view, ui)}
     <h2 class="q">The village sleeps</h2>
-    <p class="waiting-line">${ui.countdown(view.timer)}</p>
+  </div>`;
+}
+
+function duskScreen(view, ui) {
+  const { html } = ui;
+  return html`<div class="ww-stage ww-night">
+    ${view.aliveMe ? roleCard(view, ui) : ghostLine(view, ui)}
+    ${ui.countIn({ key: momentKey('dusk', view), go: 'Sleep' })}
+    <h2 class="q">Close your eyes</h2>
   </div>`;
 }
 
@@ -172,9 +207,7 @@ function dayHeadline(view) {
 function dayScreen(view, ui) {
   const { html } = ui;
   const d = dayHeadline(view);
-  return html`<div class="ww-stage ww-day ww-dawn">
-    ${ghostLine(view, ui)}
-    <h2 class="q">${d.title}</h2>
+  const found = html`<h2 class="q">${d.title}</h2>
     ${d.diedId
       ? html`<div class="ww-reveal ww-reveal-death">
           <span>${ui.avatar(d.diedId, 40)} ${ui.name(d.diedId)} was the</span>
@@ -183,7 +216,10 @@ function dayScreen(view, ui) {
       : html`<p class="waiting-line">${d.sub}</p>`}
     ${view.winner
     ? html`<p class="ww-winner-teaser">${view.winner === 'village' ? 'The village has' : 'The werewolves have'} won. ${ui.isHost ? 'Tap Reveal the ending.' : 'The host will reveal everything.'}</p>`
-    : ''}
+    : ''}`;
+  return html`<div class="ww-stage ww-day ww-dawn">
+    ${ghostLine(view, ui)}
+    ${ui.reveal(found, { key: momentKey('dawn', view), hold: 1800, label: 'Dawn' })}
   </div>`;
 }
 
@@ -220,31 +256,35 @@ function outcome(view, ui) {
   const { html } = ui;
   const r = view.result;
   if (!r) return '';
-  return html`<div class="ww-stage ww-day">
-    ${ghostLine(view, ui)}
-    <h2 class="q">${r.lynchedId ? `${ui.name(r.lynchedId)} was lynched` : 'The vote was split. Nobody was lynched.'}</h2>
+  const lynch = html`<h2 class="q">${r.lynchedId ? `${ui.name(r.lynchedId)} was lynched` : 'The vote was split. Nobody was lynched.'}</h2>
     ${r.lynchedId ? html`<div class="ww-reveal"><span>They were the</span><strong>${ROLE_LABEL[r.lynchedRole]}</strong></div>` : ''}
-    ${ui.drinks(r.drinks)}
     ${view.winner
       ? html`<p class="ww-winner-teaser">${view.winner === 'village' ? 'The village has' : 'The werewolves have'} won.</p>`
-      : ''}
+      : ''}`;
+  return html`<div class="ww-stage ww-day">
+    ${ghostLine(view, ui)}
+    ${ui.reveal(lynch, { key: momentKey('lynch', view), hold: 1400, label: 'Vote' })}
+    ${ui.drinks(r.drinks)}
   </div>`;
+}
+
+function finalRoles(view, ui) {
+  const { html } = ui;
+  const f = view.final;
+  const rolesList = Object.entries(f.roles).sort((a, b) => (a[1] === 'werewolf' ? -1 : 1) - (b[1] === 'werewolf' ? -1 : 1));
+  return html`<ul class="ww-finalroles">
+    ${rolesList.map(([id, role]) => html`<li class="${f.alive.includes(id) ? 'alive' : 'dead'} ${role === 'werewolf' ? 'wolf' : ''}">${ui.avatar(id, 32)}<span>${ui.name(id)}</span><b>${ROLE_LABEL[role]}</b></li>`)}
+  </ul>`;
 }
 
 function finalScreen(view, ui) {
   const { html } = ui;
-  const f = view.final;
-  if (!f) return '';
-  const villageWon = f.winner === 'village';
-  const rolesList = Object.entries(f.roles).sort((a, b) => (a[1] === 'werewolf' ? -1 : 1) - (b[1] === 'werewolf' ? -1 : 1));
+  if (!view.final) return '';
   return html`<div class="ww-stage ww-final">
-    <h2 class="ww-headline ${villageWon ? 'win' : 'lose'}" ${confetti(ui, `ww-final-${view.gameKey}`)}>${villageWon ? 'The village wins' : 'The werewolves win'}</h2>
-    <p class="ww-sub">${villageWon ? 'Every wolf has been found and driven out.' : 'The pack now outnumbers everyone left standing.'}</p>
-    <ul class="ww-finalroles">
-      ${rolesList.map(([id, role]) => html`<li class="${f.alive.includes(id) ? 'alive' : 'dead'} ${role === 'werewolf' ? 'wolf' : ''}">${ui.avatar(id, 32)}<span>${ui.name(id)}</span><b>${ROLE_LABEL[role]}</b></li>`)}
-    </ul>
-    ${ui.drinks(f.drinks)}
-    ${view.scores ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores)}` : ''}
+    ${winnerMoment(view, ui)}
+    ${finalRoles(view, ui)}
+    ${ui.drinks(view.final.drinks)}
+    ${view.scores ? html`<h3 class="sec">Scores</h3>${scoreRows(view, ui)}` : ''}
   </div>`;
 }
 
@@ -258,6 +298,7 @@ export function player(view, ui) {
     </div>`;
   }
   switch (view.phase) {
+    case 'dusk': return duskScreen(view, ui);
     case 'night': return nightScreen(view, ui);
     case 'day': return dayScreen(view, ui);
     case 'discuss': return discussScreen(view, ui);
@@ -268,17 +309,20 @@ export function player(view, ui) {
   }
 }
 
-const NIGHT_INTRO = [
-  'Everyone, close your eyes.',
-  'The village falls still. Not everyone sleeping means well.',
-];
+function tvDusk(view, ui) {
+  const { html } = ui;
+  return html`<div class="tv-stage ww-night">
+    ${ui.countIn({ key: momentKey('dusk', view), go: 'Sleep' })}
+    <h2 class="tv-big">${view.round <= 1 ? 'Everyone, close your eyes.' : 'Night falls once more.'}</h2>
+    <p class="tv-sub">${setLine(view.roleSet)}</p>
+  </div>`;
+}
 
 function tvNight(view, ui) {
   const { html } = ui;
-  const intro = view.round <= 1 ? NIGHT_INTRO[0] : 'Night falls once more.';
   return html`<div class="tv-stage ww-night">
-    <h2 class="tv-big">${intro}</h2>
-    <p class="tv-sub">Werewolves, wake and choose.${view.rolesEnabled.seer ? ' The seer may look.' : ''}${view.rolesEnabled.doctor ? ' The doctor may save.' : ''}</p>
+    <h2 class="tv-big">Werewolves, wake and choose.</h2>
+    <p class="tv-sub">${view.rolesEnabled.seer ? 'The seer may look. ' : ''}${view.rolesEnabled.doctor ? 'The doctor may save.' : ''}</p>
     ${ui.countdown(view.timer, { ring: true, size: ui.surface === 'tv' ? 320 : 200 })}
     ${ui.roster(view.players, { mark: view.alive })}
   </div>`;
@@ -287,12 +331,13 @@ function tvNight(view, ui) {
 function tvDay(view, ui) {
   const { html } = ui;
   const d = dayHeadline(view);
-  return html`<div class="tv-stage ww-day ww-dawn">
-    <h2 class="tv-big">Everyone wake up.</h2>
-    ${d.diedId
+  const dawn = html`${d.diedId
       ? html`<p class="tv-sub">${ui.name(d.diedId)} did not survive the night. They were the <b>${ROLE_LABEL[d.diedRole]}</b>.</p>`
       : html`<p class="tv-sub">${d.sub}</p>`}
-    ${view.winner ? html`<p class="lead-line big">${view.winner === 'village' ? 'The village has' : 'The werewolves have'} won.</p>` : ''}
+    ${view.winner ? html`<p class="lead-line big">${view.winner === 'village' ? 'The village has' : 'The werewolves have'} won.</p>` : ''}`;
+  return html`<div class="tv-stage ww-day ww-dawn">
+    <h2 class="tv-big">Everyone wake up.</h2>
+    ${ui.reveal(dawn, { key: momentKey('dawn', view), hold: 2000, label: 'Dawn' })}
   </div>`;
 }
 
@@ -328,36 +373,33 @@ function tvVote(view, ui) {
 function tvResult(view, ui) {
   const { html } = ui;
   const r = view.result;
-  return html`<div class="tv-stage ww-day">
-    <h2 class="tv-big">${r && r.lynchedId ? `${ui.name(r.lynchedId)} is lynched` : 'No agreement. Nobody is lynched.'}</h2>
+  const lynch = html`<h2 class="tv-big">${r && r.lynchedId ? `${ui.name(r.lynchedId)} is lynched` : 'No agreement. Nobody is lynched.'}</h2>
     ${r && r.lynchedId ? html`<p class="tv-sub">They were the <b>${ROLE_LABEL[r.lynchedRole]}</b>.</p>` : ''}
+    ${view.winner ? html`<p class="lead-line big">${view.winner === 'village' ? 'The village has' : 'The werewolves have'} won.</p>` : ''}`;
+  return html`<div class="tv-stage ww-day">
+    ${ui.reveal(lynch, { key: momentKey('lynch', view), hold: 1400, label: 'Vote' })}
     ${r ? ui.drinks(r.drinks) : ''}
-    ${view.winner ? html`<p class="lead-line big">${view.winner === 'village' ? 'The village has' : 'The werewolves have'} won.</p>` : ''}
   </div>`;
 }
 
 function tvFinal(view, ui) {
   const { html } = ui;
-  const f = view.final;
-  if (!f) return '';
-  const villageWon = f.winner === 'village';
-  const rolesList = Object.entries(f.roles).sort((a, b) => (a[1] === 'werewolf' ? -1 : 1) - (b[1] === 'werewolf' ? -1 : 1));
+  if (!view.final) return '';
   // On a room TV the scores live in a side panel (there's room to spare); on
   // the shared pass-and-play screen they go inline, same as the drinks list.
-  const aside = view.scores && ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
-  const inlineScores = view.scores && ui.surface !== 'tv' ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores)}` : '';
+  const aside = view.scores && ui.surface === 'tv' ? html`<aside class="tv-side">${scoreRows(view, ui)}</aside>` : '';
+  const inlineScores = view.scores && ui.surface !== 'tv' ? html`<h3 class="sec">Scores</h3>${scoreRows(view, ui)}` : '';
   return html`<div class="tv-stage tv-result">
-    <h2 class="ww-headline ${villageWon ? 'win' : 'lose'}" ${confetti(ui, `ww-final-${view.gameKey}`)}>${villageWon ? 'The village wins' : 'The werewolves win'}</h2>
-    <ul class="ww-finalroles">
-      ${rolesList.map(([id, role]) => html`<li class="${f.alive.includes(id) ? 'alive' : 'dead'} ${role === 'werewolf' ? 'wolf' : ''}">${ui.avatar(id, 32)}<span>${ui.name(id)}</span><b>${ROLE_LABEL[role]}</b></li>`)}
-    </ul>
-    ${ui.drinks(f.drinks)}
+    ${winnerMoment(view, ui)}
+    ${finalRoles(view, ui)}
+    ${ui.drinks(view.final.drinks)}
     ${inlineScores}
   </div>${aside}`;
 }
 
 export function tv(view, ui) {
   switch (view.phase) {
+    case 'dusk': return tvDusk(view, ui);
     case 'night': return tvNight(view, ui);
     case 'day': return tvDay(view, ui);
     case 'discuss': return tvDiscuss(view, ui);

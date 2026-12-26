@@ -8,20 +8,25 @@ function turnLabel(view) {
   return `Turn ${view.turnNo} of ${view.turnsTotal}${rot}`;
 }
 
+// Everyone else's score stands; the guesser's counts up from before this turn.
+const prevScores = (view) => Object.fromEntries(view.scores.map((x) => [x.id, x.id === view.guesser ? x.score - view.gotCount : x.score]));
+
 function recap(view, ui) {
   const { html } = ui;
   const r = view.recap;
   const g = view.guesser;
-  return html`<div class="hd-recap">
-    <div class="hd-score-big ${view.gotCount ? '' : 'zero'}"><strong>${view.gotCount}</strong><span>${ui.avatar(g, 28)} ${ui.name(g)} got ${view.gotCount === 1 ? 'one' : view.gotCount}</span></div>
+  const prev = prevScores(view);
+  const turn = html`<div class="hd-score-big ${view.gotCount ? '' : 'zero'}"><strong>${view.gotCount}</strong><span>${ui.avatar(g, 28)} ${ui.name(g)} got ${view.gotCount === 1 ? 'one' : view.gotCount}</span></div>
     <div class="hd-words">
       ${r.got.map((w) => html`<span class="w got">${ui.icon('check', 14)} ${w}</span>`)}
       ${r.passed.map((w) => html`<span class="w passed">${w}</span>`)}
       ${r.lastWord && !r.got.includes(r.lastWord) && !r.passed.includes(r.lastWord) ? html`<span class="w missed">${r.lastWord}</span>` : ''}
-    </div>
+    </div>`;
+  return html`<div class="hd-recap">
+    ${ui.reveal(turn, { key: `hd-turn-${view.rotation}-${view.turnNo}-${g}`, hold: 1200, label: 'Time' })}
     ${ui.drinks(r.drinks)}
     <p class="lead-line">${view.upNext ? html`${ui.avatar(view.upNext, 28)} <span>Up next: <b>${ui.name(view.upNext)}</b></span>` : 'That was the last turn. Results next'}</p>
-    ${ui.surface !== 'tv' ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores, { limit: 8 })}` : ''}
+    ${ui.surface !== 'tv' ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores, { limit: 8, prev })}` : ''}
   </div>`;
 }
 
@@ -30,11 +35,11 @@ function final(view, ui) {
   const board = view.final.board;
   const best = board.length ? board[0].score : 0;
   const tops = board.filter((r) => r.score === best);
-  const headline = best === 0 ? 'Game over'
-    : tops.length === 1 ? `${ui.name(tops[0].id)} wins`
-      : tops.length === board.length ? 'Dead heat' : `${tops.map((r) => ui.name(r.id)).join(' and ')} tie`;
+  const dead = tops.length === board.length && board.length > 1;
   return html`<div class="hd-final">
-    <div class="winner">${best > 0 && tops.length < board.length ? html`<div class="winner-avs">${tops.map((r) => ui.avatar(r.id, 72))}</div>` : ''}<h2>${headline}</h2></div>
+    ${best > 0
+    ? ui.winner(tops.map((r) => r.id), { title: dead ? 'Dead heat' : tops.length > 1 ? 'Tied at the top' : 'Winner', sub: ui.plural(best, 'point'), key: `hd-over-${board.map((r) => `${r.id}${r.score}`).join('-')}` })
+    : html`<div class="winner"><h2>Game over</h2></div>`}
     ${ui.scores(view.final.board)}
     ${ui.drinks(view.final.drinks)}
   </div>`;
@@ -90,7 +95,7 @@ export function tv(view, ui) {
   const { html } = ui;
   const g = view.guesser;
   const shared = ui.surface === 'shared';
-  const side = ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
+  const side = ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8, prev: view.phase === 'turnEnd' ? prevScores(view) : null })}</aside>` : '';
   if (view.phase === 'final') return html`<div class="tv-stage">${final(view, ui)}</div>`;
   if (view.phase === 'turnEnd') return html`<div class="tv-stage">${recap(view, ui)}</div>${side}`;
   if (view.phase === 'ready') {

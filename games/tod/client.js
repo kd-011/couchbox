@@ -2,9 +2,10 @@
 // prompt at once, so the player view and the TV view read almost the same.
 // See docs/GAME-MODULES.md for the contract.
 
-// Ask the platform for one confetti burst, once per key.
-function confetti(ui, key) {
-  return ui.raw(`data-fx="confetti" data-fx-key="${ui.esc(key)}"`);
+// Two, one, then the cover lifts off the card. The buttons stay outside it: whoever is up
+// can mark the turn the moment they have done it.
+function drama(ui, key, body) {
+  return ui.html`<div class="tod-drama">${ui.reveal(body, { key, hold: 2000, label: ' ' })}<div class="tod-drama-count" aria-hidden="true">${ui.countIn({ from: 2, go: ' ', key })}</div></div>`;
 }
 
 const lastTurn = (view) => !view.upNext;
@@ -25,7 +26,7 @@ export function now(view, ui) {
   const dare = view.prompt && view.prompt.type === 'dare';
   if (ui.surface === 'shared') {
     if (view.phase === 'ready') return { text: `${who}'s turn: tap Truth or Dare for them`, tone: 'act' };
-    if (view.phase === 'reveal') return { text: `When ${who} is done, tap Did it or Skipped`, tone: 'act' };
+    if (view.phase === 'reveal') return { text: `When ${who} is done, tap Did it or Skip`, tone: 'act' };
     return null;
   }
   if (!view.me) return { text: 'You are in from the next game', tone: 'watch' };
@@ -34,7 +35,7 @@ export function now(view, ui) {
     return up ? { text: 'Your turn: pick truth or dare', tone: 'act' } : { text: `Waiting for ${who} to pick truth or dare`, tone: 'wait' };
   }
   if (view.phase === 'reveal') {
-    if (up) return { text: dare ? 'Do the dare, then tap Did it or Skipped' : 'Answer out loud, then tap Did it or Skipped', tone: 'act' };
+    if (up) return { text: dare ? 'Do the dare, then tap Did it or Skip' : 'Answer out loud, then tap Did it or Skip', tone: 'act' };
     return { text: dare ? `Watch ${who} do the dare` : `Listen to ${who}'s answer`, tone: 'watch' };
   }
   return null;
@@ -71,13 +72,13 @@ function revealBlock(view, ui, canAct) {
   const { html } = ui;
   const p = view.prompt;
   return html`<div class="tv-stage tod-reveal">
-    <div class="tod-card tod-card-${p.type}">
+    ${drama(ui, `tod-${view.gameKey}-${p.promptId}`, html`<div class="tod-card tod-card-${p.type}">
       <div class="tod-card-top"><span class="tod-type">${p.type === 'dare' ? 'Dare' : 'Truth'}</span><span class="tod-for">${ui.avatar(view.current, 28)} ${ui.name(view.current)} · ${spiceLabel(view.spice)}</span></div>
       <h2 class="tod-prompt">${p.text}</h2>
-    </div>
+    </div>`)}
     ${canAct
       ? html`<div class="tod-pick">
-          <button class="btn btn-secondary btn-xl" data-act="resolve" data-arg="skip">Skipped</button>
+          <button class="btn btn-secondary btn-xl" data-act="resolve" data-arg="skip">${view.skipLine}</button>
           <button class="btn btn-good btn-xl" data-act="resolve" data-arg="did">Did it</button>
         </div>`
       : ''}
@@ -97,27 +98,20 @@ function resultBlock(view, ui) {
     <p class="tod-next">${lastTurn(view)
     ? 'That was the last turn. The results are next.'
     : html`Up next: ${ui.avatar(view.upNext, 28)} <b>${ui.name(view.upNext)}</b>`}</p>
-    ${view.scores ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores)}` : ''}
+    ${view.scores ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores, { prev: view.prevScores })}` : ''}
   </div>`;
 }
 
 function finalBlock(view, ui) {
   const { html } = ui;
   const board = view.final && view.final.board;
-  if (board && board.length) {
-    const best = board[0].score;
-    const tops = board.filter((r) => r.score === best);
-    const headline = best === 0 ? 'Game over'
-      : tops.length === 1 ? `${ui.name(tops[0].id)} wins`
-        : tops.length === board.length ? 'Dead heat' : `${tops.map((r) => ui.name(r.id)).join(' and ')} tie`;
-    return html`<div class="tv-stage tod-final">
-      ${best > 0 && tops.length < board.length ? html`<div class="tod-spot">${tops.map((r) => ui.avatar(r.id, 84))}</div>` : ''}
-      <h2 class="tod-headline" ${best > 0 ? confetti(ui, `tod-final-${view.gameKey}`) : ''}>${headline}</h2>
-      ${ui.scores(board)}
-    </div>`;
-  }
+  if (!board || !board.length) return html`<div class="tv-stage tod-final"><h2 class="tod-headline">Game over</h2></div>`;
+  const winners = view.final.winners || [];
   return html`<div class="tv-stage tod-final">
-    <h2 class="tod-headline">Game over</h2>
+    ${winners.length && winners.length < board.length
+    ? ui.winner(winners, { sub: ui.plural(board[0].score, 'point'), key: `tod-${view.gameKey}` })
+    : html`<h2 class="tod-headline">${winners.length ? 'Dead heat' : 'Game over'}</h2>`}
+    ${ui.scores(board)}
   </div>`;
 }
 

@@ -1,13 +1,13 @@
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { dirname, join, extname, normalize, sep } from 'node:path';
+import { dirname, join, extname, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { WebSocketServer } from 'ws';
 import qrcode from 'qrcode-generator';
 import { loadGames, publicIndex, SERVABLE } from './lib/registry.mjs';
 import { RoomManager } from './lib/rooms.mjs';
-import { makeTts } from './lib/tts.mjs';
+import { makeSnapshotStore } from './lib/snapshots.mjs';
 import { makePacks } from './lib/packs.mjs';
 import { makeAiPackMaker } from './lib/ai-packs.mjs';
 import { makeTestHooks } from './lib/testhooks.mjs';
@@ -65,14 +65,13 @@ const MIME = {
 
 // No PIN, no login, no database: a public, no-accounts party game site.
 // Pass-and-play lives entirely in the browser. Own-device rooms live in this
-// process's memory only (lib/rooms.mjs) and vanish on restart or expiry.
+// process's memory (lib/rooms.mjs) and are snapshotted to plain files under
+// DATA_DIR, so a restart or deploy picks them up again; they end by expiry.
 
 // GAMES_EXAMPLE=1 also lists the High Card example from games/_example
 // (local development and e2e only; never set in production).
 const games = await loadGames(GAMES, { include: process.env.GAMES_EXAMPLE === '1' ? ['_example'] : [] });
 const gameIndex = JSON.stringify({ games: publicIndex(games) });
-const VOICE_DIR = join(ROOT, 'data', 'hostbox-voice');
-const tts = makeTts({ cacheDir: VOICE_DIR, log: (m) => console.log(m) });
 
 // Custom/AI content packs: saved outside the repo (never git, never part of
 // a deploy), so they survive restarts without ever becoming a database.
@@ -88,10 +87,23 @@ const aiPacks = makeAiPackMaker({
   games, packs, log: (m) => console.log(`[ai-packs] ${m}`),
 });
 
-const rooms = new RoomManager({
-  games, packs, log: (m) => console.log(`[rooms] ${m}`),
-  speak: (text) => tts.say(text).then((file) => (file ? `/hostbox/voice/${file}` : null)),
-});
+// Room snapshots hold rejoin tokens and every player's secrets: owner-only on
+// disk, and never under a folder this server serves.
+const DATA_DIR = resolve(process.env.GAMES_DATA_DIR || join(ROOT, 'data'));
+const roomLog = (m) => console.log(`[rooms] ${m}`);
+let store = null;
+if ([PUBLIC, GAMES].some((base) => DATA_DIR === base || DATA_DIR.startsWith(base + sep))) {
+  console.error(`[rooms] not persisting rooms: ${DATA_DIR} is inside a folder this server serves over HTTP`);
+} else {
+  store = makeSnapshotStore({ dir: DATA_DIR, log: roomLog });
+}
+const rooms = new RoomManager({ games, packs, store, log: roomLog });
+if (store) {
+  try { rooms.restore(); } catch (err) {
+    console.error('[rooms] could not read the data directory, starting with no rooms and not persisting:', err.message);
+    rooms.store = null;
+  }
+}
 setInterval(() => rooms.sweep(), 60_000).unref();
 // QA only (e2e/matrix.mjs): never set in production, see lib/testhooks.mjs.
 const testHooks = process.env.GAMES_TEST_HOOKS === '1' ? makeTestHooks({ rooms, games }) : null;
@@ -362,23 +374,6 @@ const handler = (req, res) => {
   if (pathname === '/privacy') return sendFile(req, res, join(PUBLIC, 'privacy.html'));
   if (pathname === '/credits') return sendFile(req, res, join(PUBLIC, 'credits.html'));
 
-  // The virtual Host Box: a browser stand-in for the hardware, same device
-  // protocol (docs/HOSTBOX-PROTOCOL.md). Not a room/TV page, not indexed.
-  if (pathname === '/hostbox' || pathname === '/hostbox.html') {
-    return sendFile(req, res, join(PUBLIC, 'hostbox.html'));
-  }
-
-  // Cached, pre-rendered Host Box voice lines (lib/tts.mjs). The filename is
-  // a content hash, so this is safe to cache forever.
-  const voiceClip = /^\/hostbox\/voice\/([a-f0-9]{40})\.wav$/.exec(pathname);
-  if (voiceClip) {
-    const filePath = join(VOICE_DIR, `${voiceClip[1]}.wav`);
-    if (!existsSync(filePath) || !statSync(filePath).isFile()) return notFound(req, res);
-    return send(res, 200, req.method === 'HEAD' ? null : readFileSync(filePath), {
-      'Content-Type': 'audio/wav', 'Cache-Control': 'public, max-age=31536000, immutable',
-    });
-  }
-
   if (pathname === '/sitemap.xml') {
     return send(res, 200, req.method === 'HEAD' ? null : sitemapXml(publicOrigin(req)), { 'Content-Type': MIME['.xml'], 'Cache-Control': 'no-cache' });
   }
@@ -513,6 +508,23 @@ server.on('error', (err) => {
   console.error(`Port ${PORT} is already in use. Stop whatever has it, or pick another with GAMES_PORT=${PORT + 1}.`);
   process.exit(1);
 });
+
+// A stop (deploy, reboot, `docker stop`) saves every room, then tells each phone
+// and TV it is a restart (1012) so they retry within a second instead of
+// backing off, and exits before the sockets' own close events can touch the rooms.
+let stopping = false;
+function shutdown(signal) {
+  if (stopping) return;
+  stopping = true;
+  console.log(`[rooms] ${signal}: saving ${rooms.rooms.size} room${rooms.rooms.size === 1 ? '' : 's'}`);
+  try { rooms.saveAll(); } catch (err) { console.error('[rooms] final save failed', err); }
+  rooms.store = null;
+  for (const ws of wss.clients) ws.close(1012, 'restarting');
+  server.close();
+  setTimeout(() => process.exit(0), 300);
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 server.listen(PORT, HOST, () => {
   console.log(`games on http://${HOST}:${PORT} (${[...games.keys()].join(', ')})`);

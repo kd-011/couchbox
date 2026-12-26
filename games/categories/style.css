@@ -1,0 +1,103 @@
+/* Categories: the rolled letter is the one big plate in the game's colour; an
+   answer is a plate with a face; a match links two of them. Phone sizes
+   first, TV sizes under .tv-surface in vw. */
+
+.ct-stage { width: 100%; gap: 14px; }
+.ct-stage > .q { margin: 0; }
+
+/* the letter */
+.ct-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 34px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 800 116px/1 var(--display);
+  font-stretch: 80%;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35), 0 22px 40px -24px var(--accent);
+}
+.ct-letter.big { width: min(62vw, 260px); font-size: min(46vw, 190px); border-radius: 44px; }
+.ct-letter.mid { width: 110px; font-size: 84px; border-radius: 28px; }
+.ct-letter.sm { width: 52px; font-size: 38px; border-radius: 16px; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35); }
+
+.ct-roll { justify-content: center; }
+.ct-roll .mt-reveal-body { display: grid; justify-items: center; }
+.ct-head { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; }
+.ct-head .tv-sub { margin: 0; }
+.ct-head .q { margin: 2px 0 0; font-size: var(--fs-head); line-height: 1.1; }
+
+.ct-top { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; }
+.ct-top .q { margin: 0; text-align: left; }
+
+/* writing */
+.ct-bar { position: sticky; top: 8px; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 480px; padding: 8px 16px 8px 8px; border-radius: 22px; background: var(--surface-2); }
+.ct-bar .cd { font: 800 28px var(--display); font-variant-numeric: tabular-nums; }
+.ct-write { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 480px; text-align: left; }
+.ct-field { display: flex; flex-direction: column; gap: 6px; }
+.ct-field span { color: var(--dim); font: 650 14px/1.25 var(--body); }
+.ct-mine { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 480px; text-align: left; }
+.ct-mine li { display: flex; flex-direction: column; padding: 8px 14px; border-radius: 16px; background: var(--surface); }
+.ct-mine small { color: var(--dim); font: 650 13px var(--body); }
+.ct-mine b { font: 750 16px var(--body); overflow-wrap: anywhere; }
+
+.ct-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; counter-reset: ct; text-align: left; }
+.ct-cats li { counter-increment: ct; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: var(--surface); font: 700 15px/1.2 var(--body); }
+.ct-cats li::before { content: counter(ct); display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font: 800 13px var(--display); }
+
+/* answers */
+.ct-board { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 520px; }
+.ct-link { display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: 26px; background: var(--surface-3); }
+.ct-ans {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 14px 8px 10px;
+  border: 0; border-radius: 20px; background: var(--surface); color: var(--text); text-align: left; font: inherit;
+  box-shadow: var(--press); animation: ct-up 0.4s var(--spring) both;
+  transition: transform 0.2s var(--spring), background 0.2s, opacity 0.2s;
+}
+button.ct-ans:active { transform: translateY(2px) scale(0.99); }
+.ct-ans.out { background: color-mix(in oklab, var(--bad) 28%, var(--surface)); }
+.ct-ans.out .ct-text { text-decoration: line-through; }
+.ct-ans.mine { opacity: 0.7; }
+.ct-text { flex: 1; min-width: 0; font: 750 18px/1.2 var(--body); overflow-wrap: anywhere; }
+.ct-tags { display: inline-flex; align-items: center; gap: 6px; }
+.ct-tag { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--surface-3); color: var(--dim); font: 750 13px var(--body); }
+.ct-tag.ct-bad { background: var(--bad); color: #fff; }
+.ct-ans.unique { background: var(--accent); color: var(--accent-ink); }
+.ct-ans.unique .ct-tag { background: var(--accent-ink); color: var(--accent); }
+.ct-ans.match, .ct-ans.struck, .ct-ans.void { opacity: 0.6; }
+.ct-ans.struck .ct-text, .ct-ans.void .ct-text { text-decoration: line-through; }
+@keyframes ct-up { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+
+.ct-foot { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.ct-pips { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; color: var(--dim); font: 700 14px var(--body); font-variant-numeric: tabular-nums; }
+.ct-pips i { width: 12px; height: 12px; border-radius: 99px; background: var(--surface-3); transition: background 0.25s, transform 0.25s var(--spring); }
+.ct-pips i.in { background: var(--accent); transform: scale(1.15); }
+.ct-pips span { margin-left: 6px; }
+
+/* TV */
+.tv-surface .ct-stage { gap: 1.4vw; }
+.tv-surface .ct-letter { width: 12vw; font-size: 9vw; border-radius: 2.6vw; }
+.tv-surface .ct-letter.big { width: 24vw; font-size: 18vw; border-radius: 4vw; }
+.tv-surface .ct-letter.mid { width: 9vw; font-size: 6.8vw; border-radius: 2.2vw; }
+.tv-surface .ct-letter.sm { width: 6vw; font-size: 4.4vw; border-radius: 1.6vw; }
+.tv-surface .ct-head { justify-content: center; gap: 2vw; max-width: 70vw; }
+.tv-surface .ct-head .q { font-size: var(--fs-title); }
+.tv-surface .ct-top { gap: 3vw; }
+.tv-surface .ct-cats { max-width: 66vw; gap: 0.8vw; }
+.tv-surface .ct-cats li { padding: 0.8vw 1.2vw; border-radius: 1.4vw; gap: 1vw; font-size: 1.7vw; }
+.tv-surface .ct-cats li::before { width: 2.4vw; height: 2.4vw; font-size: 1.2vw; }
+.tv-surface .ct-board { max-width: 64vw; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1vw; align-items: stretch; }
+.tv-surface .ct-link { gap: 0.4vw; padding: 0.4vw; border-radius: 2.2vw; }
+.tv-surface .ct-ans { min-height: 5vw; padding: 0.8vw 1.4vw 0.8vw 1vw; border-radius: 1.8vw; gap: 1vw; }
+.tv-surface .ct-text { font-size: 2.2vw; }
+.tv-surface .ct-tag { font-size: 1.1vw; padding: 0.2vw 0.9vw; }
+.tv-surface .ct-tags .mt-delta { font-size: 1.8vw; }
+.tv-surface .ct-pips { font-size: 1.2vw; }
+.tv-surface .ct-pips i { width: 1vw; height: 1vw; }
+.tv-surface .ct-foot { gap: 3vw; }
+
+/* the shared one-phone screen stays a single column */
+.ct-judge .ct-board { grid-template-columns: 1fr; }
+.tv-surface .ct-judge .ct-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }

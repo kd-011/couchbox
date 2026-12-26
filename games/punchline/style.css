@@ -1,0 +1,115 @@
+/* Punchline: a prompt card, answers as plates, and a reveal that names names. */
+.pl-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; text-align: center; }
+.pl-stage > .q { margin: 0; }
+
+/* the prompt: the hero card in the game colour */
+.pl-prompt {
+  width: 100%;
+  margin: 0;
+  padding: 20px 22px 22px;
+  border-radius: 26px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--press), 0 24px 44px -24px var(--accent);
+  font: 800 24px/1.12 var(--display);
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  text-align: left;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  animation: pl-deal 0.5s var(--ease) both;
+}
+@keyframes pl-deal { from { opacity: 0; transform: translateY(16px) rotate(-1.5deg); } }
+
+/* writing: one card per prompt, its form right under it */
+.pl-slot { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.pl-slot.is-done { opacity: 0.92; }
+.pl-write { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.pl-locked { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; border-radius: 20px; background: var(--surface); color: var(--good); animation: pop-in 0.4s var(--spring) both; }
+.pl-locked strong { color: var(--text); font: 800 21px/1.1 var(--display); font-stretch: 86%; overflow-wrap: anywhere; text-align: left; }
+
+/* answers: one plate each, a letter on the left */
+.pl-answers { width: 100%; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.pl-ans {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font: 750 20px/1.15 var(--display);
+  font-stretch: 90%;
+  animation: pl-row 0.4s var(--ease) both;
+}
+.pl-answers > :nth-child(2) { animation-delay: 60ms; }
+.pl-answers > :nth-child(3) { animation-delay: 110ms; }
+.pl-answers > :nth-child(n + 4) { animation-delay: 150ms; }
+@keyframes pl-row { from { opacity: 0; transform: translateX(-14px); } }
+.pl-letter { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 800 17px var(--display); }
+.pl-text { flex: 1; overflow-wrap: anywhere; }
+.pl-ans.is-live { cursor: pointer; box-shadow: var(--press); transition: transform 0.15s var(--ease), background 0.15s var(--ease); }
+.pl-ans.is-live:active:not(:disabled) { transform: translateY(2px) scale(0.99); }
+.pl-ans.is-live.on { background: var(--accent); color: var(--accent-ink); }
+.pl-ans.is-live.on .pl-letter { background: var(--accent-ink); color: var(--accent); }
+.pl-ans.is-live:disabled:not(.on) { opacity: 0.5; }
+.pl-ans.is-mine { color: var(--dim); }
+.pl-tag { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); font: 750 11px var(--body); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* the reveal: each answer, its author, its votes */
+.pl-result { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pl-cards { width: 100%; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.pl-result.is-all .pl-cards { grid-template-columns: 1fr 1fr; }
+.pl-card { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 22px; background: var(--surface); text-align: left; animation: pl-card 0.55s var(--spring) var(--d) both; }
+@keyframes pl-card { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
+.pl-card-text { font: 800 24px/1.1 var(--display); font-stretch: 84%; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.pl-card-by { display: flex; align-items: center; color: var(--dim); font-weight: 650; font-size: 14px; }
+.pl-card-by > span { display: inline-flex; align-items: center; gap: 8px; }
+.pl-card-by b { color: var(--text); }
+.pl-card-votes { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; color: var(--dim); font-weight: 650; font-size: 14px; }
+.pl-count { font: 800 28px/1 var(--display); color: var(--text); }
+.pl-voters { display: inline-flex; margin-left: 4px; }
+.pl-voters .av { margin-left: -6px; box-shadow: 0 0 0 2px var(--surface); }
+.pl-card-votes .mt-delta { margin-left: auto; }
+.pl-card.is-win { background: var(--accent); color: var(--accent-ink); box-shadow: 0 24px 44px -24px var(--accent); }
+.pl-card.is-win .pl-card-by, .pl-card.is-win .pl-card-votes { color: var(--accent-ink); }
+.pl-card.is-win .pl-card-by b, .pl-card.is-win .pl-count { color: inherit; }
+.pl-card.is-win .mt-delta { background: var(--accent-ink); color: var(--accent); }
+.pl-card.is-win .pl-voters .av { box-shadow: 0 0 0 2px var(--accent); }
+.pl-card.is-standin .pl-card-text { color: var(--faint); font-weight: 650; }
+.pl-sweep { margin: 0; font: 800 28px/1 var(--display); font-stretch: 80%; letter-spacing: -0.02em; color: var(--accent); animation: pl-slam 0.55s var(--spring) 1.2s both; }
+@keyframes pl-slam { from { opacity: 0; transform: scale(1.4); } }
+
+/* standings and game over */
+.pl-standings, .pl-final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+/* one-phone vote: the host taps each spoken vote in */
+.pl-tallybar { display: flex; gap: 8px; flex: 1 0 100%; }
+.pl-tallybar .btn { min-height: 48px; }
+.pl-tallybar .pl-plus { flex: 1; }
+.pl-plus b { margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.16); }
+.pl-ans-tally { flex-wrap: wrap; }
+
+/* TV */
+.pl-tv .pl-answers { grid-template-columns: 1fr 1fr; }
+.pl-tv .pl-answers.pl-n1, .pl-tv .pl-answers.pl-n2 { grid-template-columns: 1fr; }
+.tv-surface .pl-prompt { font-size: 2.6vw; max-width: 66vw; padding: 2vw 2.4vw; border-radius: 2vw; }
+.tv-surface .pl-answers { max-width: 66vw; gap: 1vw; }
+.tv-surface .pl-answers.pl-n2 { grid-template-columns: 1fr 1fr; }
+.tv-surface .pl-ans { min-height: 0; padding: 1.4vw 1.6vw; border-radius: 1.6vw; gap: 1.2vw; font-size: 2vw; }
+.tv-surface .pl-letter { width: 3vw; height: 3vw; font-size: 1.6vw; }
+.tv-surface .pl-result { max-width: 70vw; gap: 1.2vw; }
+.tv-surface .pl-cards { gap: 1vw; }
+.tv-surface .pl-result.pl-n2 .pl-cards { grid-template-columns: 1fr 1fr; }
+.tv-surface .pl-result.pl-n3 .pl-cards, .tv-surface .pl-result.pl-n4 .pl-cards { grid-template-columns: 1fr 1fr; }
+.tv-surface .pl-result.is-all .pl-cards { grid-template-columns: 1fr 1fr 1fr; }
+.tv-surface .pl-card { padding: 1.4vw 1.6vw; border-radius: 1.6vw; gap: 0.8vw; }
+.tv-surface .pl-card-text { font-size: 2.2vw; }
+.tv-surface .pl-card-by, .tv-surface .pl-card-votes { font-size: 1.3vw; }
+.tv-surface .pl-count { font-size: 2.6vw; }
+.tv-surface .pl-sweep { font-size: 3.4vw; }
+.tv-surface .pl-standings { max-width: 40vw; }

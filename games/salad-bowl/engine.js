@@ -2,7 +2,10 @@
 // rounds through the same pot with a different clue rule each round
 // (Describe, One Word, Act). One player at a time pulls phrases from the pot
 // and races the rest of the table against the clock.
-// Phases: submit -> ready -> turn -> turnEnd -> ... -> final
+// The bowl starts stocked from a themed starter set, so round one is play, not
+// writing: players may add their own, or skip it.
+// Phases: submit -> ready -> countIn -> turn -> turnEnd -> ... -> final
+import { STARTERS, THEMES } from './starters.js';
 import {
   pick, shuffle, fail, addScore, leaderboard, teamLeaderboard,
   sip, shot, isDeadly, deadlyMoment, deadlyCard, stat, gameOver, toast,
@@ -13,8 +16,8 @@ export const meta = {
   id: 'salad-bowl',
   name: 'Salad Bowl',
   emoji: '🥗',
-  tagline: 'Everyone writes names into the bowl. Then describe, one word, and act them out before the buzzer.',
-  blurb: 'Everyone secretly writes names and phrases into a shared pot. Then you play three rounds through the same pot: describe it, say one word about it, then act it out, racing the clock each turn.',
+  tagline: 'A stocked bowl, three rounds: describe it, one word, then act it out before the buzzer.',
+  blurb: 'A bowl of phrases, stocked to start and topped up by the players if they like. You play three rounds through the same bowl: describe it, say one word about it, then act it out, racing the clock each turn.',
   minPlayers: 3,
   maxPlayers: 12,
   order: 140,
@@ -23,9 +26,10 @@ export const meta = {
   minutes: [30, 45],
   vibes: ['silly'],
   modes: ['pass', 'room'],
+  remote: false,  // the last round is acted out
   teams: true,
   howto: [
-    'Everyone secretly writes names and phrases into the bowl',
+    'The bowl is stocked. Add your own phrases, or just start',
     'Take turns pulling them out and getting the table to guess in time',
     'Three rounds, same bowl: describe it, one word, then act it out',
   ],
@@ -35,7 +39,9 @@ export const meta = {
     deadly: 'Still holding a card when the buzzer sounds? Shot.',
   },
   options: [
-    { key: 'wordsPerPlayer', label: 'Phrases each', type: 'stepper', min: 3, max: 6, step: 1, default: 4 },
+    { key: 'bowl', label: 'Starter bowl', type: 'choice', default: 'mixed', choices: THEMES },
+    { key: 'starters', label: 'Cards in the starter bowl', type: 'stepper', min: 0, max: 40, step: 5, default: 15 },
+    { key: 'wordsPerPlayer', label: 'Phrases each (0 skips writing)', type: 'stepper', min: 0, max: 6, step: 1, default: 2 },
     { key: 'turnSeconds', label: 'Turn length', type: 'stepper', min: 30, max: 90, step: 10, default: 60, suffix: 's' },
   ],
 };
@@ -48,6 +54,10 @@ const ROUND_RULES = [
 ];
 const ROUNDS_TOTAL = ROUND_LABELS.length;
 const CAUGHT_WHY = 'caught holding a card';
+// 3, 2, 1, Go before the card comes out: the turn clock starts at Go.
+const COUNT_IN_MS = 3_400;
+// A bowl with nothing in it (no starters and no writing) still gets this many.
+const FALLBACK_STARTERS = 15;
 
 const ids = (state) => state.players.map((p) => p.id);
 const inGame = (state, id) => state.players.some((p) => p.id === id);
@@ -58,10 +68,29 @@ function nameOf(state, id) {
   return p ? p.name : 'Someone';
 }
 
+// Starters first, then what the players wrote, without repeats.
 function collectPhrases(state) {
+  const seen = new Set();
   const out = [];
-  for (const id of ids(state)) out.push(...(state.submissions[id] || []));
+  for (const text of [...state.starters, ...ids(state).flatMap((id) => state.submissions[id] || [])]) {
+    const k = text.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(text); }
+  }
   return out;
+}
+
+const writingDone = (state, id) => (state.submissions[id] || []).length >= state.submitTarget || !!state.done[id];
+const everyoneDone = (state) => ids(state).length > 0 && ids(state).every((id) => writingDone(state, id));
+const snapshotScores = (state) => Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
+
+// Draw the starter cards and, when nobody is meant to write, go straight to play.
+function stockBowl(state, ctx) {
+  const o = state.options;
+  const n = o.starters || (o.wordsPerPlayer ? 0 : FALLBACK_STARTERS);
+  state.starters = shuffle(STARTERS[o.bowl] || STARTERS.mixed, ctx.rng).slice(0, n);
+  state.done = {};
+  state.phase = 'submit';
+  if (!state.submitTarget) finishSubmit(state, ctx);
 }
 
 // Who may pull cards and tap got-it/skip right now: on one phone the shared
@@ -73,6 +102,8 @@ function canAct(state, a) {
 }
 
 function finishSubmit(state, ctx) {
+  // Whatever got us here (everyone done, a leaver, forceStart), the bowl is never empty.
+  if (!collectPhrases(state).length) state.starters = shuffle(STARTERS.mixed, ctx.rng).slice(0, FALLBACK_STARTERS);
   const phrases = collectPhrases(state);
   state.allPhrases = phrases;
   state.order = shuffle(ids(state), ctx.rng);
@@ -90,6 +121,8 @@ export function init(ctx) {
     players: ctx.players.map((p) => ({ id: p.id, name: p.name, color: p.color })),
     scores: {},
     submissions: {},
+    starters: [],
+    done: {},
     submitTarget: ctx.options.wordsPerPlayer,
     allPhrases: [],
     pot: [],
@@ -104,6 +137,7 @@ export function init(ctx) {
     options: ctx.options,
   };
   for (const p of state.players) state.submissions[p.id] = [];
+  stockBowl(state, ctx);
   return state;
 }
 
@@ -143,6 +177,7 @@ function endTurn(state, cause = {}) {
     timedOut: !!cause.timedOut,
     heldPhrase: cause.timedOut && t ? t.card : null,
     roundDone,
+    prevScores: t ? t.prevScores : snapshotScores(state),
     drinks: drinks.filter(Boolean),
   };
   if (cause.cleared) toast(state, 'Cleared the bowl!', 'info');
@@ -189,7 +224,7 @@ function advance(state, ctx) {
   }
 }
 
-function resetForReplay(state) {
+function resetForReplay(state, ctx) {
   state.scores = {};
   state.submissions = {};
   for (const p of state.players) state.submissions[p.id] = [];
@@ -201,7 +236,7 @@ function resetForReplay(state) {
   state.turn = null;
   state.lastTurn = null;
   state.final = null;
-  state.phase = 'submit';
+  stockBowl(state, ctx);
 }
 
 export function act(state, a, ctx) {
@@ -218,9 +253,15 @@ export function act(state, a, ctx) {
       const norm = text.toLowerCase();
       if (mine.some((m) => m.toLowerCase() === norm)) return fail('You already wrote that one.');
       mine.push(text);
-      if (ids(state).every((id) => (state.submissions[id] || []).length >= state.submitTarget)) finishSubmit(state, ctx);
+      if (everyoneDone(state)) finishSubmit(state, ctx);
       return;
     }
+    case 'doneWriting':
+      if (state.phase !== 'submit') return fail('Writing is closed.');
+      if (!inGame(state, a.from)) return fail('You are not in this round.');
+      state.done[a.from] = true;
+      if (everyoneDone(state)) finishSubmit(state, ctx);
+      return;
     case 'forceStart':
       if (!a.host) return fail('Only the host can do that.');
       if (state.phase !== 'submit') return fail('Submissions are already done.');
@@ -230,7 +271,15 @@ export function act(state, a, ctx) {
     case 'start':
       if (state.phase !== 'ready') return fail('A turn is already running.');
       if (!(a.host || a.from === activePlayer(state))) return fail('Only the clue-giver or the host can start.');
-      state.turn = { card: state.pot.shift(), gotten: [], skipped: 0 };
+      state.turnCount = (state.turnCount || 0) + 1;
+      state.turn = { card: null, gotten: [], skipped: 0, prevScores: snapshotScores(state) };
+      startTimer(state, COUNT_IN_MS, ctx.now, 'go');
+      state.phase = 'countIn';
+      return;
+    case 'go':
+      if (!a.system) return fail('Only the clock can do that.');
+      if (state.phase !== 'countIn') return;
+      state.turn.card = state.pot.shift();
       startTimer(state, state.options.turnSeconds * 1000, ctx.now, 'timeUp');
       state.phase = 'turn';
       return;
@@ -274,7 +323,7 @@ export function act(state, a, ctx) {
     case 'playAgain':
       if (!a.host) return fail('Only the host can do that.');
       if (state.phase !== 'final') return fail('The game is still going.');
-      resetForReplay(state);
+      resetForReplay(state, ctx);
       return;
     default:
       return fail('Unknown move.');
@@ -294,9 +343,8 @@ export function removePlayer(state, id, ctx) {
   delete state.submissions[id];
   if (state.phase === 'submit') {
     state.players = state.players.filter((p) => p.id !== id);
-    if (state.players.length && ids(state).every((pid) => (state.submissions[pid] || []).length >= state.submitTarget)) {
-      finishSubmit(state, ctx);
-    }
+    delete state.done[id];
+    if (everyoneDone(state)) finishSubmit(state, ctx);
     return;
   }
   const wasActive = activePlayer(state) === id;
@@ -311,7 +359,7 @@ export function removePlayer(state, id, ctx) {
     finish(state);
     return;
   }
-  if (wasActive && state.phase === 'turn') {
+  if (wasActive && (state.phase === 'turn' || state.phase === 'countIn')) {
     if (state.turn && state.turn.card) state.pot.push(state.turn.card);
     stopTimer(state);
     state.turn = null;
@@ -328,6 +376,7 @@ function common(state) {
     players: ids(state),
     round: state.round,
     roundsTotal: ROUNDS_TOTAL,
+    turnNo: state.turnCount || 0,
     roundLabel: ROUND_LABELS[state.round - 1],
     roundRule: ROUND_RULES[state.round - 1],
     active,
@@ -336,9 +385,10 @@ function common(state) {
     potLeft: submitting ? null : state.pot.length,
     gottenCount: state.turn ? state.turn.gotten.length : 0,
     submitTarget: state.submitTarget,
-    submitReadyCount: submitting ? ids(state).filter((id) => (state.submissions[id] || []).length >= state.submitTarget).length : null,
+    submitReadyCount: submitting ? ids(state).filter((id) => writingDone(state, id)).length : null,
+    starterCount: state.starters.length,
     // Who is still writing (names only, never what anyone wrote).
-    submitPending: submitting ? ids(state).filter((id) => (state.submissions[id] || []).length < state.submitTarget) : null,
+    submitPending: submitting ? ids(state).filter((id) => !writingDone(state, id)) : null,
     totalPlayers: ids(state).length,
     lastTurn: state.phase === 'turnEnd' ? state.lastTurn : null,
     final: state.final,
@@ -358,7 +408,7 @@ export function playerView(state, playerId) {
       me: playerId,
       mySubmissions: mine,
       myCount: mine.length,
-      myDone: mine.length >= state.submitTarget,
+      myDone: writingDone(state, playerId),
     };
   }
   if (!inGame(state, playerId)) return { ...base, me: null, watching: true };
@@ -385,15 +435,17 @@ export function tvView(state) {
 
 export function hostActions(state) {
   switch (state.phase) {
-    case 'submit':
-      return collectPhrases(state).length
-        ? [{
-          type: 'forceStart',
-          label: 'Start with what we have',
-          tone: 'secondary',
-          confirm: "Start now? Anyone who hasn't finished writing misses out on their phrases this game.",
-        }]
-        : [];
+    case 'submit': {
+      if (!collectPhrases(state).length) return [];
+      // Skipping the writing entirely needs no confirm; cutting people off mid-way does.
+      const midWay = ids(state).some((id) => !writingDone(state, id) && (state.submissions[id] || []).length > 0);
+      return [{
+        type: 'forceStart',
+        label: 'Start now',
+        tone: 'primary',
+        ...(midWay ? { confirm: "Start now? Anyone who hasn't finished writing loses the phrases they have left to add." } : {}),
+      }];
+    }
     case 'ready':
       return [{ type: 'start', label: `Start ${nameOf(state, activePlayer(state))}'s turn`, tone: 'primary' }];
     case 'turn':
@@ -421,7 +473,7 @@ export function hostActions(state) {
 // mid-turn: the performer IS the shared phone (see tvView).
 export function passTurn(state) {
   if (state.phase !== 'submit') return null;
-  return ids(state).find((id) => (state.submissions[id] || []).length < state.submitTarget) || null;
+  return ids(state).find((id) => !writingDone(state, id)) || null;
 }
 
 const BOT_WORDS = [
@@ -444,8 +496,9 @@ export function bot(state, playerId, ctx) {
   if (!inGame(state, playerId)) return null;
   if (state.phase === 'submit') {
     const mine = state.submissions[playerId] || [];
-    if (mine.length < state.submitTarget) return { type: 'submitWords', payload: { text: randomPhrase(ctx, mine.length) } };
-    return null;
+    if (writingDone(state, playerId)) return null;
+    if (ctx.rng() < 0.15) return { type: 'doneWriting', payload: null };
+    return { type: 'submitWords', payload: { text: randomPhrase(ctx, mine.length) } };
   }
   if (state.phase === 'ready' && playerId === activePlayer(state)) return { type: 'start', payload: null };
   if (state.phase === 'turn' && state.mode === 'room' && playerId === activePlayer(state)) {

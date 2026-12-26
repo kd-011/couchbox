@@ -1,0 +1,44 @@
+{
+  "id": "office-hours",
+  "title": "Office Hours",
+  "emoji": "💼",
+  "blurb": "Meetings, deadlines and the shared fridge.",
+  "tags": [
+    "medium"
+  ],
+  "order": 50,
+  "content": {
+    "categories": [
+      "Things in an open plan office",
+      "Corporate buzzwords",
+      "Things you do in a meeting that you should not",
+      "Excuses for missing a deadline",
+      "Things in a desk drawer",
+      "Jobs you would hate",
+      "Things on a CV that are a stretch",
+      "Reasons to leave a job",
+      "Things you hear on a conference call",
+      "Office gifts that nobody wants",
+      "Things people steal from the office",
+      "Tools you use at work",
+      "Things you pretend to understand at work",
+      "Things in a staff kitchen",
+      "Annoying habits of a coworker",
+      "Ways to look busy",
+      "Things you say to your boss when you are late",
+      "Things at an office Christmas party",
+      "Dream jobs",
+      "Things you do on a lunch break",
+      "Work clothes you hate",
+      "Reasons to work from home",
+      "Things that go wrong in a presentation",
+      "Things on a team building day",
+      "Words you use in an email to be polite when you are not",
+      "Things you find on a shared drive",
+      "Jobs where you wear a uniform",
+      "Reasons a printer is broken",
+      "Things in a training session",
+      "Skills you would put on a resume"
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "animals",
+  "title": "Wild Kingdom",
+  "emoji": "🦆",
+  "blurb": "Beasts, birds and bugs ranked by pure vibes.",
+  "tags": [
+    "animals"
+  ],
+  "order": 60,
+  "content": {
+    "themes": [
+      {
+        "topic": "Animals to fight",
+        "low": "Easy",
+        "high": "Run"
+      },
+      {
+        "topic": "Animals as pets",
+        "low": "Terrible idea",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Birds",
+        "low": "Nasty",
+        "high": "Charming"
+      },
+      {
+        "topic": "Animals to be for a day",
+        "low": "Boring",
+        "high": "Dream"
+      },
+      {
+        "topic": "Sounds an animal makes",
+        "low": "Annoying",
+        "high": "Lovely"
+      },
+      {
+        "topic": "Insects",
+        "low": "Disgusting",
+        "high": "Fine"
+      },
+      {
+        "topic": "Dogs",
+        "low": "Chaotic",
+        "high": "Well behaved"
+      },
+      {
+        "topic": "Cats",
+        "low": "Villain",
+        "high": "Hero"
+      },
+      {
+        "topic": "Animals in a zoo",
+        "low": "Sad",
+        "high": "Star"
+      },
+      {
+        "topic": "Farm animals",
+        "low": "Pest",
+        "high": "Treasure"
+      },
+      {
+        "topic": "Fish",
+        "low": "Dull",
+        "high": "Fascinating"
+      },
+      {
+        "topic": "Animals at dinner",
+        "low": "Rude",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Teddy bears",
+        "low": "Stiff",
+        "high": "Cuddly"
+      },
+      {
+        "topic": "Ocean creatures",
+        "low": "Harmless",
+        "high": "Terrifying"
+      },
+      {
+        "topic": "Animals with big teeth",
+        "low": "Friendly",
+        "high": "Run"
+      },
+      {
+        "topic": "Reptiles",
+        "low": "Calm",
+        "high": "Menace"
+      },
+      {
+        "topic": "Fluffy animals",
+        "low": "Not that fluffy",
+        "high": "Pure cloud"
+      },
+      {
+        "topic": "Things a dog does",
+        "low": "Adorable",
+        "high": "Unacceptable"
+      },
+      {
+        "topic": "Things a cat steals",
+        "low": "Trivial",
+        "high": "Treasure"
+      },
+      {
+        "topic": "Animal mascots",
+        "low": "Scary",
+        "high": "Beloved"
+      },
+      {
+        "topic": "Names for a pet snake",
+        "low": "Boring",
+        "high": "Iconic"
+      },
+      {
+        "topic": "Animal noises you could imitate",
+        "low": "Easy",
+        "high": "Impossible"
+      },
+      {
+        "topic": "Animals that look wise",
+        "low": "Dopey",
+        "high": "Sage"
+      },
+      {
+        "topic": "Bear encounters",
+        "low": "Quick",
+        "high": "Long"
+      },
+      {
+        "topic": "Rodents",
+        "low": "Cute",
+        "high": "Plague"
+      },
+      {
+        "topic": "Animals that look smug",
+        "low": "Meek",
+        "high": "Supreme"
+      },
+      {
+        "topic": "Beach critters",
+        "low": "Cute",
+        "high": "Pinchy"
+      },
+      {
+        "topic": "Bird songs",
+        "low": "Annoying",
+        "high": "Beautiful"
+      },
+      {
+        "topic": "Animals to ride",
+        "low": "Walk",
+        "high": "Gallop"
+      },
+      {
+        "topic": "Pet escapes",
+        "low": "Short",
+        "high": "Epic"
+      },
+      {
+        "topic": "Pet names",
+        "low": "Cruel",
+        "high": "Charming"
+      },
+      {
+        "topic": "Cattle behaviour",
+        "low": "Docile",
+        "high": "Wild"
+      },
+      {
+        "topic": "Zoo escapes",
+        "low": "Funny",
+        "high": "Terrifying"
+      },
+      {
+        "topic": "Pond life",
+        "low": "Boring",
+        "high": "Chaos"
+      },
+      {
+        "topic": "Pets that sleep all day",
+        "low": "Lazy",
+        "high": "Wise"
+      },
+      {
+        "topic": "Animal races",
+        "low": "Tortoise",
+        "high": "Cheetah"
+      },
+      {
+        "topic": "Things pets break",
+        "low": "Cheap",
+        "high": "Priceless"
+      },
+      {
+        "topic": "Animals that dance",
+        "low": "Awkward",
+        "high": "Brilliant"
+      },
+      {
+        "topic": "Animals in cartoons",
+        "low": "Annoying",
+        "high": "Beloved"
+      },
+      {
+        "topic": "Bugs in the bath",
+        "low": "Small",
+        "high": "Gigantic"
+      },
+      {
+        "topic": "Animal parenting",
+        "low": "Neglect",
+        "high": "Perfect"
+      }
+    ]
+  }
+}

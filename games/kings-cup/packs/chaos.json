@@ -1,0 +1,150 @@
+{
+  "id": "chaos",
+  "title": "Chaos Cup",
+  "emoji": "🌀",
+  "blurb": "The ranks are shuffled: an ace is a race, a seven is a vote. Nobody knows what is coming.",
+  "tags": [
+    "wild"
+  ],
+  "order": 5,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "race",
+        "title": "Snap",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Tap your head"
+      },
+      {
+        "rank": "2",
+        "kind": "social",
+        "title": "Cheers",
+        "text": "Everyone joins in together."
+      },
+      {
+        "rank": "3",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "waterfall",
+        "title": "Waterfall",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "5",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "6",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "7",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "8",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "9",
+        "kind": "race",
+        "title": "Duck",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Duck under the table"
+      },
+      {
+        "rank": "10",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "J",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Things that glow",
+      "Things you find in a shed",
+      "Things with a hole in them",
+      "Things that are sticky",
+      "Things that melt",
+      "Imaginary creatures",
+      "Things you keep in a drawer",
+      "Things that are round",
+      "Noises an animal makes",
+      "Things with stripes",
+      "Things you do in the dark",
+      "Things that smell bad"
+    ],
+    "rhymes": [
+      "blob",
+      "zip",
+      "wobble",
+      "goat",
+      "pickle",
+      "mud",
+      "ghost",
+      "sock",
+      "jelly",
+      "frog",
+      "noodle",
+      "bump"
+    ],
+    "points": [
+      "Most likely to get stuck in a lift",
+      "Most likely to talk to a plant",
+      "Most likely to eat the weirdest thing here",
+      "Most likely to become a meme",
+      "Most likely to survive on a desert island",
+      "Most likely to be abducted by aliens",
+      "Most likely to wear socks with sandals",
+      "Most likely to name their car",
+      "Most likely to fall into a pond",
+      "Most likely to join a cult by accident",
+      "Most likely to invent something useless",
+      "Most likely to win a hot dog contest"
+    ],
+    "traits": [
+      "I have talked to an animal like it understood me",
+      "I have eaten something I could not identify",
+      "I have named an inanimate object",
+      "I have worn something inside out all day",
+      "I have fallen over in front of strangers",
+      "I have laughed so hard I cried",
+      "I have hidden from a doorbell",
+      "I have worn pyjamas outside",
+      "I have held a grudge over something small",
+      "I have sniffed milk before drinking it",
+      "I have danced alone in the kitchen",
+      "I have lost a shoe somehow"
+    ]
+  }
+}

@@ -76,7 +76,6 @@ const ICONS = {
   cast: '<path d="M3 8V6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2h-6"/><path d="M3 12a8 8 0 018 8M3 16a4 4 0 014 4"/><circle cx="3.5" cy="19.5" r=".8"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   shuffle: '<path d="M3.5 7.5H7c3 0 4.5 2 6 4.5s3 4.5 6 4.5h1.5M3.5 16.5H7c1.4 0 2.5-.5 3.4-1.4M13.6 8.9c.9-.9 2-1.4 3.4-1.4h2.5"/><path d="M17.5 4.5l3 3-3 3M17.5 13.5l3 3-3 3"/>',
-  hostbox: '<rect x="3" y="11" width="18" height="9" rx="3"/><circle cx="12" cy="7" r="3.2"/><path d="M7.5 15.5h.01M16.5 15.5h.01"/>',
 };
 
 export function icon(name, size = 22, label = '') {
@@ -131,8 +130,17 @@ export function applyTheme(el, meta) {
 /* clock and countdowns */
 
 let clockOffset = 0;
+let measured = false;
+// A state message's stamp is a rough guess (it ignores the time the message
+// spent on the wire), good enough until the socket has measured the link.
 export function syncClock(serverNow) {
-  if (Number.isFinite(serverNow)) clockOffset = serverNow - Date.now();
+  if (!measured && Number.isFinite(serverNow)) clockOffset = serverNow - Date.now();
+}
+// The socket's ping-corrected offset (public/js/clock.js) replaces the guess for good.
+export function setClockOffset(offset) {
+  if (!Number.isFinite(offset)) return;
+  measured = true;
+  clockOffset = offset;
 }
 export const serverNow = () => Date.now() + clockOffset;
 
@@ -365,15 +373,13 @@ export function drinkLine(d, name) {
 export const TIER_LABEL = { standard: 'Standard', drinking: 'Drinking', deadly: 'Deadly' };
 
 // The tier pill for headers: nothing for Standard.
-export function tierPill(tier, size = 14) {
-  if (tier === 'deadly') return html`<span class="pill pill-deadly">${icon('skull', size)} Deadly</span>`;
-  if (tier === 'drinking') return html`<span class="pill pill-amber">${icon('glass', size)} Drinking</span>`;
+// A tier is a word with a coloured pip, not an alert badge.
+export function tierPill(tier) {
+  if (tier === 'deadly') return html`<span class="pill pill-deadly"><i class="pip"></i>Deadly</span>`;
+  if (tier === 'drinking') return html`<span class="pill pill-amber"><i class="pip"></i>Drinking</span>`;
   return raw('');
 }
 
-// One-time 18+ / drink responsibly confirm. Resolves true if it is OK to
-// show drinking content on this device. Deadly (shots) gets its own one-time
-// explainer of the safety rails on top.
 export async function ageGate(tier = 'drinking') {
   const adult = localStorage.getItem('games.18ok') === '1';
   if (tier !== 'deadly' && adult) return true;

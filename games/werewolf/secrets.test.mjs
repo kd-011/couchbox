@@ -80,7 +80,7 @@ function clean(view) {
 }
 
 test('werewolf: nobody but the pack ever sees who the werewolves are, and the TV never does', () => {
-  const { rooms } = setup();
+  const { rooms, clock } = setup();
   const { host, code } = createRoom(rooms, 'Host');
   const others = ['Sam', 'Alex', 'Jo', 'Kim'].map((n) => joinRoom(rooms, code, n));
   const tv = client(rooms);
@@ -89,6 +89,8 @@ test('werewolf: nobody but the pack ever sees who the werewolves are, and the TV
   // night needs; keeps this test's timeline deterministic.
   host.send({ t: 'host', op: 'setOptions', options: { seer: false, doctor: false, werewolves: '1' } });
   host.send({ t: 'host', op: 'start' });
+  assert.equal(rooms.rooms.get(code).state.phase, 'dusk', 'the night opens with a count-in');
+  clock.advance(5000);
 
   const room = rooms.rooms.get(code);
   const everyone = [host, ...others];
@@ -133,11 +135,13 @@ test('werewolf: nobody but the pack ever sees who the werewolves are, and the TV
 });
 
 test('werewolf: lynching the wolf reveals only that player, and the final screen is the only place every role appears', () => {
-  const { rooms } = setup();
+  const { rooms, clock } = setup();
   const { host, code } = createRoom(rooms, 'Host');
   const others = ['Sam', 'Alex', 'Jo', 'Kim'].map((n) => joinRoom(rooms, code, n));
   host.send({ t: 'host', op: 'setOptions', options: { seer: false, doctor: false, werewolves: '1' } });
   host.send({ t: 'host', op: 'start' });
+  assert.equal(rooms.rooms.get(code).state.phase, 'dusk', 'the night opens with a count-in');
+  clock.advance(5000);
 
   const room = rooms.rooms.get(code);
   const everyone = [host, ...others];
@@ -183,11 +187,13 @@ test('werewolf: lynching the wolf reveals only that player, and the final screen
 });
 
 test('werewolf: removing the only werewolf mid-game ends it cleanly instead of getting stuck', () => {
-  const { rooms } = setup();
+  const { rooms, clock } = setup();
   const { host, code } = createRoom(rooms, 'Host');
   const others = ['Sam', 'Alex', 'Jo', 'Kim'].map((n) => joinRoom(rooms, code, n));
   host.send({ t: 'host', op: 'setOptions', options: { seer: false, doctor: false, werewolves: '1' } });
   host.send({ t: 'host', op: 'start' });
+  assert.equal(rooms.rooms.get(code).state.phase, 'dusk', 'the night opens with a count-in');
+  clock.advance(5000);
 
   const room = rooms.rooms.get(code);
   const everyone = [host, ...others];
@@ -221,13 +227,15 @@ test('werewolf: removing the only werewolf mid-game ends it cleanly instead of g
 });
 
 test('werewolf deadly: the lynch shot and the award stats never point at a wolf before the roles are public', () => {
-  const { rooms } = setup();
+  const { rooms, clock } = setup();
   const { host, code } = createRoom(rooms, 'Host', 'deadly');
   const others = ['Sam', 'Alex', 'Jo', 'Kim'].map((n) => joinRoom(rooms, code, n));
   const tv = client(rooms);
   tv.send({ t: 'tv', code });
   host.send({ t: 'host', op: 'setOptions', options: { seer: false, doctor: false, werewolves: '1' } });
   host.send({ t: 'host', op: 'start' });
+  assert.equal(rooms.rooms.get(code).state.phase, 'dusk', 'the night opens with a count-in');
+  clock.advance(5000);
 
   const room = rooms.rooms.get(code);
   const everyone = [host, ...others];
@@ -272,6 +280,8 @@ test('werewolf deadly: the lynch shot and the award stats never point at a wolf 
 
   // Next night: the wolf wins it. Only now do the stats appear.
   host.send({ t: 'act', type: 'nextRound' });
+  assert.equal(room.state.phase, 'dusk', 'every night opens with a count-in');
+  clock.advance(5000);
   assert.equal(room.state.phase, 'night');
   const last = villagerIds.find((id) => !room.state.dead[id]);
   wolf.send({ t: 'act', type: 'nightKill', payload: last });

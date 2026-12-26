@@ -29,6 +29,7 @@ export async function pass({ page, variant, h }) {
   await h.shot(page, 'gate');
   await page.locator('#gate-go').click();
   await page.locator('.ww-stage').waitFor();
+  await page.locator('.cd-ring').waitFor();
   await h.shot(page, 'night');
   if (!(await page.locator('.pick[data-act="nightKill"]').count())) throw new Error('the werewolf has no targets to pick from');
   // Deliberately do not pick a kill: let the night time out so the day,
@@ -54,15 +55,16 @@ export async function pass({ page, variant, h }) {
   // 3 players means one death always decides it (2 left is always a
   // werewolf win, or a village win if the wolf itself was the one lynched).
   await h.hostClick(page, 'Reveal the ending');
-  await page.locator('.ww-headline').waitFor();
+  await page.locator('.ww-final .mt-winner, .tv-result .mt-winner').waitFor();
   await h.shot(page, 'final');
   if (variant !== 'standard' && !(await page.locator('.drink').count())) throw new Error('no drink prompts in the final reveal');
   if (!(await page.locator('.scores').count())) throw new Error('no scores in the final reveal');
 }
 
 export async function room({ players, host, tv, variant, h }) {
+  await tv.locator('.mt-countin').waitFor({ timeout: 5000 }); // the 3, 2, 1 comes before the night
+  await h.shot(tv, 'tv-dusk');
   for (const p of players) await p.locator('.ww-stage, .state-card').waitFor();
-  await h.shot(tv, 'tv-night');
 
   let wolfPage = null;
   for (const p of players) if (await p.locator('.ww-role-werewolf').count()) wolfPage = p;
@@ -74,7 +76,10 @@ export async function room({ players, host, tv, variant, h }) {
   if ((await tv.content()).includes('ww-role')) throw new Error('TV must never show a role card');
   h.log('  the werewolf role reached exactly one phone; TV and villagers are clean');
   await h.shot(wolfPage, 'wolf-card');
-  if (!(await wolfPage.locator('.pick[data-act="nightKill"]').count())) throw new Error('the werewolf has no targets to pick from');
+  // The 3, 2, 1 comes first, then the night prompt.
+
+  await wolfPage.locator('.pick[data-act="nightKill"]').first().waitFor({ timeout: 8000 });
+  if (!(await wolfPage.locator('.cd-ring').count())) throw new Error('the werewolf prompt carries no night clock');
 
   // Let the night time out with no kill, same reasoning as the pass driver.
   await tv.waitForTimeout(NIGHT_WAIT_MS);
@@ -113,7 +118,7 @@ export async function room({ players, host, tv, variant, h }) {
   if (variant === 'deadly' && !(await players[1].locator('.drink-shot').count())) throw new Error('no lynch shot in the Deadly result');
 
   await h.hostClick(host, 'Reveal the ending');
-  for (const p of [...players, tv]) await p.locator('.ww-headline').waitFor({ timeout: 8000 });
+  for (const p of [...players, tv]) await p.locator('.ww-final .mt-winner, .tv-result .mt-winner').waitFor({ timeout: 8000 });
   await h.shot(players[0], 'final');
   await h.shot(tv, 'tv-final');
   if (variant !== 'standard' && !(await players[0].locator('.drink').count())) throw new Error('no drink prompts in the final reveal');

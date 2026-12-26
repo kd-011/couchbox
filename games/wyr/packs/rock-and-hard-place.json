@@ -1,0 +1,175 @@
+{
+  "id": "rock-and-hard-place",
+  "title": "Rock and a Hard Place",
+  "emoji": "🪨",
+  "blurb": "Two practical nightmares. No good answer, so make the case.",
+  "tags": [
+    "lesser evil",
+    "harsh"
+  ],
+  "order": 180,
+  "content": {
+    "pairs": [
+      {
+        "a": "Do a month of night shifts",
+        "b": "Do a month of split shifts"
+      },
+      {
+        "a": "Run a marathon with no training",
+        "b": "Do a triathlon with no practice"
+      },
+      {
+        "a": "Be on call every weekend",
+        "b": "Work every public holiday"
+      },
+      {
+        "a": "Do all the washing up for a year",
+        "b": "Do all the ironing for a year"
+      },
+      {
+        "a": "Give up the internet for a year",
+        "b": "Give up hot food for a month"
+      },
+      {
+        "a": "Have no weekends for a year",
+        "b": "Have no evenings for a month"
+      },
+      {
+        "a": "Be the one to tell a friend bad news",
+        "b": "Be the one to tell a boss bad news"
+      },
+      {
+        "a": "Fix a leaking roof in the rain",
+        "b": "Fix a broken heater in winter"
+      },
+      {
+        "a": "Plan a wedding in a week",
+        "b": "Plan a funeral in a day"
+      },
+      {
+        "a": "Walk home in the rain for a year",
+        "b": "Take a crowded train home for a year"
+      },
+      {
+        "a": "Deal with a noisy neighbour for a year",
+        "b": "Deal with a leaking tap for a year"
+      },
+      {
+        "a": "Study for an exam you don't care about",
+        "b": "Teach an exam you didn't write"
+      },
+      {
+        "a": "Be in charge of the group's money",
+        "b": "Be in charge of the group's schedule"
+      },
+      {
+        "a": "Do a job you hate for double the pay",
+        "b": "Do a job you love for half the pay"
+      },
+      {
+        "a": "Be the only one who has to keep the peace",
+        "b": "Be the only one who has to keep the minutes"
+      },
+      {
+        "a": "Have no phone for a week at work",
+        "b": "Have no email for a week at work"
+      },
+      {
+        "a": "Take the stairs to the top floor every day",
+        "b": "Wait for the lift to the top floor every day"
+      },
+      {
+        "a": "Have your house guests stay a month",
+        "b": "Be a house guest for a month"
+      },
+      {
+        "a": "Move house every year",
+        "b": "Never be able to move house"
+      },
+      {
+        "a": "Eat leftovers for a week",
+        "b": "Cook from scratch every night for a week"
+      },
+      {
+        "a": "Be stuck in a car with a talker for ten hours",
+        "b": "Be stuck in a car with a silent type for ten hours"
+      },
+      {
+        "a": "Take care of a hundred plants and forget one",
+        "b": "Take care of a pet that hates you"
+      },
+      {
+        "a": "Face a hard test with no notes",
+        "b": "Face a big presentation with no slides"
+      },
+      {
+        "a": "Do an early flight with a long layover",
+        "b": "Do a late flight with no connection"
+      },
+      {
+        "a": "Be the group's driver forever",
+        "b": "Be the group's cook forever"
+      },
+      {
+        "a": "Have your wallet stolen on holiday",
+        "b": "Have your passport lost on holiday"
+      },
+      {
+        "a": "Lose all your photos",
+        "b": "Lose all your messages"
+      },
+      {
+        "a": "Do your own taxes every year by hand",
+        "b": "Do the whole house cleaning every Sunday"
+      },
+      {
+        "a": "Be responsible for the playlist at a party",
+        "b": "Be responsible for the dessert at a party"
+      },
+      {
+        "a": "Always be the first to arrive and the last to leave",
+        "b": "Always be the one who cleans up"
+      },
+      {
+        "a": "Hold a heavy backpack all day",
+        "b": "Hold a screaming baby for an hour on a plane"
+      },
+      {
+        "a": "Have a boss who emails at midnight",
+        "b": "Have a boss who stands behind your chair"
+      },
+      {
+        "a": "Sit through a long boring wedding",
+        "b": "Sit through a long boring conference"
+      },
+      {
+        "a": "Take a cold shower before every important meeting",
+        "b": "Wear a wet shirt to every important meeting"
+      },
+      {
+        "a": "Deal with a broken phone for a month",
+        "b": "Deal with a broken laptop for a week"
+      },
+      {
+        "a": "Have a surprise inspection every week",
+        "b": "Have an unannounced guest every weekend"
+      },
+      {
+        "a": "Always have to carry your own luggage up five floors",
+        "b": "Always have to share a room with three snorers"
+      },
+      {
+        "a": "Spend a day with no coffee",
+        "b": "Spend a day with no music"
+      },
+      {
+        "a": "Wait in line for a bad ride at the fair",
+        "b": "Wait in line for a bad meal at the cafe"
+      },
+      {
+        "a": "Be responsible for a group trip that goes wrong",
+        "b": "Be responsible for a party that gets no guests"
+      }
+    ]
+  }
+}

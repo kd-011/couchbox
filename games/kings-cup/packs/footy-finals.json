@@ -1,0 +1,150 @@
+{
+  "id": "footy-finals",
+  "title": "Footy Finals",
+  "emoji": "🏉",
+  "blurb": "Grand final energy: sledging, supporters and sports talk on the clock.",
+  "tags": [
+    "sport"
+  ],
+  "order": 11,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "waterfall",
+        "title": "Waterfall",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "2",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "3",
+        "kind": "race",
+        "title": "Siren",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Hands in the air"
+      },
+      {
+        "rank": "4",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "5",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "6",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "7",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "8",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "9",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "10",
+        "kind": "race",
+        "title": "Huddle",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Touch the floor"
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "House Rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Coach",
+        "text": "The drawer is Coach. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Sports played with a ball",
+      "Olympic events",
+      "Things at a stadium",
+      "Famous athletes",
+      "Sports gear",
+      "Positions on a team",
+      "Sports you can play in water",
+      "Things referees say",
+      "Winter sports",
+      "Things at a grand final",
+      "Warm-up exercises",
+      "Sports with a net"
+    ],
+    "rhymes": [
+      "goal",
+      "score",
+      "team",
+      "game",
+      "win",
+      "ball",
+      "field",
+      "coach",
+      "cup",
+      "whistle",
+      "tackle",
+      "final"
+    ],
+    "points": [
+      "Most likely to cry when their team loses",
+      "Most likely to yell at the telly",
+      "Most likely to get the team jersey signed",
+      "Most likely to be the worst loser",
+      "Most likely to tip the winner",
+      "Most likely to run onto the field",
+      "Most likely to pull a muscle stretching",
+      "Most likely to sledge the umpire",
+      "Most likely to be the fittest",
+      "Most likely to throw the first punch of the night",
+      "Most likely to organise the tipping comp",
+      "Most likely to quit a sport halfway"
+    ],
+    "traits": [
+      "I have yelled at a screen during a game",
+      "I have worn a jersey that was not mine",
+      "I have cried when my team lost",
+      "I have pretended to know the rules",
+      "I have bet on a game and lost",
+      "I have been to a match and left early",
+      "I have joined a sports club and quit",
+      "I have pulled a muscle doing something silly",
+      "I have caught a ball at a match",
+      "I have changed teams to follow the winner",
+      "I have stayed up late for a replay",
+      "I have tipped a winner and boasted about it"
+    ]
+  }
+}

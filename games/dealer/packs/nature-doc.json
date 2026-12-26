@@ -1,0 +1,62 @@
+{
+  "id": "nature-doc",
+  "title": "Nature Documentary",
+  "emoji": "🦁",
+  "blurb": "Hushed wonder at the habits of the guessing animal.",
+  "tags": [
+    "calm"
+  ],
+  "order": 40,
+  "content": {
+    "first": [
+      "Remarkable. The guesser strikes on the first attempt.",
+      "Here we see a rare first-call kill. The dealer withers.",
+      "With one swift call, the guesser claims the card.",
+      "The dealer, cornered, must now drink.",
+      "A masterful hunter. No hint required.",
+      "Patience, instinct, and a well-counted board.",
+      "Nature rewards the bold. The dealer pays the toll.",
+      "An astonishing display. Observe the drink."
+    ],
+    "second": [
+      "The guesser circles, adjusts, and strikes true.",
+      "A hint is given, and the hunt ends well.",
+      "Not elegant, but survival is survival.",
+      "The dealer's dominance is, for now, broken.",
+      "A second attempt, and the card is taken.",
+      "Resilience in the face of a bad first guess.",
+      "The herd exhales. The dealer's streak resets.",
+      "A hard-won meal for the guesser."
+    ],
+    "close": [
+      "So near, yet the card escapes into the grass.",
+      "A close call. The dealer retains the prize.",
+      "The guesser falls just short of the target.",
+      "A small gap, and the dealer feeds.",
+      "One misstep too many for our hopeful hunter.",
+      "The card slips away, barely out of reach.",
+      "Almost. Nature is cruel in the final inches.",
+      "A near miss, and a mild penalty follows."
+    ],
+    "wide": [
+      "Tragic. The guesser has wandered far from the herd.",
+      "A hopeless pursuit, and a heavy price.",
+      "The guess falls in an entirely different habitat.",
+      "The dealer watches, unmoved, as the gap is paid.",
+      "A bewildering decision. The board was right there.",
+      "Lost in the wilderness of the thirteen ranks.",
+      "A wild miss. The dealer thrives.",
+      "The guesser will remember this one for a long time."
+    ],
+    "pass": [
+      "The dominant dealer has held three hunts. Now it yields.",
+      "Three victories. A new dealer takes the territory.",
+      "The old dealer withdraws, undefeated.",
+      "A reign of three ends. The deck passes on.",
+      "Having seen off three challengers, the dealer rests.",
+      "The cycle continues. A fresh dealer steps up.",
+      "A perfect run, and now the seat is surrendered.",
+      "Three guessers beaten. The deck moves to the next in line."
+    ]
+  }
+}

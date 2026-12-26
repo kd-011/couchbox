@@ -3,7 +3,7 @@
 Everyone gets the same secret word except the imposter, who only gets the category.
 
 1. **Check your card.** Read your word in private. If it says IMPOSTER, you don't know the word: blend in.
-2. **Go round the circle.** Starting with the player shown, each person says one word or short clue about the secret word. Too obvious and the imposter learns it; too vague and you look guilty.
+2. **Go round the circle.** Starting with the player shown (their own phone says "You go first"), each person says one word or short clue about the secret word. Too obvious and the imposter learns it; too vague and you look guilty.
 3. **Discuss.** Argue it out before the timer runs out.
 4. **Vote.** Everyone votes for who they think the imposter is. On one phone, vote out loud and the host taps who got voted out. A tie means nobody is out.
 5. **Reveal.** If the group voted out an imposter, the crew wins the round. Otherwise the imposters win.

@@ -157,7 +157,7 @@ for (const id of IDS) {
 
   if (CHECKS.includes('squeeze')) {
     const errors = [];
-    const names = ['Maximiliana Ottoline', 'Bartholomew Cornelius', 'Wolfgang Amadeus Jnr', 'Persephone Wellingtn'];
+    const names = ['Maximiliana Ottoline', 'Bartholomew Cornelius', 'Wolfgang Amadeus Jnr', 'Persephone Wellingtn', 'Thaddeus Montgomery', 'Guinevere Fitzwilliam'];
     const host = await newPage(browser, TINY, 'tiny-host', errors);
     const pages = [host];
     try {

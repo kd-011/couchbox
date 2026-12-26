@@ -48,6 +48,8 @@ export async function pass({ page, variant, h }) {
       if (!/Team 1 is on Double or Nothing/i.test(note)) throw new Error(`board does not telegraph Double or Nothing: ${note}`);
     }
     await page.locator('.qs-tile:not(.used)').first().click();
+    await page.locator('.mt-countin').waitFor();
+    if (i === 0) await h.shot(page, 'countin');
     await page.locator('[data-act="answer"], [data-act="buzz"]').first().waitFor();
     if (deadly && i === 3) {
       if (!(await page.locator('.qs-don').count())) throw new Error('no Double or Nothing badge on Team 1');
@@ -71,7 +73,7 @@ export async function pass({ page, variant, h }) {
       if (deadly && i === 3) await h.expectMoment(page, /Double or Nothing/i, 'deadly-takeover');
     }
     await page.locator('.qs-reveal').waitFor();
-    if (i === 0 || (deadly && i === 3)) await h.shot(page, `reveal-${i + 1}`);
+    if (i === 0 || (deadly && i === 3)) { await page.waitForTimeout(1800); await h.shot(page, `reveal-${i + 1}`); }
     if (variant !== 'standard' && !(await page.locator('.qs-reveal .drink').count())) throw new Error('no drinks in the reveal');
     if (deadly && i === 3 && !(await page.locator('.qs-reveal .drink-shot').count())) throw new Error('no Double or Nothing shot in the reveal');
     await h.hostClick(page, 'Show standings');
@@ -88,6 +90,8 @@ export async function room({ players, host, tv, variant, h }) {
     await host.locator('.qs-tile:not(.used)').first().waitFor();
     if (i === 0) { await h.shot(host, 'board'); await h.shot(tv, 'tv-board'); }
     await host.locator('.qs-tile:not(.used)').first().click();
+    await tv.locator('.mt-countin').waitFor();
+    if (i === 0) { await h.shot(tv, 'tv-countin'); await h.shot(host, 'countin'); }
     await tv.locator('.qs-stage .q, .qs-stage .qs-emoji').first().waitFor();
     for (const p of players) await p.locator('.qs-stage .q, .qs-stage .qs-emoji').first().waitFor();
     const right = rightOn(i);
@@ -136,13 +140,14 @@ export async function room({ players, host, tv, variant, h }) {
     if (deadly && i === 3 && !(await ana.locator('.qs-reveal .drink-shot').count())) throw new Error('no Double or Nothing shot in the reveal');
     if (i === 0 || (deadly && i === 3)) {
       await tv.locator('.moment').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+      await tv.waitForTimeout(1800); // let the cover lift before the picture
       await h.shot(ana, `reveal-${i + 1}`);
       await h.shot(tv, `tv-reveal-${i + 1}`);
     }
     await h.hostClick(host, 'Show standings');
     for (const p of players) await p.locator('.scores').waitFor();
     await tv.locator('.scores').waitFor();
-    if (i === 0) await h.shot(tv, 'tv-leaderboard');
+    if (i === 0) { await h.shot(tv, 'tv-leaderboard'); await h.shot(host, 'leaderboard'); }
     if (i < tilesFor(variant) - 1) await h.hostClick(host, 'Back to the board');
   }
 }

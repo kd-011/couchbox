@@ -43,6 +43,10 @@ export function now(view, ui) {
     if (view.me && view.upNext === view.me) return { text: 'You draw next. Get ready', tone: 'wait' };
     return { text: `Turn over. ${ui.name(view.upNext)} draws next`, tone: 'watch' };
   }
+  if (view.phase === 'countIn') {
+    if (view.role === 'drawer') return { text: 'Get ready. Draw the moment it says Go', tone: 'act' };
+    return { text: ui.surface === 'shared' ? 'Get ready. Hold the phone up at Go' : `Get ready. ${drawer} starts drawing at Go`, tone: 'watch' };
+  }
   if (ui.surface === 'shared') {
     if (view.phase === 'ready') return { text: `Pass the phone to ${drawer}`, tone: 'act' };
     return { text: `${drawer} draws. Tap whoever shouts it out`, tone: 'act' };
@@ -106,20 +110,33 @@ function toolbar(ui) {
   </div>`;
 }
 
+// Who has it so far and what it scored, while the others keep guessing. Never the word.
+function gotStrip(view, ui) {
+  const { html } = ui;
+  if (!view.correct.length) return '';
+  return html`<ul class="skt-got-strip">${view.correct.map((c, i) => html`<li>${ui.avatar(c.id, 32)}<span>${ui.name(c.id)}${i === 0 ? ' got it first' : ' got it'}</span>${ui.scoreDelta(c.points, { key: `skt-strip-${view.gameKey}-${view.rotation}-${view.turnNo}-${c.id}` })}</li>`)}</ul>`;
+}
+
+// The drawing stays up beside the word: the word lifts from under the shared
+// cover, then the points land next to the faces that earned them.
 function recap(view, ui) {
   const { html } = ui;
   const r = view.recap;
+  const key = `skt-${view.gameKey}-${view.rotation}-${view.turnNo}`;
   return html`<div class="skt-recap">
-    <p class="tv-sub">The word was</p>
-    <h2 class="skt-word-reveal" ${r.correct.length ? confetti(ui, `skt-got-${view.gameKey}-${view.rotation}-${view.turnNo}`) : ''}>${r.lastWord}</h2>
-    ${r.correct.length
-      ? html`<ol class="skt-got-list">${r.correct.map((c, i) => html`<li>${ui.avatar(c.id, 32)}<span>${ui.name(c.id)}</span><b>+${c.points}</b>${i === 0 ? html`<span class="skt-first">first</span>` : ''}</li>`)}</ol>`
-      : html`<p class="waiting-line">Nobody got it that turn.</p>`}
-    ${ui.drinks(r.drinks)}
-    <p class="skt-next">${lastTurn(view)
+    <div class="skt-recap-art">${canvasBoard(view, ui, false)}</div>
+    <div class="skt-recap-info">
+      <p class="tv-sub">The word was</p>
+      ${ui.reveal(html`<h2 class="skt-word-reveal" ${r.correct.length ? confetti(ui, key) : ''}>${r.lastWord}</h2>`, { key, hold: 1200 })}
+      ${r.correct.length
+    ? html`<ol class="skt-got-list">${r.correct.map((c, i) => html`<li>${ui.avatar(c.id, 32)}<span>${ui.name(c.id)}</span>${ui.scoreDelta(c.points, { key: `${key}-${c.id}` })}${i === 0 ? html`<span class="skt-first">first</span>` : ''}</li>`)}</ol>`
+    : html`<p class="waiting-line">Nobody got it that turn.</p>`}
+      ${ui.drinks(r.drinks)}
+      <p class="skt-next">${lastTurn(view)
     ? 'That was the last turn. The results are next.'
     : html`Next to draw: ${ui.avatar(view.upNext, 28)} <b>${ui.name(view.upNext)}</b>`}</p>
-    ${ui.surface !== 'tv' ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores, { limit: 8 })}` : ''}
+      ${ui.surface !== 'tv' ? html`<h3 class="sec">Scores</h3>${ui.scores(view.scores, { limit: 8, prev: r.prevScores })}` : ''}
+    </div>
   </div>`;
 }
 
@@ -147,16 +164,29 @@ function final(view, ui) {
     : tops.length === 1 ? `${ui.name(tops[0].id)} wins`
       : tops.length === board.length ? 'Dead heat' : `${tops.map((r) => ui.name(r.id)).join(' and ')} tie`;
   return html`<div class="skt-final">
-    <div class="winner" ${best > 0 ? confetti(ui, `skt-final-${view.gameKey}`) : ''}>${best > 0 && tops.length < board.length ? html`<div class="winner-avs">${tops.map((r) => ui.avatar(r.id, 72))}</div>` : ''}<h2>${headline}</h2></div>
+    ${best > 0 && tops.length < board.length
+    ? ui.winner(tops.map((r) => r.id), { sub: ui.plural(best, 'point'), key: `skt-final-${view.gameKey}` })
+    : html`<div class="winner"><h2>${headline}</h2></div>`}
     ${ui.scores(view.final.board)}
     ${teamBoard(view, ui)}
     ${ui.drinks(view.final.drinks)}
   </div>`;
 }
 
+// 3, 2, 1, Go: the drawer's phone and the stage agree on when the pen goes down.
+function countIn(view, ui) {
+  const { html } = ui;
+  return html`<div class="tv-stage skt-countin">
+    <p class="tv-sub">${turnLabel(view)}</p>
+    <div class="lead-line big">${ui.avatar(view.drawer, 44)} <span><b>${ui.name(view.drawer)}</b> draws</span></div>
+    ${ui.countIn({ key: `skt-go-${view.gameKey}-${view.rotation}-${view.turnNo}` })}
+  </div>`;
+}
+
 export function player(view, ui) {
   const { html } = ui;
   if (view.phase === 'final') return final(view, ui);
+  if (view.phase === 'countIn') return countIn(view, ui);
   if (view.phase === 'turnEnd') return recap(view, ui);
   if (!view.me && !view.audience) {
     return html`<div class="state-card">${ui.avatar(view.drawer, 56)}<h2>${ui.name(view.drawer)} is drawing</h2><p>You are watching this one.</p></div>`;
@@ -172,6 +202,7 @@ export function player(view, ui) {
           </div>
           ${ui.deadlyNote(DRAWER_NOTE)}
           <button class="btn btn-primary btn-xl" data-act="start">Got it, start drawing</button>
+          ${view.canSwap ? html`<button class="btn btn-ghost" data-act="swapWord">Swap the word (once)</button>` : ''}
         </div>`
       : html`<div class="skt-stage">
           <p class="tv-sub">${turnLabel(view)}</p>
@@ -202,6 +233,7 @@ export function player(view, ui) {
           <button class="btn btn-primary" type="submit">Guess</button>
         </form>`}
     ${view.audience ? '' : html`<p class="skt-count">${view.correctCount} of ${view.eligibleCount} got it</p>`}
+    ${gotStrip(view, ui)}
     ${!view.audience && !view.gotIt && view.neverGot.includes(view.me) ? ui.deadlyNote(GUESSER_NOTE) : ''}
   </div>`;
 }
@@ -209,8 +241,9 @@ export function player(view, ui) {
 export function tv(view, ui) {
   const { html } = ui;
   const shared = ui.surface === 'shared';
-  const side = ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
+  const side = ui.surface === 'tv' ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8, prev: view.phase === 'turnEnd' && view.recap ? view.recap.prevScores : null })}</aside>` : '';
   if (view.phase === 'final') return html`<div class="tv-stage">${final(view, ui)}</div>`;
+  if (view.phase === 'countIn') return countIn(view, ui);
   if (view.phase === 'turnEnd') return html`<div class="tv-stage">${recap(view, ui)}</div>${side}`;
   if (view.phase === 'ready') {
     return html`<div class="tv-stage">
@@ -241,7 +274,7 @@ export function tv(view, ui) {
     ${ui.countdown(view.timer, { ring: true, size: 180 })}
     <div class="lead-line big">${ui.avatar(view.drawer, 44)} <span><b>${ui.name(view.drawer)}</b> is drawing · ${view.correctCount} of ${view.eligibleCount} got it</span></div>
     ${canvasBoard(view, ui, false)}
-    <p class="tv-sub">Guess on your phone</p>
+    ${view.correctCount ? gotStrip(view, ui) : html`<p class="tv-sub">Guess on your phone</p>`}
     ${view.correctCount ? '' : ui.deadlyNote(`Nobody gets it: ${ui.name(view.drawer)} takes a shot`)}
   </div>${side}`;
 }

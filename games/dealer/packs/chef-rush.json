@@ -1,0 +1,62 @@
+{
+  "id": "chef-rush",
+  "title": "Cooking Show Chef",
+  "emoji": "🍳",
+  "blurb": "A frazzled kitchen voice with a timer in its ear.",
+  "tags": [
+    "silly"
+  ],
+  "order": 90,
+  "content": {
+    "first": [
+      "First call, chef's kiss! The dealer's dish is ruined!",
+      "Perfectly seasoned guess! Dealer, take a sip!",
+      "No hint, no recipe, just flavour. Delicious.",
+      "The guesser plated that up in one go!",
+      "That is a Michelin-star call!",
+      "Right out of the oven and into the dealer's lap!",
+      "The dealer is toast. Slightly burnt toast.",
+      "One call, no mess. Beautiful!"
+    ],
+    "second": [
+      "A little extra seasoning and it works!",
+      "It took a second try, but the dish is served.",
+      "The hint did the stirring. Well done!",
+      "Not pretty, but it tastes right!",
+      "The dealer's streak just went in the bin.",
+      "Back from the brink, with a smile!",
+      "Second try, perfect plating. Almost.",
+      "A saved dish is still a dish!"
+    ],
+    "close": [
+      "Nearly cooked! A touch more heat next time.",
+      "So close to a perfect dish. The dealer eats the points.",
+      "A pinch off. Hard to taste, easy to count.",
+      "Underbaked by just a hair.",
+      "Almost! The chef is sighing heavily.",
+      "A small gap in the recipe.",
+      "Close enough for the cat, not for the judges.",
+      "One ingredient short. Small sip."
+    ],
+    "wide": [
+      "That is a different dish entirely!",
+      "Raw in the middle, burnt on the outside!",
+      "The kitchen is on fire, and so is that guess!",
+      "Where did that recipe come from? Drink the gap.",
+      "Back to cooking school with you!",
+      "A disaster. The dealer is licking its lips.",
+      "Nothing about that was on the menu.",
+      "Check the board, chef. It is right on the pass."
+    ],
+    "pass": [
+      "Three plates sent back! The dealer hangs up the apron!",
+      "A perfect three! Next chef, you are on the line!",
+      "Three beaten. Time to swap stations.",
+      "The dealer ran a flawless service. Now pass the cards.",
+      "Three in a row! The kitchen changes hands.",
+      "A fine run. Let someone else do the dishes.",
+      "Three out of three. The apron moves on.",
+      "That is a full service. Hand over the deck."
+    ]
+  }
+}

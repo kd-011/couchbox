@@ -7,16 +7,56 @@
 //         recap image.
 //
 //   node e2e/night.mjs [baseUrl] [--games=imposter,wyr] [--tier=deadly] [--modes=room,pass]
+//   node e2e/night.mjs --own-server --restart-after=3 --games=a,b,c,d,e,f --modes=room
+//     boots its own server (scratch data, so the crew starts empty), stops it after the standings of that game,
+//     starts it again on the same port and data folder, and checks the room carried on and the awards
+//     landed in the crew leaderboard.
 // Screenshots: /tmp/games-e2e/night-*.png, the recap images as night-*-recap.png.
 import { chromium } from 'playwright-core';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
 const GAMES_DIR = fileURLToPath(new URL('../games', import.meta.url));
 const argv = process.argv.slice(2);
 const flag = (k, d) => (argv.find((a) => a.startsWith(`--${k}=`)) || `=${d}`).split('=')[1];
-const BASE = argv.find((a) => a.startsWith('http')) || 'http://127.0.0.1:8979';
+const OWN = argv.includes('--own-server');
+const RESTART_AFTER = Number(flag('restart-after', 0));
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let BASE = argv.find((a) => a.startsWith('http')) || 'http://127.0.0.1:8979';
+let server = null;
+let scratch = null;
+let serverPort = 0;
+function startServer() {
+  server = spawn(process.execPath, ['server.mjs'], {
+    cwd: ROOT,
+    stdio: 'ignore',
+    env: { ...process.env, GAMES_PORT: String(serverPort), GAMES_HOST: '127.0.0.1', GAMES_DATA_DIR: join(scratch, 'data'), GAMES_PACKS_DIR: join(scratch, 'packs'), OPENROUTER_API_KEY: '' },
+  });
+  server.exited = new Promise((r) => server.once('exit', (code, sig) => r({ code, sig })));
+}
+async function healthy(ms = 15_000) {
+  for (const t0 = Date.now(); Date.now() - t0 < ms;) {
+    try { if ((await fetch(`${BASE}/healthz`)).ok) return true; } catch { /* starting */ }
+    await sleep(100);
+  }
+  return false;
+}
+if (OWN) {
+  scratch = mkdtempSync(join(tmpdir(), 'games-night-'));
+  serverPort = await new Promise((resolve) => {
+    const s = createServer();
+    s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => resolve(port)); });
+  });
+  BASE = `http://127.0.0.1:${serverPort}`;
+  startServer();
+  if (!(await healthy())) { console.error('the server never answered /healthz'); process.exit(1); }
+}
+process.on('exit', () => { if (server) server.kill('SIGKILL'); if (scratch) rmSync(scratch, { recursive: true, force: true }); });
 const GAMES = flag('games', 'imposter,wyr').split(',');
 const TIER = flag('tier', 'deadly');
 const MODES = flag('modes', 'room,pass').split(',');
@@ -34,7 +74,8 @@ async function newPage(opts, label, errors) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`${label}: ${e.message}`));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(`${label}: ${m.text()}`); });
+  // A deliberate server restart makes every socket fail to connect for a moment: that is the test, not a fault.
+  page.on('console', (m) => { if (m.type() === 'error' && !(RESTART_AFTER && /ERR_CONNECTION_REFUSED/.test(m.text()))) errors.push(`${label}: ${m.text()}`); });
   await page.addLocatorHandler(page.locator('.moment .mo-done'), async (btn) => {
     const t = (await page.locator('.moment').first().innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
     const rec = `[${label}] ${t}`;
@@ -114,6 +155,29 @@ async function saveRecap(page, name) {
   return path;
 }
 
+// Stop the server between two games, as a deploy does, and bring it back on the same port and data folder. Every
+// phone and the TV must find the standings again by themselves, with the night's queue and scores intact.
+async function restartServer(host, players, tv, h, log) {
+  const before = (await tv.locator('.nt-board').innerText()).replace(/\s+/g, ' ');
+  server.kill('SIGTERM');
+  const gone = await server.exited;
+  if (gone.code !== 0) throw new Error(`a SIGTERM stop was not clean (code ${gone.code}, signal ${gone.sig})`);
+  await sleep(1500);
+  startServer();
+  if (!(await healthy())) throw new Error('the server did not come back');
+  const upAt = Date.now();
+  const pages = [...players, tv];
+  for (const p of pages) {
+    await p.waitForFunction(() => { const n = document.querySelector('#net, #tv-net'); return !!document.querySelector('.nt-standings') && !(n && !n.hidden); }, null, { timeout: 20_000 });
+  }
+  const secs = (Date.now() - upAt) / 1000;
+  const after = (await tv.locator('.nt-board').innerText()).replace(/\s+/g, ' ');
+  if (after !== before) throw new Error(`standings changed over the restart: "${before}" -> "${after}"`);
+  if (await host.locator('.state-card .ended-mark').count()) throw new Error('the room was reported over after the restart');
+  log(`  server restarted: every phone and the TV back on the standings in ${secs.toFixed(1)}s, scores unchanged`);
+  await h.shot(tv, 'tv-after-restart');
+}
+
 async function roomNight() {
   const tag = `night-room-${TIER}`;
   const h = helpers(tag);
@@ -142,11 +206,14 @@ async function roomNight() {
     players.push(p);
   }
   // Line up the night.
+  // The sheet stays open while games are added: tap each, then Done.
+  await host.locator('#lb-queue').click();
   for (const id of rest) {
-    await host.locator('#lb-queue').click();
-    await host.locator(`.sheet .game-row[data-value="${id}"]`).click();
-    await host.locator(`.queue li`).nth(rest.indexOf(id) + 1).waitFor();
+    await host.locator(`.sheet .game-row[data-add="${id}"]`).click();
+    await host.waitForFunction((n) => document.querySelectorAll('.queue li').length > n, rest.indexOf(id));
   }
+  await host.locator('.sheet-wrap.open .sheet-actions [data-i="0"]').click();
+  await host.locator('.sheet-wrap.open').waitFor({ state: 'detached', timeout: 5000 });
   if (await host.locator('[aria-label="Less Rounds"]').count()) {
     for (let i = 0; i < 4; i++) await host.locator('[aria-label="Less Rounds"]').click();
   }
@@ -186,6 +253,7 @@ async function roomNight() {
       tier = 'drinking';
       log('  host dropped the tier: Deadly -> Drinking');
     }
+    if (OWN && RESTART_AFTER === i + 1) await restartServer(host, players, tv, h, log);
     if (i < GAMES.length - 1) {
       const next = drivers[GAMES[i + 1]];
       if (next.setup) {
@@ -205,6 +273,18 @@ async function roomNight() {
   log(`  awards: ${(await tv.locator('.aw-title').allInnerTexts()).join(', ')}`);
   const recap = await saveRecap(players[2], tag);
   log(`  recap image: ${recap}`);
+  if (OWN) {
+    // The awards fold the night into the crew record: a fresh server had no crew, so every seat is on the board now.
+    await host.waitForFunction(() => document.querySelector('.nt-crew'), null, { timeout: 15_000 });
+    await host.goto(`${BASE}/#/crew`);
+    await host.locator('.crew-card').first().waitFor();
+    const board = await host.locator('.crew-card').evaluateAll((cs) => cs.map((c) => ({ name: c.dataset.name, pts: Number(c.querySelector('.crew-pts').innerText) })));
+    for (const n of ['Ana', 'Ben', 'Cy']) if (!board.some((b) => b.name === n)) throw new Error(`${n} is not on the crew leaderboard: ${JSON.stringify(board)}`);
+    if (!board.some((b) => b.pts > 0)) throw new Error(`nobody scored on the crew leaderboard: ${JSON.stringify(board)}`);
+    log(`  crew leaderboard: ${board.map((b) => `${b.name} ${b.pts}`).join(', ')}`);
+    await h.shot(host, 'crew');
+    await host.goBack();
+  }
   await host.locator('.hostbar .btn', { hasText: 'New night' }).click();
   await host.locator('.lobby').waitFor();
   for (const p of [...players, tv]) await p.context().close();

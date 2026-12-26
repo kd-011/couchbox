@@ -1,0 +1,62 @@
+{
+  "id": "disappointed-dad",
+  "title": "Disappointed Dad",
+  "emoji": "👔",
+  "blurb": "Not angry. Just a little bit let down.",
+  "tags": [
+    "silly"
+  ],
+  "order": 110,
+  "content": {
+    "win": [
+      "Well. That was alright, I suppose.",
+      "Not bad. Not bad at all. Do not let it go to your head.",
+      "I will admit, that was rather quick.",
+      "Good effort. Now do the dishes.",
+      "I knew you had it in you. Eventually.",
+      "That is the sort of thing I like to see.",
+      "Fine. You win. Do not make a speech.",
+      "Proud of you. Do not tell your mother I said so."
+    ],
+    "photo": [
+      "That was too close for a man my age.",
+      "I need to sit down. It was a very close one.",
+      "You both did well. One of you slightly better.",
+      "Hm. I would not have chosen either, to be honest.",
+      "The margin there was nothing at all. Well played.",
+      "A nail-biter. I bit my nail. Just one.",
+      "Almost a tie. Almost. Do not argue with the clock.",
+      "Back in my day, we did not have such close finishes."
+    ],
+    "foul": [
+      "You jumped the gun. I am not angry, just disappointed.",
+      "I told you to wait. I did say wait.",
+      "Early, and a little careless. Think about that.",
+      "We have talked about patience, have we not?",
+      "Too eager. That is the problem with your generation.",
+      "You did not wait for the signal. Typical.",
+      "I will not say anything, but I am thinking it.",
+      "That is one for the family group chat."
+    ],
+    "slow": [
+      "Neither of you did anything. I am not surprised.",
+      "Both asleep at the wheel. Again.",
+      "The signal came and went. So did my patience.",
+      "Nobody moved. I will be in the garage.",
+      "This is why we cannot have nice things.",
+      "I did not drive all this way for nothing.",
+      "Right. Neither of you tried. Noted.",
+      "Heads up next time. Honestly."
+    ],
+    "crown": [
+      "Well, you won. I suppose that means something.",
+      "Champion. Now, who is helping me with the barbecue?",
+      "I am proud, in my own quiet way.",
+      "A fine result. We will talk about it over dinner.",
+      "You have done well. Do not tell your brother.",
+      "There it is. That is the family name restored.",
+      "Winner. Please be gracious about it.",
+      "I would shake your hand, but my hands are full."
+    ]
+  }
+}

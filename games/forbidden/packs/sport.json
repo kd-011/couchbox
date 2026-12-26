@@ -1,0 +1,391 @@
+{
+  "id": "sport",
+  "title": "Game Day",
+  "emoji": "🏉",
+  "blurb": "Whistles, finals and the thing everyone yells at the ref.",
+  "order": 50,
+  "content": {
+    "cards": [
+      {
+        "word": "Referee",
+        "taboo": [
+          "whistle",
+          "rules",
+          "match",
+          "foul",
+          "decision"
+        ]
+      },
+      {
+        "word": "Marathon",
+        "taboo": [
+          "run",
+          "race",
+          "long",
+          "miles",
+          "finish"
+        ]
+      },
+      {
+        "word": "Goalkeeper",
+        "taboo": [
+          "save",
+          "net",
+          "gloves",
+          "post",
+          "football"
+        ]
+      },
+      {
+        "word": "Trophy",
+        "taboo": [
+          "cup",
+          "win",
+          "prize",
+          "champion",
+          "gold"
+        ]
+      },
+      {
+        "word": "Penalty",
+        "taboo": [
+          "kick",
+          "spot",
+          "foul",
+          "goal",
+          "shootout"
+        ]
+      },
+      {
+        "word": "Olympics",
+        "taboo": [
+          "games",
+          "medals",
+          "ring",
+          "athletes",
+          "countries"
+        ]
+      },
+      {
+        "word": "Gymnastics",
+        "taboo": [
+          "balance",
+          "flip",
+          "routine",
+          "beam",
+          "floor"
+        ]
+      },
+      {
+        "word": "Surfboard",
+        "taboo": [
+          "wave",
+          "ocean",
+          "ride",
+          "wax",
+          "beach"
+        ]
+      },
+      {
+        "word": "Tennis racket",
+        "taboo": [
+          "strings",
+          "court",
+          "serve",
+          "ball",
+          "net"
+        ]
+      },
+      {
+        "word": "Swimming",
+        "taboo": [
+          "pool",
+          "lane",
+          "stroke",
+          "laps",
+          "water"
+        ]
+      },
+      {
+        "word": "Cheerleader",
+        "taboo": [
+          "pompoms",
+          "crowd",
+          "squad",
+          "routine",
+          "chant"
+        ]
+      },
+      {
+        "word": "Half time",
+        "taboo": [
+          "break",
+          "orange",
+          "oranges",
+          "middle",
+          "interval"
+        ]
+      },
+      {
+        "word": "Scoreboard",
+        "taboo": [
+          "points",
+          "goals",
+          "numbers",
+          "display",
+          "stadium"
+        ]
+      },
+      {
+        "word": "Stadium",
+        "taboo": [
+          "seats",
+          "crowd",
+          "pitch",
+          "arena",
+          "roof"
+        ]
+      },
+      {
+        "word": "Boxing",
+        "taboo": [
+          "gloves",
+          "ring",
+          "punch",
+          "knockout",
+          "fight"
+        ]
+      },
+      {
+        "word": "Archery",
+        "taboo": [
+          "bow",
+          "arrow",
+          "target",
+          "bullseye",
+          "quiver"
+        ]
+      },
+      {
+        "word": "Skateboard",
+        "taboo": [
+          "ramp",
+          "wheels",
+          "deck",
+          "trick",
+          "park"
+        ]
+      },
+      {
+        "word": "Golf",
+        "taboo": [
+          "club",
+          "hole",
+          "tee",
+          "green",
+          "course"
+        ]
+      },
+      {
+        "word": "Cricket bat",
+        "taboo": [
+          "willow",
+          "wicket",
+          "hit",
+          "ball",
+          "swing"
+        ]
+      },
+      {
+        "word": "Rugby",
+        "taboo": [
+          "tackle",
+          "scrum",
+          "oval",
+          "try",
+          "ball"
+        ]
+      },
+      {
+        "word": "Basketball",
+        "taboo": [
+          "hoop",
+          "dunk",
+          "court",
+          "dribble",
+          "net"
+        ]
+      },
+      {
+        "word": "Ski jump",
+        "taboo": [
+          "slope",
+          "snow",
+          "fly",
+          "winter",
+          "ramp"
+        ]
+      },
+      {
+        "word": "Sprinter",
+        "taboo": [
+          "fast",
+          "race",
+          "track",
+          "dash",
+          "runner"
+        ]
+      },
+      {
+        "word": "Coach",
+        "taboo": [
+          "team",
+          "train",
+          "manager",
+          "sideline",
+          "whistle"
+        ]
+      },
+      {
+        "word": "Finals",
+        "taboo": [
+          "grand",
+          "premiership",
+          "championship",
+          "last",
+          "deciding"
+        ]
+      },
+      {
+        "word": "Water polo",
+        "taboo": [
+          "pool",
+          "goal",
+          "swim",
+          "ball",
+          "team"
+        ]
+      },
+      {
+        "word": "Wrestling",
+        "taboo": [
+          "pin",
+          "mat",
+          "grapple",
+          "hold",
+          "fall"
+        ]
+      },
+      {
+        "word": "Podium",
+        "taboo": [
+          "medal",
+          "winner",
+          "first",
+          "stand",
+          "three"
+        ]
+      },
+      {
+        "word": "Dumbbell",
+        "taboo": [
+          "weights",
+          "gym",
+          "lift",
+          "muscle",
+          "heavy"
+        ]
+      },
+      {
+        "word": "Hurdles",
+        "taboo": [
+          "jump",
+          "track",
+          "race",
+          "over",
+          "athletics"
+        ]
+      },
+      {
+        "word": "Pit stop",
+        "taboo": [
+          "tyres",
+          "race",
+          "car",
+          "quick",
+          "mechanics"
+        ]
+      },
+      {
+        "word": "Mascot",
+        "taboo": [
+          "costume",
+          "team",
+          "crowd",
+          "furry",
+          "character"
+        ]
+      },
+      {
+        "word": "Yoga",
+        "taboo": [
+          "stretch",
+          "pose",
+          "mat",
+          "breath",
+          "calm"
+        ]
+      },
+      {
+        "word": "Free kick",
+        "taboo": [
+          "foul",
+          "wall",
+          "football",
+          "shot",
+          "ref"
+        ]
+      },
+      {
+        "word": "Cartwheel",
+        "taboo": [
+          "hands",
+          "spin",
+          "sideways",
+          "gymnastics",
+          "flip"
+        ]
+      },
+      {
+        "word": "Jersey",
+        "taboo": [
+          "shirt",
+          "team",
+          "number",
+          "wear",
+          "uniform"
+        ]
+      },
+      {
+        "word": "Bowling",
+        "taboo": [
+          "pins",
+          "strike",
+          "alley",
+          "ball",
+          "lane"
+        ]
+      },
+      {
+        "word": "Pavilion",
+        "taboo": [
+          "cricket",
+          "clubhouse",
+          "ground",
+          "oval",
+          "seats"
+        ]
+      }
+    ]
+  }
+}

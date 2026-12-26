@@ -1,0 +1,149 @@
+{
+  "id": "night-out",
+  "title": "Night Out",
+  "emoji": "🪩",
+  "blurb": "Dance floors, late kebabs and taxi queues. Built for a big group.",
+  "tags": [
+    "party"
+  ],
+  "order": 13,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "race",
+        "title": "Siren",
+        "text": "Last to do it pays up. Jump the gun and you pay up too.",
+        "action": "Salute"
+      },
+      {
+        "rank": "2",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "waterfall",
+        "title": "Last Orders",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "4",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "social",
+        "title": "Cheers",
+        "text": "Everyone joins in together."
+      },
+      {
+        "rank": "7",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Bouncer",
+        "text": "The drawer is Bouncer. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Songs you dance to",
+      "Things in a taxi",
+      "Late-night food",
+      "Things at a nightclub",
+      "Cocktails",
+      "Reasons to leave the dance floor",
+      "Things you lose on a night out",
+      "Dance moves",
+      "Things in a handbag",
+      "Types of shoes",
+      "Things you say to a bouncer",
+      "Things on a karaoke list"
+    ],
+    "rhymes": [
+      "dance",
+      "night",
+      "club",
+      "taxi",
+      "round",
+      "floor",
+      "beat",
+      "shine",
+      "party",
+      "cheers",
+      "queue",
+      "spin"
+    ],
+    "points": [
+      "Most likely to hog the dance floor",
+      "Most likely to lose their phone tonight",
+      "Most likely to sing karaoke",
+      "Most likely to buy a round for strangers",
+      "Most likely to order a kebab at 2am",
+      "Most likely to be the first to go home",
+      "Most likely to make a new friend in the queue",
+      "Most likely to lose a shoe",
+      "Most likely to start a conga line",
+      "Most likely to chat to the DJ",
+      "Most likely to call a taxi for everyone",
+      "Most likely to stay out until sunrise"
+    ],
+    "traits": [
+      "I have lost something on a night out",
+      "I have danced on a table",
+      "I have sung karaoke badly and proudly",
+      "I have bought a round and regretted the bill",
+      "I have walked home barefoot",
+      "I have eaten a late-night snack in a taxi",
+      "I have forgotten how I got home",
+      "I have made a friend I never saw again",
+      "I have lied to a bouncer",
+      "I have left a party without telling anyone",
+      "I have ordered something I could not pronounce",
+      "I have stayed out later than planned"
+    ]
+  }
+}

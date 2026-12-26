@@ -1,0 +1,199 @@
+{
+  "id": "aussie-pub-rock",
+  "title": "Aussie Pub Rock",
+  "emoji": "🍺",
+  "blurb": "Cold Chisel, INXS, Midnight Oil and the sing-along stuff the whole pub knows.",
+  "tags": [
+    "aussie",
+    "genre"
+  ],
+  "order": 10,
+  "content": {
+    "songs": [
+      {
+        "title": "Khe Sanh",
+        "artist": "Cold Chisel"
+      },
+      {
+        "title": "Flame Trees",
+        "artist": "Cold Chisel"
+      },
+      {
+        "title": "Cheap Wine",
+        "artist": "Cold Chisel"
+      },
+      {
+        "title": "Bow River",
+        "artist": "Cold Chisel"
+      },
+      {
+        "title": "Working Class Man",
+        "artist": "Jimmy Barnes"
+      },
+      {
+        "title": "Throw Your Arms Around Me",
+        "artist": "Hunters and Collectors"
+      },
+      {
+        "title": "Holy Grail",
+        "artist": "Hunters and Collectors"
+      },
+      {
+        "title": "Down Under",
+        "artist": "Men at Work"
+      },
+      {
+        "title": "Who Can It Be Now?",
+        "artist": "Men at Work"
+      },
+      {
+        "title": "Beds Are Burning",
+        "artist": "Midnight Oil"
+      },
+      {
+        "title": "Forgotten Years",
+        "artist": "Midnight Oil"
+      },
+      {
+        "title": "The Power and the Passion",
+        "artist": "Midnight Oil"
+      },
+      {
+        "title": "Never Tear Us Apart",
+        "artist": "INXS"
+      },
+      {
+        "title": "Need You Tonight",
+        "artist": "INXS"
+      },
+      {
+        "title": "New Sensation",
+        "artist": "INXS"
+      },
+      {
+        "title": "Don't Change",
+        "artist": "INXS"
+      },
+      {
+        "title": "Thunderstruck",
+        "artist": "AC/DC"
+      },
+      {
+        "title": "You Shook Me All Night Long",
+        "artist": "AC/DC"
+      },
+      {
+        "title": "Highway to Hell",
+        "artist": "AC/DC"
+      },
+      {
+        "title": "It's a Long Way to the Top",
+        "artist": "AC/DC"
+      },
+      {
+        "title": "Back in Black",
+        "artist": "AC/DC"
+      },
+      {
+        "title": "I Touch Myself",
+        "artist": "Divinyls"
+      },
+      {
+        "title": "Boys in Town",
+        "artist": "Divinyls"
+      },
+      {
+        "title": "Am I Ever Gonna See Your Face Again",
+        "artist": "The Angels"
+      },
+      {
+        "title": "Eagle Rock",
+        "artist": "Daddy Cool"
+      },
+      {
+        "title": "Horror Movie",
+        "artist": "Skyhooks"
+      },
+      {
+        "title": "Living in the 70's",
+        "artist": "Skyhooks"
+      },
+      {
+        "title": "Reckless",
+        "artist": "Australian Crawl"
+      },
+      {
+        "title": "Boys Light Up",
+        "artist": "Australian Crawl"
+      },
+      {
+        "title": "Great Southern Land",
+        "artist": "Icehouse"
+      },
+      {
+        "title": "Electric Blue",
+        "artist": "Icehouse"
+      },
+      {
+        "title": "Come Said the Boy",
+        "artist": "Mondo Rock"
+      },
+      {
+        "title": "The Horses",
+        "artist": "Daryl Braithwaite"
+      },
+      {
+        "title": "Better Be Home Soon",
+        "artist": "Crowded House"
+      },
+      {
+        "title": "Don't Dream It's Over",
+        "artist": "Crowded House"
+      },
+      {
+        "title": "Weather With You",
+        "artist": "Crowded House"
+      },
+      {
+        "title": "Sounds of Then",
+        "artist": "GANGgajang"
+      },
+      {
+        "title": "Heaven (Must Be There)",
+        "artist": "Eurogliders"
+      },
+      {
+        "title": "Treaty",
+        "artist": "Yothu Yindi"
+      },
+      {
+        "title": "Tomorrow",
+        "artist": "Silverchair"
+      },
+      {
+        "title": "Freak",
+        "artist": "Silverchair"
+      },
+      {
+        "title": "Friday on My Mind",
+        "artist": "The Easybeats"
+      },
+      {
+        "title": "Love Is in the Air",
+        "artist": "John Paul Young"
+      },
+      {
+        "title": "Howzat",
+        "artist": "Sherbet"
+      },
+      {
+        "title": "Run to Paradise",
+        "artist": "The Choirboys"
+      },
+      {
+        "title": "I Was Only 19",
+        "artist": "Redgum"
+      }
+    ]
+  }
+}

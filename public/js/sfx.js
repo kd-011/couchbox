@@ -115,6 +115,24 @@ export function bad() {
   tone({ type: 'sawtooth', from: 220, to: 150, dur: 0.38, gain: 0.07 });
   tone({ type: 'square', from: 110, dur: 0.3, gain: 0.04, at: 0.02 });
 }
+// A reveal lands: a low thump under a bright stab.
+export function hit() {
+  tone({ type: 'sine', from: 120, to: 48, dur: 0.5, gain: 0.5 });
+  tone({ type: 'triangle', from: 784, dur: 0.35, gain: 0.1, at: 0.02 });
+  tone({ type: 'triangle', from: 1175, dur: 0.5, gain: 0.07, at: 0.07 });
+  noise({ dur: 0.18, gain: 0.12, hp: 2200 });
+}
+// One beat of a count-in; the last one (Go) rings higher.
+export function count(go = false) {
+  if (go) {
+    tone({ type: 'triangle', from: 1175, dur: 0.5, gain: 0.14 });
+    tone({ type: 'triangle', from: 1760, dur: 0.6, gain: 0.08, at: 0.07 });
+  } else tone({ type: 'sine', from: 660, dur: 0.2, gain: 0.12 });
+}
+// A score ticking up.
+export function up() {
+  tone({ type: 'triangle', from: 880, to: 1320, dur: 0.09, gain: 0.05 });
+}
 // The last seconds of a countdown, then the buzzer.
 export function beep(final = false) {
   if (final) tone({ type: 'square', from: 300, to: 260, dur: 0.6, gain: 0.08 });

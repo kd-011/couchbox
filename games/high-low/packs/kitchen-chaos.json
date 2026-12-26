@@ -1,0 +1,58 @@
+{
+  "id": "kitchen-chaos",
+  "title": "Kitchen Chaos",
+  "emoji": "🍳",
+  "blurb": "Whisks, spoons and a very serious chef: forfeits from the stove.",
+  "tags": [
+    "food"
+  ],
+  "order": 40,
+  "content": {
+    "small": [
+      "Say every sentence like a chef plating a dish, until the next flip.",
+      "Pretend to taste something and give it an honest review.",
+      "Make the sound of something sizzling for ten seconds.",
+      "Hold a spoon like a microphone until the next card.",
+      "Announce \"order up\" in a loud voice.",
+      "Stir an imaginary pot with great concentration for one card.",
+      "Pretend to chop onions and cry about it.",
+      "Name five foods that start with the same letter.",
+      "Call every player \"chef\" until the next flip.",
+      "Pretend to be a bakery's fresh bread, rising slowly.",
+      "Taste test the air and describe it like a wine expert.",
+      "Whisk an invisible bowl as fast as you can for ten seconds.",
+      "Give a thumbs up and say \"perfection\" after every card.",
+      "Flip an imaginary pancake and miss the catch."
+    ],
+    "medium": [
+      "Give a cooking show intro to your own bust, with a catchphrase.",
+      "Make up a recipe on the spot using three things in reach.",
+      "Act out a kitchen disaster with only your face and arms.",
+      "Feed an imaginary baby a spoonful of something terrible.",
+      "Be a very angry chef shouting at the cards for sixty seconds.",
+      "Do a taste test of the room: each player is a dish, describe them.",
+      "Tell the story of the worst meal you ever ate.",
+      "Give a food critic's review of the last card, dramatic and merciless.",
+      "Mime kneading dough, rolling it out and baking it, with sound.",
+      "Plate an imaginary dish and present it to the room with a fancy name.",
+      "Put a tea towel on your head and be the cook until the next flip.",
+      "Do an impression of a famous chef without saying who it is.",
+      "Give a speech thanking the oven for all it has done."
+    ],
+    "big": [
+      "Run a full cooking competition scene, hosting, judging and cooking alone.",
+      "Cook an invisible three course meal for the room and serve each course.",
+      "Perform a dramatic opera about the last thing you ate.",
+      "Do a cooking show where every ingredient is a player and the dish is a disaster.",
+      "Give a dramatic award speech for the best sandwich ever made.",
+      "Be a stern restaurant owner firing the card that busted you.",
+      "Perform the whole story of a pizza, from dough to the last slice.",
+      "Do a stand up routine about leftovers in the fridge.",
+      "Give a wedding speech for a salt shaker and a pepper shaker.",
+      "Teach the room how to make a toastie, in the world's most dramatic voice.",
+      "Be the room's waiter until the next big bust, taking pretend orders from everyone.",
+      "Perform a love song to your favourite meal.",
+      "Mime a food fight in slow motion, playing both sides."
+    ]
+  }
+}

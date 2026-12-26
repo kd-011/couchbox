@@ -1,0 +1,182 @@
+{
+  "id": "nineties",
+  "title": "The Nineties",
+  "emoji": "💿",
+  "blurb": "Boy bands, Britpop, grunge and the Macarena.",
+  "tags": [
+    "decade"
+  ],
+  "order": 50,
+  "content": {
+    "songs": [
+      {
+        "title": "Wannabe",
+        "artist": "Spice Girls"
+      },
+      {
+        "title": "Say You'll Be There",
+        "artist": "Spice Girls"
+      },
+      {
+        "title": "...Baby One More Time",
+        "artist": "Britney Spears"
+      },
+      {
+        "title": "I Want It That Way",
+        "artist": "Backstreet Boys"
+      },
+      {
+        "title": "Everybody",
+        "artist": "Backstreet Boys"
+      },
+      {
+        "title": "No Scrubs",
+        "artist": "TLC"
+      },
+      {
+        "title": "Waterfalls",
+        "artist": "TLC"
+      },
+      {
+        "title": "Smells Like Teen Spirit",
+        "artist": "Nirvana"
+      },
+      {
+        "title": "Come as You Are",
+        "artist": "Nirvana"
+      },
+      {
+        "title": "Wonderwall",
+        "artist": "Oasis"
+      },
+      {
+        "title": "Don't Look Back in Anger",
+        "artist": "Oasis"
+      },
+      {
+        "title": "Parklife",
+        "artist": "Blur"
+      },
+      {
+        "title": "Song 2",
+        "artist": "Blur"
+      },
+      {
+        "title": "Creep",
+        "artist": "Radiohead"
+      },
+      {
+        "title": "Losing My Religion",
+        "artist": "R.E.M."
+      },
+      {
+        "title": "Basket Case",
+        "artist": "Green Day"
+      },
+      {
+        "title": "Good Riddance",
+        "artist": "Green Day"
+      },
+      {
+        "title": "Linger",
+        "artist": "The Cranberries"
+      },
+      {
+        "title": "Zombie",
+        "artist": "The Cranberries"
+      },
+      {
+        "title": "Ironic",
+        "artist": "Alanis Morissette"
+      },
+      {
+        "title": "You Oughta Know",
+        "artist": "Alanis Morissette"
+      },
+      {
+        "title": "My Heart Will Go On",
+        "artist": "Celine Dion"
+      },
+      {
+        "title": "I Will Always Love You",
+        "artist": "Whitney Houston"
+      },
+      {
+        "title": "Gangsta's Paradise",
+        "artist": "Coolio"
+      },
+      {
+        "title": "Macarena",
+        "artist": "Los del Rio"
+      },
+      {
+        "title": "Mambo No. 5",
+        "artist": "Lou Bega"
+      },
+      {
+        "title": "Blue",
+        "artist": "Eiffel 65"
+      },
+      {
+        "title": "Barbie Girl",
+        "artist": "Aqua"
+      },
+      {
+        "title": "U Can't Touch This",
+        "artist": "MC Hammer"
+      },
+      {
+        "title": "Ice Ice Baby",
+        "artist": "Vanilla Ice"
+      },
+      {
+        "title": "What Is Love",
+        "artist": "Haddaway"
+      },
+      {
+        "title": "Semi-Charmed Life",
+        "artist": "Third Eye Blind"
+      },
+      {
+        "title": "Iris",
+        "artist": "Goo Goo Dolls"
+      },
+      {
+        "title": "Black Hole Sun",
+        "artist": "Soundgarden"
+      },
+      {
+        "title": "Under the Bridge",
+        "artist": "Red Hot Chili Peppers"
+      },
+      {
+        "title": "Killing Me Softly",
+        "artist": "Fugees"
+      },
+      {
+        "title": "Genie in a Bottle",
+        "artist": "Christina Aguilera"
+      },
+      {
+        "title": "Tubthumping",
+        "artist": "Chumbawamba"
+      },
+      {
+        "title": "Bitter Sweet Symphony",
+        "artist": "The Verve"
+      },
+      {
+        "title": "No Diggity",
+        "artist": "Blackstreet"
+      },
+      {
+        "title": "Smooth",
+        "artist": "Santana"
+      },
+      {
+        "title": "Fly",
+        "artist": "Sugar Ray"
+      }
+    ]
+  }
+}

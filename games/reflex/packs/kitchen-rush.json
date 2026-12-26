@@ -1,0 +1,62 @@
+{
+  "id": "kitchen-rush",
+  "title": "Kitchen Rush",
+  "emoji": "🍳",
+  "blurb": "Yes chef. Order up. Do not burn it.",
+  "tags": [
+    "silly"
+  ],
+  "order": 80,
+  "content": {
+    "win": [
+      "Order up, and not a second wasted.",
+      "Plated before the other one found the pan.",
+      "Hot, fast and perfectly timed. Chef approves.",
+      "That is how a service should go.",
+      "Faster than a flambe at a wedding.",
+      "The ticket is cleared. Next order.",
+      "Sharp knives, sharper reflexes.",
+      "Table four is thrilled. Table four is happy."
+    ],
+    "photo": [
+      "A garnish apart. Chef needs a closer look.",
+      "Both plates hit the pass at nearly the same time.",
+      "Neck and neck, and the soufflé is rising.",
+      "The timer says one. The kitchen says both.",
+      "A pinch of salt between them.",
+      "So close the sous chef is crying.",
+      "A tiny margin, and a huge ego.",
+      "Too close for comfort and a little too hot."
+    ],
+    "foul": [
+      "You fired before the order came in. Burnt.",
+      "Early service, and the oven is cold.",
+      "Chef says: wait for the ticket.",
+      "Raw, rushed and returned to the kitchen.",
+      "The signal was not the order. Calm down.",
+      "Overcooked enthusiasm, undercooked patience.",
+      "You plated before you cooked. Chef is livid.",
+      "Too hot to handle, and not in a good way."
+    ],
+    "slow": [
+      "The order sat on the pass until it went cold.",
+      "Nobody moved. The customers are leaving.",
+      "Dead air in a busy kitchen. Unacceptable.",
+      "The ticket is wasted and so is the shift.",
+      "Both of you, off to wash the pots.",
+      "The window shut. The food did not.",
+      "The kitchen ran out of patience first.",
+      "Not a dish served, and not a word said."
+    ],
+    "crown": [
+      "Head chef of the night. Take the apron.",
+      "The brigade bows to the finest in the house.",
+      "Service is over, and one name is on the pass.",
+      "A star earned in a very busy kitchen.",
+      "Everything cleared, everybody fed, one winner.",
+      "Take a bow. The restaurant is yours.",
+      "The final order is served and it is perfect.",
+      "Michelin would be proud. Probably."
+    ]
+  }
+}

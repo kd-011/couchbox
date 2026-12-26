@@ -7,7 +7,7 @@
 import * as ui from './ui.js';
 import { RoomSocket } from './net.js';
 import { createNetBar } from './netbar.js';
-import { createSurface, makeApi } from './surface.js';
+import { createSurface, makeApi, gameOverMoment } from './surface.js';
 import { loadGame, gameIcon, gameIndex } from './games.js';
 import { stepsHTML } from './howto.js';
 import * as drinkui from './drinkui.js';
@@ -25,6 +25,7 @@ export function runTv(root, code) {
   let nightKey = '';
   let firstMsg = true;
   let stopCeremony = null;
+  let crewShown = false; // the crew moment has replaced the awards on screen
   let seenPlayers = null;
   let wasOver = null;
   let metas = new Map();
@@ -122,6 +123,7 @@ export function runTv(root, code) {
   addEventListener('resize', refit);
 
   const sock = new RoomSocket({
+    onClock: ({ offset }) => ui.setClockOffset(offset),
     onStatus(s) {
       if (s === 'open' || ended) return netbar.hide();
       netbar.show('Reconnecting...');
@@ -193,13 +195,28 @@ export function runTv(root, code) {
       nightKey = key;
       if (room.phase === 'recap') {
         // A refresh of a screen already up never replays its entrance.
-        main.innerHTML = String(ui.html`${stageBar(room, null)}<div class="tv-night">${nightui.recapHTML(d, { big: true, ceremony: fresh, still: !fresh })}</div>`);
-        if (fresh) {
-          if (stopCeremony) stopCeremony();
-          stopCeremony = nightui.playCeremony(nightui.awardsOf(d).length);
+        if (fresh) crewShown = false;
+        // After the awards the night goes into the crew record: that is the last thing on the screen.
+        const crew = nightui.crewHTML(d, { big: true, still: !fresh || crewShown, title: true });
+        if (crewShown) {
+          main.innerHTML = String(ui.html`${stageBar(room, null)}<div class="tv-night">${crew}</div>`);
+          nightui.play(main, { silent: true });
+          return;
         }
+        main.innerHTML = String(ui.html`${stageBar(room, null)}<div class="tv-night">${nightui.recapHTML(d, { big: true, ceremony: fresh, still: !fresh })}</div>`);
+        if (stopCeremony) stopCeremony();
+        const stopSound = fresh ? nightui.playCeremony(nightui.awardsOf(d).length) : () => {};
+        const later = String(crew) ? setTimeout(() => {
+          crewShown = true;
+          main.innerHTML = String(ui.html`${stageBar(room, null)}<div class="tv-night">${crew}</div>`);
+          nightui.play(main, { silent: false });
+          sfx.chime();
+          fx.wipe('#ffb347');
+        }, fresh ? nightui.ceremonyMs(nightui.awardsOf(d).length) : 4000) : null;
+        stopCeremony = () => { stopSound(); clearTimeout(later); };
       } else {
         main.innerHTML = String(ui.html`${stageBar(room, null)}<div class="tv-night">${nightui.standingsHTML(d, { big: true, still: !fresh })}</div>`);
+        nightui.play(main, { silent: !fresh || firstMsg });
         if (fresh && !firstMsg) { sfx.chime(); fx.wipe('#ffb347'); }
       }
       return;
@@ -250,8 +267,7 @@ export function runTv(root, code) {
     const api = makeApi({ surface: 'tv', me: null, players: room.players, hostId: room.hostId, isHost: false, mode: 'room', variant: room.variant });
     surface.render(game.client, 'tv', last.view, api);
     if (wasOver === false && room.over) {
-      fx.confetti({ colors: [game.meta.accent || '#9d7bff', '#ffb347', '#f7f3ff', ...room.players.map((p) => p.color)], count: 220 });
-      sfx.fanfare();
+      gameOverMoment(last.view, api, { name: game.meta.name, color: game.meta.accent, ink: ui.inkFor(game.meta.accent), colors: [game.meta.accent || '#9d7bff', '#ffb347', '#f7f3ff', ...room.players.map((p) => p.color)] });
     }
     wasOver = !!room.over;
   }

@@ -154,3 +154,97 @@ test('a heartbeat reconnect during a probe does not switch off later wake-up pro
   assert.ok(second.sent.length > sent && second.sent.at(-1).t === 'ping', 'a second wake still probes');
   sock.close();
 });
+
+test('after the server says it is restarting (1012) the phone retries every second or so, not on a growing backoff', (t) => {
+  const { ws } = make(t);
+  const first = ws();
+  first.readyState = 3;
+  first.onclose({ code: 1012 });
+  let waited = 0;
+  // Ten refused attempts in a row, as when the process is still booting: each retry still comes inside a second.
+  for (let i = 0; i < 10; i++) {
+    const before = FakeWS.all.length;
+    let ticks = 0;
+    while (FakeWS.all.length === before && ticks < 20) { t.mock.timers.tick(100); ticks++; waited += 100; }
+    assert.equal(FakeWS.all.length, before + 1, `attempt ${i + 1} was made`);
+    assert.ok(ticks <= 8, `attempt ${i + 1} came after ${ticks * 100}ms`);
+    const next = ws();
+    next.readyState = 3;
+    next.onclose({ code: 1006 });
+  }
+  assert.ok(waited < 10_000);
+});
+
+test('a plain drop still backs off', (t) => {
+  const { ws } = make(t);
+  ws().readyState = 3;
+  ws().onclose({ code: 1006 });
+  for (let i = 0; i < 6; i++) {
+    const before = FakeWS.all.length;
+    t.mock.timers.tick(60_000);
+    ws().readyState = 3;
+    ws().onclose({ code: 1006 });
+    assert.ok(FakeWS.all.length > before);
+  }
+  const before = FakeWS.all.length;
+  t.mock.timers.tick(1000);
+  assert.equal(FakeWS.all.length, before, 'the sixth miss waits well over a second');
+});
+
+/* remote play: a clock that allows for the link */
+
+test('the socket pings within a second of opening, stamping the ping and reporting its last round trip', (t) => {
+  const { ws } = make(t);
+  assert.equal(ws().sent.filter((m) => m.t === 'ping').length, 0, 'the first frames out of a socket are the join and any waiting tap');
+  t.mock.timers.tick(400);
+  const pings = ws().sent.filter((m) => m.t === 'ping');
+  assert.equal(pings.length, 1, 'a first ping goes out well before the 10s heartbeat');
+  assert.equal(typeof pings[0].c, 'number');
+  assert.equal(pings[0].rtt, undefined, 'nothing to report before the first answer');
+});
+
+test('a pong gives the clock offset corrected for the link, and the next ping reports the round trip', (t) => {
+  const clocks = [];
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'] });
+  FakeWS.all = [];
+  const sock = new RoomSocket({ onMessage: () => {}, onStatus: () => {}, onOpen: () => {}, onClock: (c) => clocks.push(c) });
+  sock.connect();
+  const w = FakeWS.all[0];
+  w.open();
+  sock.markReady();
+  t.mock.timers.tick(300);
+  const ping = w.sent.find((m) => m.t === 'ping');
+  // 400 ms each way: the server stamped its clock 400 ms after the ping left, and the phone's clock is 5 s behind.
+  t.mock.timers.tick(800);
+  w.recv({ t: 'pong', c: ping.c, now: ping.c + 5000 + 400 });
+  assert.equal(clocks.length, 1);
+  assert.equal(clocks[0].rtt, 800);
+  assert.equal(clocks[0].offset, 5000, 'offset = server time + half the round trip - local time, so 400 ms of link is not mistaken for clock skew');
+  t.mock.timers.tick(10_000);
+  const next = w.sent.filter((m) => m.t === 'ping').at(-1);
+  assert.equal(next.rtt, 800);
+});
+
+test('a pong that did not answer one of our pings is ignored, and a slow sample never beats a fast one', (t) => {
+  const clocks = [];
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'] });
+  FakeWS.all = [];
+  const sock = new RoomSocket({ onMessage: () => {}, onStatus: () => {}, onOpen: () => {}, onClock: (c) => clocks.push(c) });
+  sock.connect();
+  const w = FakeWS.all[0];
+  w.open();
+  sock.markReady();
+  w.recv({ t: 'pong', now: 1 });
+  assert.equal(clocks.length, 0, 'an old or foreign pong carries no stamp');
+  t.mock.timers.tick(300);
+  const first = w.sent.find((m) => m.t === 'ping');
+  t.mock.timers.tick(100);
+  w.recv({ t: 'pong', c: first.c, now: first.c + 50 });
+  const good = clocks.at(-1);
+  t.mock.timers.tick(10_000);
+  const second = w.sent.filter((m) => m.t === 'ping').at(-1);
+  t.mock.timers.tick(2000);
+  w.recv({ t: 'pong', c: second.c, now: second.c + 1900 });
+  assert.equal(clocks.at(-1).offset, good.offset, 'a 2 s round trip says little about the offset, so the 100 ms one still stands');
+  assert.equal(clocks.at(-1).rtt, 2000, 'but the latest round trip is what the server hears');
+});

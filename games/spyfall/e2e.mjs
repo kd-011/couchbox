@@ -80,6 +80,8 @@ export async function room({ players, host, tv, variant, h }) {
   h.log(`  location "${location}" reached the crew only; TV clean`);
   await h.shot(players[0], 'card');
   for (const p of players) await p.locator('[data-act="seen"]').click();
+  await tv.locator('.mt-countin').waitFor({ timeout: 5000 });
+  await h.shot(tv, 'tv-go');
   await host.locator('.cd-ring').waitFor();
   await tv.locator('.cd-ring').waitFor();
   await h.shot(tv, 'tv-discuss');

@@ -1,0 +1,201 @@
+{
+  "id": "office-hours",
+  "title": "Office Hours",
+  "emoji": "💼",
+  "blurb": "Meetings, mugs and the reply-all disaster.",
+  "tags": [
+    "work",
+    "office"
+  ],
+  "order": 90,
+  "content": {
+    "prompts": [
+      {
+        "id": "of01",
+        "text": "A phrase on a CV that really means 'I was fired'"
+      },
+      {
+        "id": "of02",
+        "text": "The worst thing to reply-all to the whole company"
+      },
+      {
+        "id": "of03",
+        "text": "What the office fridge is hiding"
+      },
+      {
+        "id": "of04",
+        "text": "A terrible team-building activity"
+      },
+      {
+        "id": "of05",
+        "text": "The real meaning of 'let's take this offline'"
+      },
+      {
+        "id": "of06",
+        "text": "The worst thing to say in a job interview when asked about weaknesses"
+      },
+      {
+        "id": "of07",
+        "text": "What the printer is thinking when it jams"
+      },
+      {
+        "id": "of08",
+        "text": "A bad name for a company mascot"
+      },
+      {
+        "id": "of09",
+        "text": "The worst excuse for being late to a Monday meeting"
+      },
+      {
+        "id": "of10",
+        "text": "Something you should never say to your boss at the Christmas party"
+      },
+      {
+        "id": "of11",
+        "text": "A new job title that sounds important but means nothing"
+      },
+      {
+        "id": "of12",
+        "text": "The worst thing to leave in the shared kitchen sink"
+      },
+      {
+        "id": "of13",
+        "text": "What the quiet guy in accounts does on his lunch break"
+      },
+      {
+        "id": "of14",
+        "text": "A terrible motivational poster slogan"
+      },
+      {
+        "id": "of15",
+        "text": "The worst person to get stuck in a lift with at work"
+      },
+      {
+        "id": "of16",
+        "text": "What your out-of-office reply should honestly say"
+      },
+      {
+        "id": "of17",
+        "text": "The most passive-aggressive note to leave on a stolen lunch"
+      },
+      {
+        "id": "of18",
+        "text": "A bad reason to schedule a meeting"
+      },
+      {
+        "id": "of19",
+        "text": "What your screensaver says about you"
+      },
+      {
+        "id": "of20",
+        "text": "The worst thing to hear when you open the work email at 5pm on Friday"
+      },
+      {
+        "id": "of21",
+        "text": "A rejected company value"
+      },
+      {
+        "id": "of22",
+        "text": "Something nobody wants to hear in a performance review"
+      },
+      {
+        "id": "of23",
+        "text": "The worst desk decoration"
+      },
+      {
+        "id": "of24",
+        "text": "An honest name for the Wi-Fi network at the office"
+      },
+      {
+        "id": "of25",
+        "text": "The least helpful thing to say during a crisis meeting"
+      },
+      {
+        "id": "of26",
+        "text": "A sign you are being quietly managed out"
+      },
+      {
+        "id": "of27",
+        "text": "What the boss does in the toilet for twenty minutes"
+      },
+      {
+        "id": "of28",
+        "text": "The worst way to announce you are quitting"
+      },
+      {
+        "id": "of29",
+        "text": "An unfair nickname for the office microwave"
+      },
+      {
+        "id": "of30",
+        "text": "Something your coworker says that makes everyone's eye twitch"
+      },
+      {
+        "id": "of31",
+        "text": "The worst topic for small talk by the water cooler"
+      },
+      {
+        "id": "of32",
+        "text": "A terrible theme for the staff party"
+      },
+      {
+        "id": "of33",
+        "text": "What the CEO says at the all-hands when the numbers are bad"
+      },
+      {
+        "id": "of34",
+        "text": "The worst thing to accidentally say on mute"
+      },
+      {
+        "id": "of35",
+        "text": "A very honest LinkedIn headline"
+      },
+      {
+        "id": "of36",
+        "text": "The worst response to 'any questions?'"
+      },
+      {
+        "id": "of37",
+        "text": "A bad name for a productivity app"
+      },
+      {
+        "id": "of38",
+        "text": "What happens in the meeting that could have been an email"
+      },
+      {
+        "id": "of39",
+        "text": "The worst type of colleague to sit next to"
+      },
+      {
+        "id": "of40",
+        "text": "What really happens at the office Christmas party after the boss goes home",
+        "spicy": true
+      },
+      {
+        "id": "of41",
+        "text": "The worst person at work to be caught flirting with",
+        "spicy": true
+      },
+      {
+        "id": "of42",
+        "text": "Something you do on a work trip that stays on the work trip",
+        "spicy": true
+      },
+      {
+        "id": "of43",
+        "text": "An HR complaint nobody wants to read out loud",
+        "spicy": true
+      },
+      {
+        "id": "of44",
+        "text": "The worst thing to be caught doing in the stationery cupboard",
+        "spicy": true
+      },
+      {
+        "id": "of45",
+        "text": "A bad thing to send to the work group chat by mistake",
+        "spicy": true
+      }
+    ]
+  }
+}

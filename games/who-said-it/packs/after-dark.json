@@ -1,0 +1,187 @@
+{
+  "id": "after-dark",
+  "title": "After Dark",
+  "emoji": "🌙",
+  "blurb": "Big nights out, bad ideas and the confessions that come out after midnight.",
+  "tags": [
+    "party",
+    "spicy"
+  ],
+  "order": 100,
+  "content": {
+    "prompts": [
+      {
+        "text": "The best night out I have ever had was when...",
+        "spicy": false
+      },
+      {
+        "text": "The worst place I have ever fallen asleep on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "The song that gets me on the dance floor every time is...",
+        "spicy": false
+      },
+      {
+        "text": "The drink I order first on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I have lost on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "The best late-night food I have ever eaten was...",
+        "spicy": false
+      },
+      {
+        "text": "My go-to karaoke song is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always say after my third drink is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do when I am tired at a party is...",
+        "spicy": false
+      },
+      {
+        "text": "The strangest person I have met on a night out was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst taxi, bus or ride home I have had was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always forget to bring on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "My most ridiculous party trick is...",
+        "spicy": false
+      },
+      {
+        "text": "The place I would go if I had one more hour of the night is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I always promise myself I will not do on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "My hangover cure is...",
+        "spicy": false
+      },
+      {
+        "text": "The strangest souvenir I have brought home from a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have said to a bouncer is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I do when I get home after a big night is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do when my favourite song comes on is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do when I cannot find my friends at a party is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I order when I am done with drinking is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst dance move I own is...",
+        "spicy": false
+      },
+      {
+        "text": "The pub, club or bar I would never go to again is...",
+        "spicy": false
+      },
+      {
+        "text": "The last time I stayed out until sunrise I was at...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do to avoid the morning after is...",
+        "spicy": false
+      },
+      {
+        "text": "The nickname I have on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "The group photo from a night out I would delete is of...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I do when the party is dying is...",
+        "spicy": false
+      },
+      {
+        "text": "The best costume I have ever worn was...",
+        "spicy": false
+      },
+      {
+        "text": "The best story I tell at parties is about...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I notice at a party is...",
+        "spicy": false
+      },
+      {
+        "text": "The worst opening line I have heard on a night out was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I never leave the house without on a night out is...",
+        "spicy": false
+      },
+      {
+        "text": "The best prank I have been part of is...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I have done at a party that I thought was funny at the time is...",
+        "spicy": false
+      },
+      {
+        "text": "The most scandalous thing I have done at a party is...",
+        "spicy": true
+      },
+      {
+        "text": "The most awkward thing I have woken up to is...",
+        "spicy": true
+      },
+      {
+        "text": "The worst thing I have said to someone I fancied is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I would only admit after midnight is...",
+        "spicy": true
+      },
+      {
+        "text": "The most embarrassing way I have been caught kissing someone is...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I have done after a night out that I hid from everyone is...",
+        "spicy": true
+      },
+      {
+        "text": "The wildest place I have ever kissed someone is...",
+        "spicy": true
+      }
+    ]
+  }
+}

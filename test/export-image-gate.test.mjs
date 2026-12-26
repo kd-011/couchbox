@@ -326,9 +326,16 @@ test('weaken the denylist guard: the export runs without one, so the guard tests
 
 // the committed allowlist itself
 
+// Hand-made images the operator approved for the public repo on 2026-12-27. A new game's icon is not
+// covered: it needs its own approval, then a line here and in the allowlist.
+const APPROVED_ICONS = [
+  'categories', 'charades', 'dealer', 'forbidden', 'high-low', 'hot-potato', 'hum-it', 'kings-cup',
+  'mashup', 'missions', 'one-night', 'pecking-order', 'punchline', 'reflex', 'who-said-it',
+].map((id) => `games/${id}/icon.svg`);
+
 const realAllowlist = () => readFileSync(join(ROOT, ALLOWLIST), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 
-test('the committed allowlist names real files, exact paths, and only what the fixture scripts generate', () => {
+test('the committed allowlist names real files, exact paths, and only what the fixture scripts generate or the operator approved', () => {
   const list = realAllowlist();
   assert.ok(list.length > 0);
   assert.equal(new Set(list).size, list.length, 'no duplicates');
@@ -336,8 +343,10 @@ test('the committed allowlist names real files, exact paths, and only what the f
     assert.ok(existsSync(join(ROOT, p)), `${p} exists`);
     assert.doesNotMatch(p, /[*?[\]]|\/$|^\.\//, `${p} is an exact path`);
     assert.doesNotMatch(p, /^docs\/ui-pass/, `${p} is a before/after shot, not generated output: a change there has to be looked at`);
+    if (APPROVED_ICONS.includes(p)) continue;
     assert.match(p, /^(docs\/screenshots\/[^/]+\.(png|gif)|public\/og-image\.png|\.github\/social-preview\.png)$/, `${p} is something the fixture scripts generate`);
   }
+  for (const p of APPROVED_ICONS) assert.ok(list.includes(p), `${p} is approved and listed`);
 });
 
 test('the allowlist covers everything scripts/screenshots.mjs and scripts/og-image.mjs write, so a regenerated set publishes without an approval', () => {

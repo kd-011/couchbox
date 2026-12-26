@@ -73,6 +73,7 @@ html:has(.ww-day), html:has(.ww-day) body { background: #1a1116; transition: bac
 
 .ww-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; width: 100%; text-align: center; }
 .ww-stage > .q { margin: 0; }
+.ww-day .mt-reveal-body { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .ww-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-size: 14px; font-weight: 650; margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--surface); }
 
 /* the role card */
@@ -113,11 +114,6 @@ html:has(.ww-day), html:has(.ww-day) body { background: #1a1116; transition: bac
 .ww-winner-teaser { font: 800 24px/1.1 var(--display); font-stretch: 86%; color: var(--amber); animation: pop-in 0.5s var(--spring) both; }
 
 /* game over */
-.ww-headline { font: 800 clamp(46px, 14vw, 66px)/0.92 var(--display); font-stretch: 76%; letter-spacing: -0.035em; animation: ww-slam 0.6s var(--spring) both; }
-.ww-headline.win { color: var(--good); }
-.ww-headline.lose { color: #ff6a6a; }
-@keyframes ww-slam { from { opacity: 0; transform: scale(1.4); } }
-.ww-sub { color: var(--dim); font-size: 16px; max-width: 34ch; margin: -6px 0 0; }
 
 .ww-finalroles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: min(100%, 420px); }
 .ww-finalroles li { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--surface); animation: rise 0.45s var(--ease) both; }
@@ -140,7 +136,6 @@ html:has(.ww-day), html:has(.ww-day) body { background: #1a1116; transition: bac
 .tv-surface .ww-reveal { width: min(28vw, 340px); }
 .tv-surface .ww-reveal strong { font-size: 2.8vw; }
 .tv-surface .ww-count { font-size: 3.4vw; }
-.tv-surface .ww-headline { font-size: 7vw; }
 .tv-surface .ww-finalroles { max-width: 46vw; }
 .tv-surface .ww-finalroles li span:not(.av) { font-size: 1.5vw; }
 .tv-surface .ww-finalroles li b { font-size: 1.1vw; }

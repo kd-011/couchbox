@@ -1,10 +1,11 @@
-// Salad Bowl e2e driver, run by e2e/play.mjs. Shrinks the pot (3 phrases
-// each) and the turn timer (30s, the minimum) so a run stays fast, then
-// spams "Got it" to clear the bowl each turn. Deadly gets one genuine
-// buzzer timeout on the very first turn, to see the real Deadly moment.
+// Salad Bowl e2e driver, run by e2e/play.mjs. Shrinks the starter bowl (5
+// cards) and the turn timer (30s, the minimum) so a run stays fast, has two
+// players add 2 phrases each and the third skip writing, then spams "Got it"
+// to clear the bowl each turn. Deadly gets one genuine buzzer timeout on the
+// very first turn, to see the real Deadly moment.
 
 export async function setup({ page, h }) {
-  await h.tap(page, 'button[data-key="wordsPerPlayer"][data-step="-1"]');
+  for (let i = 0; i < 2; i++) await h.tap(page, 'button[data-key="starters"][data-step="-1"]');
   for (let i = 0; i < 3; i++) await h.tap(page, 'button[data-key="turnSeconds"][data-step="-1"]');
 }
 
@@ -23,7 +24,13 @@ export async function pass({ page, variant, h }) {
   const deadly = variant === 'deadly';
   for (let i = 0; i < 3; i++) {
     await page.locator('#gate-go').click();
-    for (let n = 0; n < 3; n++) await writePhrase(page, `Phrase ${i}-${n} ${rand()}`);
+    if (i === 2) {
+      // The third player skips: the stocked bowl is enough to play.
+      await page.locator('[data-act="doneWriting"]').click();
+      break;
+    }
+    if (i === 0 && !(await page.locator('.sb-stocked').count())) throw new Error('the writing screen does not say the bowl is already stocked');
+    for (let n = 0; n < 2; n++) await writePhrase(page, `Phrase ${i}-${n} ${rand()}`);
   }
   await page.locator('[data-act="start"]').waitFor();
   await h.shot(page, 'ready-shared');
@@ -31,6 +38,8 @@ export async function pass({ page, variant, h }) {
   for (let step = 0; step < 12; step++) {
     if (await page.locator('.sb-final').count()) break;
     await page.locator('[data-act="start"]').click();
+    await page.locator('.mt-countin').waitFor();
+    if (step === 0) await h.shot(page, 'countin-shared');
     await page.locator('.sb-card').waitFor();
     if (step === 0) await h.shot(page, 'turn-shared');
     if (deadly && step === 0) {
@@ -45,6 +54,7 @@ export async function pass({ page, variant, h }) {
     }
     await page.locator('.sb-recap').waitFor({ timeout: 10_000 });
     if (step === 0) {
+      await page.waitForTimeout(1600);
       await h.shot(page, 'recap');
       // A recap only shows scores once somebody has one (the Deadly run times
       // out its first turn on purpose, so nobody has yet).
@@ -60,9 +70,14 @@ export async function pass({ page, variant, h }) {
 
 export async function room({ players, host, tv, variant, h }) {
   const deadly = variant === 'deadly';
-  for (const p of players) {
-    for (let n = 0; n < 3; n++) await writePhrase(p, `Phrase ${n} ${rand()}`);
+  await players[0].locator('[name="text"]').waitFor();
+  await players[0].waitForTimeout(900); // the first-time how-to sheet clears itself
+  await h.shot(players[0], 'add-to-bowl');
+  await h.shot(tv, 'tv-add-to-bowl');
+  for (const p of players.slice(0, 2)) {
+    for (let n = 0; n < 2; n++) await writePhrase(p, `Phrase ${n} ${rand()}`);
   }
+  await players[2].locator('[data-act="doneWriting"]').click();
   for (const p of players) await p.locator('.sb-stage, .sb-final').first().waitFor();
   await tv.locator('.tv-stage').first().waitFor();
   await h.shot(host, 'ready');
@@ -77,6 +92,14 @@ export async function room({ players, host, tv, variant, h }) {
     }
     if (!active) throw new Error('no active player with a start button');
     await active.locator('.sb-stage [data-act="start"]').click();
+    await tv.locator('.mt-countin').waitFor();
+    if (step === 0) {
+      await h.shot(active, 'countin');
+      await h.shot(tv, 'tv-countin');
+    }
+    for (const o of players.filter((q) => q !== active)) {
+      if (await o.locator('.sb-card').count()) throw new Error('a card showed during the count-in');
+    }
     await active.locator('.sb-card').waitFor();
     if (step === 0) {
       await h.shot(active, 'turn');
@@ -100,6 +123,7 @@ export async function room({ players, host, tv, variant, h }) {
     }
     for (const p of [...players, tv]) await p.locator('.sb-recap').first().waitFor({ timeout: 10_000 });
     if (step === 0) {
+      await host.waitForTimeout(1600); // the cleared-bowl cover lifts
       await h.shot(host, 'recap');
       await h.shot(tv, 'tv-recap');
       // The TV hides a table of all zeros, so only expect one once a phrase
@@ -110,7 +134,8 @@ export async function room({ players, host, tv, variant, h }) {
     await h.hostClick(host, label);
   }
   for (const p of [...players, tv]) await p.locator('.sb-final').waitFor({ timeout: 10_000 });
-  await h.shot(tv, 'final');
+  await h.shot(tv, 'tv-final');
+  await h.shot(players[0], 'final');
   if (!(await players[0].locator('.sb-final .scores').count())) throw new Error('no final scores');
   h.log('  only the active player ever saw the card');
 }

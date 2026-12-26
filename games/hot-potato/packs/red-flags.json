@@ -1,0 +1,44 @@
+{
+  "id": "red-flags",
+  "title": "Red Flags",
+  "emoji": "🚩",
+  "blurb": "The things you notice in a partner, a flatmate or a mate.",
+  "tags": [
+    "nasty"
+  ],
+  "order": 100,
+  "content": {
+    "categories": [
+      "Dating red flags",
+      "Things a flatmate does that makes you move out",
+      "Reasons to ghost someone",
+      "Things you find in a stranger's bathroom",
+      "Things you should not say on a first date",
+      "Annoying things on a social profile",
+      "Signs you are in a bad group chat",
+      "Things you should not do at someone else's house",
+      "Things people do that drive you mad",
+      "Things that make you leave a restaurant",
+      "Things you do not tell a partner",
+      "Things in a dating profile that are a lie",
+      "Bad habits you pretend not to have",
+      "Things you should never share",
+      "Reasons to unfollow someone",
+      "Things you do when you are jealous",
+      "Annoying things on a long flight",
+      "Things that ruin a holiday with friends",
+      "Things a bad mate does",
+      "Things you say to get out of a plan",
+      "Things that make you cancel a date",
+      "Rude things to do at a dinner party",
+      "Things that make you a bad passenger",
+      "Bad things to say at a wedding",
+      "Things a bad neighbour does",
+      "Reasons for a breakup",
+      "Things you hide when a date comes over",
+      "Things on your phone you do not want seen",
+      "Terrible gifts to give",
+      "Lies you tell to look cooler"
+    ]
+  }
+}

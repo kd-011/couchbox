@@ -1,22 +1,31 @@
 // Paranoia views. Pure functions of (view, ui) returning markup; buttons
 // with data-act dispatch actions (see docs/GAME-MODULES.md).
 
+// Two, one, then the cover lifts and the coin turns. The coin, the name and the scores all sit under it.
+function drama(ui, key, body) {
+  return ui.html`<div class="pn-drama">${ui.reveal(body, { key, hold: 2000, label: ' ' })}<div class="pn-drama-count" aria-hidden="true">${ui.countIn({ from: 2, go: ' ', key })}</div></div>`;
+}
+
 function outcome(view, ui) {
   const { html } = ui;
   const r = view.result;
-  return html`<div class="pn-result">
+  // The TV skips the winner block: the platform's game-over takeover names them there, and the coin, the question
+  // and the board already fill the screen.
+  const body = html`<div class="pn-result">
     <div class="pn-coin ${r.revealed ? 'is-heads' : 'is-tails'}" aria-hidden="true">
       <span class="pn-coin-face pn-heads">${ui.icon('eye', 44)}</span>
       <span class="pn-coin-face pn-tails">${ui.icon('eyeOff', 44)}</span>
     </div>
     <h2 class="pn-headline ${r.revealed ? 'is-revealed' : 'is-kept'}">${r.revealed ? 'Revealed' : 'Stays a secret'}</h2>
-    <div class="pn-named">${ui.avatar(r.namedId, 52)}<p><span>${ui.name(r.targetId)} named</span><strong>${ui.name(r.namedId)}</strong></p></div>
+    <div class="pn-named">${ui.avatar(r.namedId, 52)}<p><span>${ui.name(r.targetId)} named</span><strong>${ui.name(r.namedId)}</strong></p><b class="pn-times">Named ${ui.plural(r.namedCount, 'time')}</b></div>
     ${r.revealed
       ? html`<div class="pn-reveal"><span>The question was</span><strong>${r.question}</strong></div>`
       : html`<p class="pn-mystery">Tails. Nobody finds out what ${ui.name(view.askerId)} asked.${view.isAsker ? html` <span class="pn-wink">Except you.</span>` : ''}</p>`}
     ${ui.drinks(r.drinks)}
-    ${view.scores ? html`<h3 class="sec" ${view.over ? html`data-fx="confetti" data-fx-key="pn-over-${view.round}-${view.scores.map((x) => `${x.id}.${x.score}`).join('-')}"` : ''}>${view.over ? `Final scores after ${view.round} rounds` : `Scores after round ${view.round} of ${view.rounds}`}</h3>${ui.scores(view.scores)}` : ''}
+    ${view.scores ? html`<h3 class="sec">${view.over ? `Final scores after ${view.round} rounds` : `Named after round ${view.round} of ${view.rounds}`}</h3>${ui.scores(view.scores, { prev: view.prevScores })}` : ''}
+    ${view.over && view.winners.length && ui.surface !== 'tv' ? ui.winner(view.winners, { title: 'Most wanted', sub: `Named ${ui.plural(view.scores[0].score, 'time')}`, key: `pn-${view.gameKey}` }) : ''}
   </div>`;
+  return drama(ui, `pn-${view.gameKey}-${view.round}`, body);
 }
 
 // The Asker still has the question in their own view after hiding it, so

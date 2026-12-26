@@ -12,7 +12,7 @@ import * as sfx from './sfx.js';
 import * as fx from './fx.js';
 import * as install from './install.js';
 import { maybeHowto } from './howto.js';
-import { createSurface, makeApi } from './surface.js';
+import { createSurface, makeApi, gameOverMoment } from './surface.js';
 import { loadGame, gameIndex, gameIcon } from './games.js';
 import * as drinkui from './drinkui.js';
 import * as nightui from './nightui.js';
@@ -68,7 +68,7 @@ export async function runPassGame(root, { onExit, menu, rules }) {
     root.querySelector('#retry').addEventListener('click', () => runPassGame(root, { onExit, menu, rules }));
     return () => {};
   }
-  ui.syncClock(Date.now());
+  ui.setClockOffset(0);
   document.body.dataset.awake = '1';
   ui.keepAwake(true);
 
@@ -106,7 +106,8 @@ export async function runPassGame(root, { onExit, menu, rules }) {
   function header() {
     const inGame = saved.stage === 'game';
     ui.applyTheme(screenEl, inGame ? g.meta : null);
-    titleEl.innerHTML = `${inGame ? gameIcon(g.meta, 26) : ''}<span>${ui.esc(inGame ? g.meta.name : 'Party Night')}</span>${drinkui.chip(drinkView(), null) || ui.tierPill(saved.variant)}`;
+    const meta = String(drinkui.chip(drinkView(), null) || ui.tierPill(saved.variant));
+    titleEl.innerHTML = `<span class="game-row-ico pb-ico">${inGame ? gameIcon(g.meta, 26) : ui.icon('trophy', 22)}</span><span class="pb-text"><span class="pb-name">${ui.esc(inGame ? g.meta.name : 'Party Night')}</span>${meta ? `<span class="pb-meta">${meta}</span>` : ''}</span>`;
   }
   titleEl.addEventListener('click', (e) => { if (e.target.closest('#drink-chip')) openDrinks(); });
 
@@ -171,9 +172,9 @@ export async function runPassGame(root, { onExit, menu, rules }) {
     surface.reset();
     hostEl.innerHTML = '';
     hostEl.classList.add('empty');
-    main.innerHTML = String(ui.html`<div class="gate" style="--c:${p.color}">
+    main.innerHTML = String(ui.html`<div class="gate" style="--c:${p.color};--ink:${ui.inkFor(p.color)}">
       <div class="gate-glow" aria-hidden="true"></div>
-      ${ui.avatar(p, 136, 'gate-av')}
+      ${ui.avatar(p, 168, 'gate-av')}
       <h2 class="gate-title">Pass to ${p.name}</h2>
       <button class="btn btn-primary btn-xl" id="gate-go">${ui.icon('eye', 20)} I'm ${p.name}, show me</button>
     </div>`);
@@ -204,7 +205,7 @@ export async function runPassGame(root, { onExit, menu, rules }) {
     }
     gate = null;
     const base = { players: saved.players, hostId: null, mode: 'pass', variant: saved.state.variant };
-    celebrate();
+    const fresh = celebrate();
     if (turn) {
       privateFor = turn;
       delete document.body.dataset.stage;
@@ -213,6 +214,7 @@ export async function runPassGame(root, { onExit, menu, rules }) {
       const api = makeApi({ ...base, surface: 'player', me, isHost: false });
       surface.render(g.client, 'player', view, api);
       showNow(view, api);
+      if (fresh) fx.celebrate({ colors: partyColors() });
       hostEl.innerHTML = `<button class="btn btn-secondary" id="pp-hide">${ui.icon('eyeOff', 18)} Hide</button>`;
       hostEl.classList.remove('empty');
       hostEl.querySelector('#pp-hide').addEventListener('click', () => {
@@ -229,6 +231,7 @@ export async function runPassGame(root, { onExit, menu, rules }) {
     const api = makeApi({ ...base, surface: 'shared', me: null, isHost: true });
     surface.render(g.client, 'tv', view, api);
     showNow(view, api);
+    if (fresh) gameOverMoment(view, api, { name: g.meta.name, color: g.meta.accent, ink: ui.inkFor(g.meta.accent), colors: partyColors() });
     renderHostBar(rt.hostActionsOf(g.engine, saved.state, ctx()));
   }
 
@@ -240,15 +243,15 @@ export async function runPassGame(root, { onExit, menu, rules }) {
     firstPaint = false;
   }
 
-  // The game just ended: confetti, a fanfare, and (once) the install offer.
+  const partyColors = () => [g.meta.accent || '#9d7bff', '#ffb347', '#f7f3ff', ...saved.players.map((p) => p.color)];
+
+  // True once, on the render where the game ends (the caller fires the moment); also the install offer.
   function celebrate() {
     const over = !!saved.state.$over;
-    if (over && !wasOver) {
-      fx.confetti({ colors: [g.meta.accent || '#9d7bff', '#ffb347', '#f7f3ff', ...saved.players.map((p) => p.color)] });
-      sfx.fanfare();
-      install.afterGame();
-    }
+    const fresh = over && !wasOver;
     wasOver = over;
+    if (fresh) install.afterGame();
+    return fresh;
   }
 
   /* Party Night */
@@ -351,6 +354,7 @@ export async function runPassGame(root, { onExit, menu, rules }) {
         ? ui.html`${nightui.recapHTML(d, { ceremony: fresh, still: !fresh })}<div class="nt-actions"><button class="btn btn-amber btn-xl" id="nt-share">${ui.icon('share', 20)} Share the recap image</button></div>`
         : nightui.standingsHTML(d, { still: !fresh }));
       main.querySelector('#nt-share')?.addEventListener('click', (e) => nightui.shareRecap(d, e.currentTarget));
+      if (saved.stage !== 'recap') nightui.play(main, { silent: !fresh });
       if (fresh && saved.stage === 'recap') nightui.playCeremony(nightui.awardsOf(d).length);
     }
     if (saved.stage === 'recap') {

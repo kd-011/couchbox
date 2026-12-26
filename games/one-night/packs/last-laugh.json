@@ -1,0 +1,58 @@
+{
+  "id": "last-laugh",
+  "title": "Last Laugh",
+  "emoji": "😈",
+  "blurb": "Revenge and mockery: an Avenger, a Jester and pranksters who swap them around.",
+  "tags": [
+    "wildcards"
+  ],
+  "order": 11,
+  "content": {
+    "rolePool": [
+      {
+        "role": "wolf",
+        "n": 2
+      },
+      {
+        "role": "avenger",
+        "n": 1
+      },
+      {
+        "role": "jester",
+        "n": 1
+      },
+      {
+        "role": "prankster",
+        "n": 1
+      },
+      {
+        "role": "oracle",
+        "n": 1
+      },
+      {
+        "role": "sidekick",
+        "n": 1
+      },
+      {
+        "role": "villager",
+        "n": 3
+      },
+      {
+        "role": "sleepwalker",
+        "n": 1
+      },
+      {
+        "role": "twin",
+        "n": 2
+      },
+      {
+        "role": "pickpocket",
+        "n": 1
+      },
+      {
+        "role": "night-owl",
+        "n": 1
+      }
+    ]
+  }
+}

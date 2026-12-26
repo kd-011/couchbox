@@ -1,0 +1,62 @@
+{
+  "id": "mission-control",
+  "title": "Mission Control",
+  "emoji": "🚀",
+  "blurb": "Countdowns, checks and calm nerves.",
+  "tags": [
+    "brain"
+  ],
+  "order": 90,
+  "content": {
+    "win": [
+      "Confirmed. We have a clear winner.",
+      "Go for celebration. Repeat, go for celebration.",
+      "Signal acquired, response nominal, mission success.",
+      "That was a flawless reaction, Houston.",
+      "Telemetry confirms the faster thumb.",
+      "Perfect burn. Perfect timing. Perfect result.",
+      "All systems green and one thumb ahead.",
+      "The crew performed beyond expectations."
+    ],
+    "photo": [
+      "Margin is razor thin. Repeat, razor thin.",
+      "Sensors disagree. The clock does not.",
+      "Both craft arrived at nearly the same moment.",
+      "A near collision, and one clear winner.",
+      "Instruments barely register the gap.",
+      "Too close to call on the main screen.",
+      "Fractions of a second. Flight director is sweating.",
+      "Both capsules landed together. One landed first."
+    ],
+    "foul": [
+      "Abort. Premature ignition detected.",
+      "Engines fired before the signal. Scrub the launch.",
+      "Early input flagged. The crew is grounded.",
+      "Negative on that tap. Wait for the go.",
+      "Launch sequence broken by an eager thumb.",
+      "Too early, pilot. Return to base.",
+      "Anomaly: someone did not read the checklist.",
+      "Premature action. Mission control is not amused."
+    ],
+    "slow": [
+      "No response from either craft. Hailing again.",
+      "Radio silence. We have lost contact.",
+      "The window closed and nobody went through.",
+      "Launch window missed. Please recalculate.",
+      "Both crews asleep on the job.",
+      "Awaiting input. Still awaiting. Still awaiting.",
+      "The signal went out and no one picked up.",
+      "Mission scrubbed due to total inactivity."
+    ],
+    "crown": [
+      "Mission complete. We have a commander.",
+      "All stages separated, one craft remains.",
+      "The final burn is done. Welcome, champion.",
+      "Houston, we have a champion.",
+      "The flag goes in the ground. It is theirs.",
+      "Orbit achieved. Take a bow, commander.",
+      "The program ends, and one name goes in the books.",
+      "Splashdown. The crowd cheers."
+    ]
+  }
+}

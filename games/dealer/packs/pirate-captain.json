@@ -1,0 +1,62 @@
+{
+  "id": "pirate-captain",
+  "title": "Pirate Captain",
+  "emoji": "🏴‍☠️",
+  "blurb": "Salty talk for a ship full of bad guessers.",
+  "tags": [
+    "silly"
+  ],
+  "order": 20,
+  "content": {
+    "first": [
+      "Blow me down, first call! The dealer walks the plank!",
+      "Straight as a cannonball. The dealer pays in grog!",
+      "Arr, that be a lucky guess or a clever one!",
+      "First shot hit the mast. Drink up, dealer!",
+      "The parrot saw it coming. The dealer did not.",
+      "That landed like a bag of doubloons!",
+      "Shiver me timbers, nailed it first time!",
+      "The dealer's treasure just got lighter, matey!"
+    ],
+    "second": [
+      "Took two shots, but the ship be sinking anyway.",
+      "A hint from the crow's nest and a hit at last!",
+      "Not pretty, but a hit is a hit, matey.",
+      "The dealer's streak be fish food now.",
+      "Second cannonball found its mark. Well fired!",
+      "Aye, the map pointed true that time.",
+      "The wind turned and so did the luck.",
+      "A fair wind on the second tack!"
+    ],
+    "close": [
+      "Just wide of the hull, matey. Dealer takes it.",
+      "A near miss, and the dealer cackles.",
+      "Arr, one wave off course. Points to the dealer.",
+      "That cannonball splashed right beside the ship.",
+      "So close the parrot flinched.",
+      "Nearly, matey. Nearly be for landlubbers.",
+      "The card was within a sword's reach.",
+      "A small gap, a small sip, a big laugh."
+    ],
+    "wide": [
+      "That shot landed in a different ocean, matey.",
+      "Lost at sea, the guess was. Drink the gap!",
+      "Even the parrot is embarrassed.",
+      "Aimed at the moon and hit a seagull.",
+      "That be a long swim back, guesser.",
+      "Read the board, ye scurvy dog!",
+      "A wild guess and a wilder miss. Pay up.",
+      "The kraken could have guessed better."
+    ],
+    "pass": [
+      "Three scurvy dogs beaten! The dealer's turn ends!",
+      "A perfect run. Hand the deck to the next captain!",
+      "Three down and the ship is the dealer's. Now swap!",
+      "Ye ran the deck, dealer. Now let another try.",
+      "Three beaten, matey. Pass the cards along.",
+      "A hat trick on the high seas. New dealer!",
+      "The dealer's flag flew for three. Time to lower it.",
+      "Three in a row. The helm changes hands."
+    ]
+  }
+}

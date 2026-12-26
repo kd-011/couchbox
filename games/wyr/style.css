@@ -155,7 +155,6 @@
 .wyr-wiped { background: color-mix(in oklab, var(--deadly) 22%, var(--surface)); }
 
 /* game over */
-.wyr-winners { display: flex; gap: 8px; animation: pop-in 0.5s var(--spring) both; }
 .wyr-final-head {
   font: 800 clamp(38px, 12vw, 58px)/0.95 var(--display);
   font-stretch: 78%;
@@ -178,4 +177,11 @@
 .tv-surface .wyr-chip { font-size: 1.1vw; }
 .tv-surface .wyr-verdict { font-size: 5.4vw; }
 .tv-surface .wyr-final-head { font-size: 6vw; }
-.tv-surface .wyr-winners .av { --s: 7vw !important; }
+
+/* the beat before the split: 2, 1 over the cover, then it lifts */
+.wyr-drama { position: relative; width: 100%; }
+.wyr-drama-count { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.wyr-drama-count .mt-countin b { color: var(--accent-ink); }
+.wyr-drama-count .mt-countin b.go { color: transparent; }
+.wyr-body { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.wyr-body .mt-delta { animation-delay: var(--hold, 0ms); }

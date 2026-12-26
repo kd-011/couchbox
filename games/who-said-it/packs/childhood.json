@@ -1,0 +1,183 @@
+{
+  "id": "childhood",
+  "title": "Childhood",
+  "emoji": "🧸",
+  "blurb": "School days, family quirks and the stuff you did as a kid.",
+  "tags": [
+    "kids",
+    "nostalgia"
+  ],
+  "order": 70,
+  "content": {
+    "prompts": [
+      {
+        "text": "My favourite toy as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I was most scared of when I was little was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I ever got in trouble for as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "My favourite cartoon growing up was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I wanted to be when I grew up was...",
+        "spicy": false
+      },
+      {
+        "text": "The snack I begged my parents for was...",
+        "spicy": false
+      },
+      {
+        "text": "The family tradition I loved most was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst school lunch I remember is...",
+        "spicy": false
+      },
+      {
+        "text": "My first pet's name was...",
+        "spicy": false
+      },
+      {
+        "text": "The imaginary friend, game or world I made up was called...",
+        "spicy": false
+      },
+      {
+        "text": "The craziest thing I believed as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I did on school camp that I still remember is...",
+        "spicy": false
+      },
+      {
+        "text": "The lie I told on my first day of school was...",
+        "spicy": false
+      },
+      {
+        "text": "My childhood nickname was...",
+        "spicy": false
+      },
+      {
+        "text": "The toy I never got and still think about is...",
+        "spicy": false
+      },
+      {
+        "text": "The song I sang the most as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The subject I was worst at in school was...",
+        "spicy": false
+      },
+      {
+        "text": "The sport or club I quit as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I pretended to be sick to get out of was...",
+        "spicy": false
+      },
+      {
+        "text": "My favourite place to hide as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The sleepover disaster I remember most was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I had to do at home that I hated most was...",
+        "spicy": false
+      },
+      {
+        "text": "The best birthday party I ever had was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing my parents always said to me was...",
+        "spicy": false
+      },
+      {
+        "text": "The game I played at recess that I was best at was...",
+        "spicy": false
+      },
+      {
+        "text": "The movie I watched over and over as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I ever saved up money to buy was...",
+        "spicy": false
+      },
+      {
+        "text": "The worst thing I broke at home as a kid was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I was the proudest of at school was...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I still do that I picked up from my family is...",
+        "spicy": false
+      },
+      {
+        "text": "My favourite meal my parents made was...",
+        "spicy": false
+      },
+      {
+        "text": "The craziest holiday memory I have from childhood is...",
+        "spicy": false
+      },
+      {
+        "text": "The first thing I ever stole as a kid, even something tiny, was...",
+        "spicy": false
+      },
+      {
+        "text": "The teacher I will never forget taught me...",
+        "spicy": false
+      },
+      {
+        "text": "The thing I got an award or a sticker for was...",
+        "spicy": false
+      },
+      {
+        "text": "The haircut or outfit in my school photos I cannot defend is...",
+        "spicy": false
+      },
+      {
+        "text": "The first time I snuck out of the house I went to...",
+        "spicy": true
+      },
+      {
+        "text": "The first drink I ever tried as a teenager was...",
+        "spicy": true
+      },
+      {
+        "text": "The crush I had at school that I never told anyone about was on...",
+        "spicy": true
+      },
+      {
+        "text": "The thing I hid from my parents as a teenager was...",
+        "spicy": true
+      },
+      {
+        "text": "The worst thing I did at a school party was...",
+        "spicy": true
+      },
+      {
+        "text": "The first time I got caught lying to my parents was about...",
+        "spicy": true
+      }
+    ]
+  }
+}

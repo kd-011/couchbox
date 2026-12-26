@@ -14,7 +14,7 @@ dial, and the whole table is scored on how close the guess landed.
    drags their own dial and the group's guess is the average. On one shared
    phone, the whole table talks it out and nudges one dial together, then the
    host locks it in.
-4. **Reveal.** The target and the final guess appear side by side on the dial.
+4. **Reveal.** The target and the final guess appear side by side on the dial, with a dot for where each player put their own, closest first.
 
 **Scoring (every tier):** a bullseye (within 3) scores 3 points each for the
 Psychic and everyone who guessed, "close" (within 10) scores 2, "okay"
@@ -28,5 +28,7 @@ clue is on them.
 **Deadly:** a wild miss costs the Psychic a shot instead. Between rounds a
 Deadly card may turn up: Shot Roulette, Tall Poppy, a Waterfall, Social, or a
 water round.
+
+Packs: 15 themed sets. Three of them (Where in Oz, Age and Stage, Food Fights) are written to split the room, so the table argues about where the target sits.
 
 All spectrum pairs are original to this site.

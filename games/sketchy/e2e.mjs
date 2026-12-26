@@ -36,6 +36,7 @@ export async function pass({ page, variant, h }) {
     if (deadly && turn === 0 && !(await page.locator('.deadly-note').count())) throw new Error('Deadly rule not telegraphed to the drawer');
     if (deadly && turn === 0) await h.shot(page, 'drawer-deadly-note');
     await page.locator('[data-act="start"]').click();
+    await page.locator('.mt-countin').waitFor();
     await page.locator('.skt-board.is-live').waitFor();
     if (turn === 0) await h.shot(page, 'draw-shared');
     await drawSomething(page);
@@ -49,7 +50,7 @@ export async function pass({ page, variant, h }) {
     if (!(await page.locator('.skt-recap').count())) await h.hostClick(page, 'End turn');
     if (deadly && turn === 0) await h.expectMoment(page, /Nobody Got It/i, 'deadly-takeover');
     await page.locator('.skt-recap').waitFor();
-    if (turn === 0) await h.shot(page, 'recap');
+    if (turn === 0) { await page.waitForTimeout(2200); await h.shot(page, 'recap'); }
     if (deadly && turn === 0 && !(await page.locator('.skt-recap .drink-shot').count())) throw new Error('no shot for the unguessed drawing');
     if (!(await page.locator('.skt-recap .scores').count())) throw new Error('no scores in the recap');
     await h.hostClick(page, turn === 2 ? 'See the results' : 'Next drawer');
@@ -76,8 +77,17 @@ export async function room({ players, host, tv, variant, h }) {
     }
     if (!drawer) throw new Error('no drawer start button');
     if (turn === 0) await h.shot(drawer, 'drawer-ready');
+    const word0 = (await drawer.locator('.skt-word').textContent()).trim();
+    if (turn === 0) {
+      // One swap per turn: the word changes, then the button goes away.
+      await drawer.locator('[data-act="swapWord"]').click();
+      await drawer.waitForFunction((w) => document.querySelector('.skt-word') && document.querySelector('.skt-word').textContent.trim() !== w, word0);
+      if (await drawer.locator('[data-act="swapWord"]').count()) throw new Error('the swap button is still there after swapping');
+    }
     const word = (await drawer.locator('.skt-word').textContent()).trim();
     await drawer.locator('[data-act="start"]').click();
+    await tv.locator('.mt-countin').waitFor();
+    if (turn === 0) { await h.shot(tv, 'tv-countin'); await h.shot(drawer, 'countin'); }
     await drawer.locator('.skt-board.is-live').waitFor();
     const guessers = players.filter((p) => p !== drawer);
     await guessers[0].locator('.skt-canvas').waitFor();
@@ -115,6 +125,7 @@ export async function room({ players, host, tv, variant, h }) {
     if (nobody && !(await host.locator('.skt-recap .drink-shot').count())) throw new Error('no shot for the unguessed drawing');
     if (turn === 0) {
       await tv.locator('.moment').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+      await host.waitForTimeout(2200); // the word lifts from under the cover
       await h.shot(host, 'recap');
       await h.shot(tv, 'tv-recap');
       // The TV hides a table of all zeros, which is what a Deadly first

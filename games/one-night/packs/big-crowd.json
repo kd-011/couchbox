@@ -1,0 +1,58 @@
+{
+  "id": "big-crowd",
+  "title": "Big Crowd",
+  "emoji": "🎪",
+  "blurb": "Tuned for eight and up: twins, a sidekick and enough villagers to hide in.",
+  "tags": [
+    "big"
+  ],
+  "order": 9,
+  "content": {
+    "rolePool": [
+      {
+        "role": "wolf",
+        "n": 2
+      },
+      {
+        "role": "twin",
+        "n": 2
+      },
+      {
+        "role": "oracle",
+        "n": 1
+      },
+      {
+        "role": "villager",
+        "n": 4
+      },
+      {
+        "role": "sidekick",
+        "n": 1
+      },
+      {
+        "role": "pickpocket",
+        "n": 1
+      },
+      {
+        "role": "jester",
+        "n": 1
+      },
+      {
+        "role": "avenger",
+        "n": 1
+      },
+      {
+        "role": "prankster",
+        "n": 1
+      },
+      {
+        "role": "night-owl",
+        "n": 1
+      },
+      {
+        "role": "sleepwalker",
+        "n": 1
+      }
+    ]
+  }
+}

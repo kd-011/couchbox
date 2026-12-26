@@ -3,8 +3,8 @@
 //
 //   node e2e/preview.mjs        prints PREVIEW_URL=http://127.0.0.1:<free port>
 //
-// A real server on a spare port with a scratch packs folder and no AI key, so nothing touches the live
-// site's data or spends money. Games keeps rooms in memory, so there is nothing else to seed.
+// A real server on a spare port with scratch packs and data folders and no AI key, so nothing touches the live
+// site's data or spends money. Rooms are snapshotted into the scratch data folder, so there is nothing else to seed.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -23,8 +23,8 @@ const scratch = mkdtempSync(join(tmpdir(), 'games-preview-'));
 const base = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ['server.mjs'], {
   cwd: ROOT,
-  stdio: 'ignore',
-  env: { ...process.env, GAMES_PORT: String(port), GAMES_HOST: '127.0.0.1', GAMES_PACKS_DIR: join(scratch, 'packs'), OPENROUTER_API_KEY: '' },
+  stdio: ['ignore', 'ignore', 'inherit'],
+  env: { ...process.env, GAMES_PORT: String(port), GAMES_HOST: '127.0.0.1', GAMES_PACKS_DIR: join(scratch, 'packs'), GAMES_DATA_DIR: join(scratch, 'data'), OPENROUTER_API_KEY: '' },
 });
 
 let stopping = false;

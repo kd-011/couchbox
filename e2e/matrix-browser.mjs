@@ -6,8 +6,21 @@ import { chromium } from 'playwright-core';
 
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true };
 const TV = { viewport: { width: 1440, height: 900 } };
-const NAMES = ['Ana', 'Ben', 'Cy', 'Dee', 'Eve', 'Fox'];
-const MAX_STEPS = 700;
+const NAMES = ['Ana', 'Ben', 'Cy', 'Dee', 'Eve', 'Fox', 'Gus', 'Hal'];
+const MAX_STEPS = process.argv.includes('--players=max') ? 2200 : 700; // a big table takes more bomb passes and duels to finish
+// --players=min|max|N sizes the table (max is capped at 8 phones: every seat is its own Chromium context), and
+// --remote seats the last phone as "I can't see the TV" in every game that allows it.
+const argFlag = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || `--${k}=${d}`).split('=')[1];
+const PLAYERS = argFlag('players', '4');
+const REMOTE = process.argv.includes('--remote');
+const ROTATE = process.argv.includes('--rotate-tiers');
+// Moves made by a gesture the matrix cannot perform (Pecking Order's reorder drag, Reflex's timed pads): their own
+// e2e drivers play the real gesture, and the matrix makes the move through the engine instead.
+const GESTURE_ONLY = new Set(['pecking-order:move', 'reflex:tap']);
+const seatsFor = (m) => {
+  const want = PLAYERS === 'min' ? m.minPlayers : PLAYERS === 'max' ? Math.min(m.maxPlayers, 8) : Number(PLAYERS) || 4;
+  return Math.min(m.maxPlayers, Math.max(m.minPlayers, want));
+};
 const BAD_TEXT = /\bundefined\b|\[object Object\]|\bNaN\b|\bnull\b|This screen hit a bug/;
 
 export async function runBrowserLayer(env) {
@@ -21,7 +34,8 @@ export async function runBrowserLayer(env) {
     const g = games.get(id);
     const plan = [null, ...browserPackPlan(g).filter(Boolean)];
     let k = 0;
-    for (const tier of TIERS) {
+    // --rotate-tiers: one tier per game, cycling, for the big-table runs where every seat is its own browser.
+    for (const tier of ROTATE ? [TIERS[GAME_IDS.indexOf(id) % TIERS.length]] : TIERS) {
       for (const mode of (g.engine.meta.modes || ['pass', 'room']).filter((m) => MODES.includes(m))) {
         jobs.push({ g, mode, tier, pack: plan[k++ % plan.length] });
       }
@@ -33,13 +47,13 @@ export async function runBrowserLayer(env) {
   async function worker() {
     while (jobs.length) {
       const job = jobs.shift();
-      const base = { layer: 'browser', game: job.g.id, mode: job.mode, tier: job.tier, pack: job.pack ? job.pack.id : 'built-in', problems: [] };
+      const base = { layer: 'browser', game: job.g.id, mode: job.mode, tier: job.tier, pack: job.pack ? job.pack.id : 'built-in', players: seatsFor(job.g.engine.meta), remote: job.mode === 'room' && REMOTE && job.g.engine.meta.remote !== false, problems: [] };
       const t0 = Date.now();
       try {
         const out = job.mode === 'pass' ? await passRun(await ensure(), env, job) : await roomRun(await ensure(), env, job);
         env.record({ ...base, ok: !out.problems.length, steps: out.steps, problems: out.problems, secs: Math.round((Date.now() - t0) / 1000) });
       } catch (err) {
-        env.record({ ...base, ok: false, err: err.message.split('\n').slice(0, 3).join(' | ') });
+        env.record({ ...base, ok: false, err: (process.env.QA_STACK ? err.stack : err.message).split('\n').slice(0, process.env.QA_STACK ? 12 : 3).join(' | ') });
       }
     }
   }
@@ -141,10 +155,24 @@ export async function findTarget(page, surfaceSel, hostSel, move, hostIndex) {
     if (payload && typeof payload === 'object') {
       for (const f of root.querySelectorAll(`form[data-act="${CSS.escape(type)}"]`)) {
         const fields = Object.keys(payload);
-        if (!fields.every((k) => f.elements.namedItem(k))) continue;
+        // A list payload is typed into numbered boxes: Categories' `answers` into a0..aN, Mashup's `lines` into line0..lineN.
+        const boxesOf = (k) => {
+          const list = payload[k];
+          if (!Array.isArray(list)) return null;
+          for (const pre of [k, k.replace(/s$/, ''), k[0]]) {
+            const boxes = list.map((_, i) => f.elements.namedItem(`${pre}${i}`));
+            if (boxes.every(Boolean)) return boxes;
+          }
+          return null;
+        };
+        if (!fields.every((k) => f.elements.namedItem(k) || boxesOf(k))) continue;
         for (const k of fields) {
-          const el = f.elements.namedItem(k);
           const v = payload[k];
+          if (!f.elements.namedItem(k)) {
+            boxesOf(k).forEach((box, i) => { box.value = String(v[i] ?? ''); box.dispatchEvent(new Event('input', { bubbles: true })); });
+            continue;
+          }
+          const el = f.elements.namedItem(k);
           if (el instanceof RadioNodeList) { for (const r of el) r.checked = String(r.value) === String(v); continue; }
           el.value = String(v ?? '');
           el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -207,6 +235,14 @@ async function settledBox(page) {
   return prev;
 }
 
+// A dial that already sits where the bot wants it makes no state change when dragged there: not a missing path.
+async function slideAlreadyThere(page, move) {
+  const v = move.a.payload && move.a.payload.value;
+  if (typeof v !== 'number') return false;
+  const now = await page.locator('[role="slider"]').first().getAttribute('aria-valuenow').catch(() => null);
+  return now !== null && Math.abs(Number(now) - Math.max(0, Math.min(100, v))) <= 2;
+}
+
 // Find the move on screen, unlocking it first if it needs a look; tap it.
 async function makeMove(page, surfaceSel, hostSel, move, hostIndex) {
   let how = await findTarget(page, surfaceSel, hostSel, move, hostIndex);
@@ -225,7 +261,8 @@ async function makeMove(page, surfaceSel, hostSel, move, hostIndex) {
       if (attempt) await findTarget(page, surfaceSel, hostSel, move, hostIndex); // the screen may have been rebuilt
       const box = await settledBox(page);
       if (!box) break;
-      const x = box.x + (box.width * target) / 100;
+      // A drag to exactly 0 or 100 would start on the track's own edge pixel, which is outside it: stay 2px in.
+      const x = Math.min(box.x + box.width - 2, Math.max(box.x + 2, box.x + (box.width * target) / 100));
       await page.mouse.move(x, box.y + box.height / 2);
       await page.mouse.down();
       await page.mouse.move(x + 1, box.y + box.height / 2);
@@ -253,7 +290,8 @@ async function makeMove(page, surfaceSel, hostSel, move, hostIndex) {
 }
 
 export function hostIndexOf(rt, engine, state, ctx, move) {
-  if (move.who !== null) return -1;
+  // A host who is also a player (Forbidden's host giving the clue) makes that move from the host bar too, so it is
+  // looked up for every actor: a phone with no host bar just falls through to its own buttons.
   const list = rt.hostActionsOf(engine, state, ctx);
   return list.findIndex((a) => a.type === move.a.type && JSON.stringify(a.payload ?? null) === JSON.stringify(move.a.payload ?? null));
 }
@@ -297,7 +335,7 @@ export async function passRun(browser, env, { g, tier, pack, offline = false }) 
     await page.locator('#go-pass').click();
     await page.locator('#pass-form').waitFor();
     const m = g.engine.meta;
-    const n = Math.min(m.maxPlayers, Math.max(m.minPlayers, 4));
+    const n = seatsFor(m);
     while (await page.locator('#names input').count() < n) await page.locator('#add').click();
     const inputs = page.locator('#names input');
     for (let i = 0; i < n; i++) await inputs.nth(i).fill(NAMES[i]);
@@ -319,7 +357,7 @@ export async function passRun(browser, env, { g, tier, pack, offline = false }) 
       checkText(tracker, await screenText(page, ['#pp-main', '#pp-now', '#pp-host', '#pp-title']), 'phone');
       if (state.$over) break;
       const players = saved.players;
-      const ctx = { players, content, rng: rand, now: Date.now() };
+      const ctx = { players, content, rng: rand, now: await page.evaluate(() => Date.now()) };
       const turn = rt.passTurnOf(g.engine, state, ctx);
       if (turn && saved.privateFor !== turn) {
         await page.locator('#gate-go').click({ timeout: 5000 });
@@ -340,9 +378,12 @@ export async function passRun(browser, env, { g, tier, pack, offline = false }) 
       let next = raw;
       if (how) next = await waitChange(read, raw, 2500);
       if (next === raw) {
+        // A clock moved the game on while the bot was choosing (Hot Potato's fuse): the button went with the round.
+        const cur = await read();
+        if (cur !== raw) { raw = cur; continue; }
         // No button makes this move (or the tap did nothing): make it the way
         // the runner would and reload, so the run carries on, and report it.
-        noUi.add(`${move.a.type}${how ? ' (tap had no effect)' : ''} in ${state.phase}`);
+        if (!GESTURE_ONLY.has(`${g.id}:${move.a.type}`) && !(how === 'slide' && (await slideAlreadyThere(page, move)))) noUi.add(`${move.a.type}${how ? ' (tap had no effect)' : ''} in ${state.phase}`);
         const r = rt.applyAction(g.engine, state, { type: move.a.type, payload: move.a.payload ?? null, from: move.who, host: move.who === null }, ctx);
         if (r.error) throw new Error(`bot move ${move.a.type} rejected in ${state.phase}: ${r.error}`);
         await page.evaluate((s) => localStorage.setItem('games.pass', s), JSON.stringify({ ...saved, state: r.state, privateFor: saved.privateFor }));
@@ -387,7 +428,7 @@ export async function hook(base, code, sub = '', body = null) {
   return j;
 }
 
-export async function openRoom(browser, env, g, tier, pack, n, errors) {
+export async function openRoom(browser, env, g, tier, pack, n, errors, lastRemote = false) {
   const { BASE } = env;
   const host = await newPage(browser, PHONE, NAMES[0], errors);
   await startScreen(host, BASE, g, tier, pack);
@@ -405,6 +446,7 @@ export async function openRoom(browser, env, g, tier, pack, n, errors) {
     const p = await newPage(browser, PHONE, NAMES[i], errors);
     await p.goto(`${BASE}/r/${code}`);
     await p.locator('#join-name').fill(NAMES[i]);
+    if (lastRemote && i === n - 1) await p.locator('#join-remote').check();
     await p.locator('#join-go').click();
     await p.locator('.lobby').waitFor();
     if (tier !== 'standard') { await p.locator('.sheet-age').waitFor(); await acceptAge(p); }
@@ -456,7 +498,25 @@ async function playRoom(env, room, g, content, tracker) {
         }
       }
       if (!changed) {
-        noUi.add(`${move.a.type}${how ? ' (tap had no effect)' : ''} in ${state.phase}`);
+        // A clock can move the game on between the bot choosing and the tap landing (Hot Potato's fuse going off
+        // under a pass): the button is gone because the round is, so that is a race, not a missing button.
+        const now = await hook(BASE, code);
+        if (JSON.stringify(now.state) !== before) { snap = now; continue; }
+        // By design: a guesser's phone is the full-bleed forehead card, so a host who is guessing cannot reach the
+        // host bar. The clock still ends the turn, and the move is made through the hook as for any other gap.
+        if (how === 'slide') {
+          const dbg = await (byId.get(move.who) || host).evaluate(() => {
+            const sl = document.querySelector('[role="slider"]');
+            if (!sl) return 'no slider';
+            const r = sl.getBoundingClientRect();
+            const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return JSON.stringify({ now: sl.getAttribute('aria-valuenow'), box: [r.x, r.y, r.width, r.height], top: top && (top.className || top.tagName), overlay: !!document.querySelector('.moment, .sheet-wrap.open'), dragging: sl.dataset.dragging || null });
+          }).catch((e) => String(e));
+          console.log(`[slide-debug] ${g.id} want ${move.a.payload.value}: ${dbg}`);
+        }
+        if (how) await (byId.get(move.who) || host).screenshot({ path: `${env.OUT}/matrix-noeffect-${g.id}-${move.a.type}.png` }).catch(() => {});
+        const coveredHost = g.id === 'charades' && move.who === null && (await host.locator('.cha-stage [data-act="got"]').count()) > 0;
+        if (!coveredHost && !GESTURE_ONLY.has(`${g.id}:${move.a.type}`) && !(how === 'slide' && (await slideAlreadyThere(byId.get(move.who) || host, move)))) noUi.add(`${move.a.type}${how ? ' (tap had no effect)' : ''} in ${state.phase}`);
         const res = await hook(BASE, code, '/act', { playerId: move.who, type: move.a.type, payload: move.a.payload ?? null });
         if (res.error) throw new Error(`bot move ${move.a.type} rejected in ${state.phase}: ${res.error}`);
       }
@@ -482,8 +542,8 @@ async function standings(env, room) {
 async function roomRun(browser, env, { g, tier, pack }) {
   const errors = [];
   const m = g.engine.meta;
-  const n = Math.min(m.maxPlayers, Math.max(m.minPlayers, 4));
-  const room = await openRoom(browser, env, g, tier, pack, n, errors);
+  const n = seatsFor(m);
+  const room = await openRoom(browser, env, g, tier, pack, n, errors, REMOTE && m.remote !== false && n > 1);
   try {
     if (pack) {
       const lobby = await room.host.locator('.lobby').innerText();
@@ -557,8 +617,10 @@ async function nightRun(browser, env, ids, tier) {
 
 // The lobby's night planner (e2e/night.mjs does the same): add a game.
 async function addToNight(host, g) {
+  // The sheet stays open while games are added: tap the game, then Done.
   await host.locator('#lb-queue').click();
-  await host.locator(`.sheet .game-row[data-value="${g.id}"]`).click({ timeout: 5000 });
+  await host.locator(`.sheet .game-row[data-add="${g.id}"]`).click({ timeout: 5000 });
+  await host.locator('.sheet-wrap.open .sheet-actions [data-i="0"]').click({ timeout: 5000 });
   await host.locator('.sheet-wrap.open').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
   return true;
 }
@@ -577,7 +639,8 @@ export async function layoutProblems(page, { tv = false } = {}) {
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) continue;
-      if (el.closest('.toasts, #toasts, .moment, svg, .fx, canvas, .visually-hidden')) continue;
+      // .mt-reveal-cover grows and tilts as it fades out; the page clips it sideways, so it is never a scroll.
+      if (el.closest('.toasts, #toasts, .moment, .mt-reveal-cover, svg, .fx, canvas, .visually-hidden')) continue;
       // Off the right edge of the screen, unless a scroll or clip box holds it.
       const held = () => {
         for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {

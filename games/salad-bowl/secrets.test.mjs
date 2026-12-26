@@ -77,7 +77,7 @@ function fillBowl(room, everyone) {
 }
 
 test('secret isolation, Salad Bowl: only the active player sees the current card, nobody else and never the TV', () => {
-  const { rooms } = setup();
+  const { rooms, clock } = setup();
   const { host, code } = createRoom(rooms);
   const others = ['Sam', 'Alex', 'Jo'].map((n) => joinRoom(rooms, code, n));
   const tv = client(rooms);
@@ -93,6 +93,10 @@ test('secret isolation, Salad Bowl: only the active player sees the current card
   const active = everyone.find((c) => c.state().room.you === activeId);
   assert.ok(active, 'active player must be a real client');
   assert.equal(active.send({ t: 'act', type: 'start' }).t, 'ack');
+  // The turn opens with a 3, 2, 1, Go count-in; no card exists until Go.
+  assert.equal(room.state.phase, 'countIn');
+  assert.equal(room.state.turn.card, null);
+  clock.advance(3_500);
   assert.equal(room.state.phase, 'turn');
   const card = room.state.turn.card;
   assert.ok(card, 'a card must be dealt');

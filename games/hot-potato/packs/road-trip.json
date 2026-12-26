@@ -1,0 +1,44 @@
+{
+  "id": "road-trip",
+  "title": "Road Trip",
+  "emoji": "🚗",
+  "blurb": "Back seats, bad service stations and long drives.",
+  "tags": [
+    "easy"
+  ],
+  "order": 30,
+  "content": {
+    "categories": [
+      "Things you pack for a road trip",
+      "Car brands",
+      "Road trip snacks",
+      "Things you see out of the window",
+      "Songs for a long drive",
+      "Things you find in a glovebox",
+      "Types of road signs",
+      "Things you argue about in the car",
+      "Places to stop for a break",
+      "Things you do to stay awake",
+      "Things that go wrong on a long drive",
+      "Tourist traps",
+      "Things you buy at a roadside stop",
+      "Things in a boot",
+      "Types of vehicles on the road",
+      "Games to play in the car",
+      "Things you forget to pack",
+      "Big things you pull over to photograph",
+      "Ways to get around a city",
+      "Things you hear on the radio",
+      "Things in a caravan",
+      "Camping gear",
+      "Podcasts and audiobooks",
+      "Kinds of weather on a trip",
+      "Things sold at motorway services",
+      "Things in a rental car",
+      "Things you do at a rest stop",
+      "Places to pull over and sleep",
+      "Things that make a car trip worse",
+      "Landmarks you would visit"
+    ]
+  }
+}

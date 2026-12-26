@@ -77,6 +77,8 @@ function wedge(a, b, r = R) {
 function revealGauge(view, ui) {
   const { html } = ui;
   const r = view.result;
+  const dials = Object.entries(r.dials || {});
+  const dots = dials.map(([id, v], i) => html`<circle class="ti-dot" cx="${pt(v, R - 14).split(' ')[0]}" cy="${pt(v, R - 14).split(' ')[1]}" r="5" style="fill:${(ui.player(id) || {}).color || 'var(--text)'};--i:${i}"/>`);
   const zones = ZONES.map(([band, w]) => html`<path class="ti-zone ti-zone-${band} ${r.band === band ? 'lit' : ''}" d="${wedge(r.target - w, r.target + w)}"/>`);
   return html`<div class="ti-dial ti-reveal">
     <svg class="ti-arc" viewBox="0 0 200 112" role="img" aria-label="${r.finalValue} guessed, ${r.target} was the target">
@@ -87,6 +89,7 @@ function revealGauge(view, ui) {
         <path d="M${CX} ${CY}L${CX} ${CY - R + 10}"/>
         <circle cx="${CX}" cy="${CY}" r="7"/>
       </g>
+      <g class="ti-dots">${dots}</g>
     </svg>
     ${endsRow(view, ui)}
     <p class="ti-readout">${r.finalValue} guessed &middot; ${r.target} was the target</p>
@@ -105,25 +108,42 @@ function clueHero(view, ui, label = 'Clue') {
   return html`<div class="ti-clue"><span>${label}</span><strong>${view.clue}</strong></div>`;
 }
 
-function winnerLine(view, ui) {
-  const top = view.scores.length ? view.scores[0].score : 0;
-  const tops = view.scores.filter((x) => x.score === top).map((x) => ui.name(x.id));
-  if (!top) return `Final scores after ${view.round} rounds`;
-  if (tops.length === 1) return `Game over: ${tops[0]} wins`;
-  return `Game over: ${tops.slice(0, -1).join(', ')} and ${tops[tops.length - 1]} tie`;
+function guessRow(view, ui) {
+  const { html } = ui;
+  const r = view.result;
+  const rows = Object.entries(r.dials || {}).sort((a, b) => Math.abs(a[1] - r.target) - Math.abs(b[1] - r.target));
+  if (rows.length < 2) return '';
+  return html`<ul class="ti-guesses">${rows.map(([id, v], i) => html`<li class="${i === 0 ? 'best' : ''}" style="--i:${i}">${ui.avatar(id, 28)}<span>${ui.name(id)}</span><b>${v}</b></li>`)}</ul>`;
 }
+
+const topIds = (view) => {
+  const top = view.scores.length ? view.scores[0].score : 0;
+  return top ? view.scores.filter((x) => x.score === top).map((x) => x.id) : [];
+};
+
+// The band lands under the shared reveal: the drumroll runs while the needle
+// sweeps, the cover lifts as the band slams in.
+const REVEAL_HOLD = 1300;
 
 function resultBlock(view, ui) {
   const { html } = ui;
   const r = view.result;
+  const key = `ti-${view.round}-${r.target}-${r.finalValue}-${view.clue}`;
+  const winners = view.over ? topIds(view) : [];
   return html`<div class="ti-result">
     ${clueHero(view, ui)}
     ${revealGauge(view, ui)}
-    <h2 class="ti-band ti-band-${r.band}" ${!view.over && r.band === 'bullseye' ? html`data-fx="confetti" data-fx-key="ti-bull-${view.round}-${r.target}-${r.finalValue}-${view.clue}"` : ''}>${BAND_TEXT[r.band]}</h2>
-    <p class="lead-line">Off by ${r.distance}${r.points ? html` &middot; <b>+${r.points}</b> each for ${ui.name(view.psychic)} and the table` : html` &middot; nobody scores this round`}</p>
+    ${ui.reveal(html`<div class="ti-verdict">
+      <h2 class="ti-band ti-band-${r.band}" ${!view.over && r.band === 'bullseye' ? html`data-fx="confetti" data-fx-key="ti-bull-${key}"` : ''}>${BAND_TEXT[r.band]}</h2>
+      <p class="lead-line">Off by ${r.distance}${r.points ? html` &middot; <b>+${r.points}</b> each for ${ui.name(view.psychic)} and the table` : html` &middot; nobody scores this round`}</p>
+    </div>`, { key, hold: REVEAL_HOLD })}
+    ${guessRow(view, ui)}
     ${ui.drinks(r.drinks)}
-    ${view.over ? html`<h3 class="ti-over" data-fx="confetti" data-fx-key="ti-over-${view.round}-${view.scores.map((x) => `${x.id}.${x.score}`).join('-')}">${winnerLine(view, ui)}</h3>` : ''}
-    ${ui.scores(view.scores, { limit: 8 })}
+    ${view.over
+    ? (winners.length ? ui.winner(winners, { sub: ui.plural(view.scores[0].score, 'point'), key: `ti-over-${view.round}-${view.scores.map((x) => `${x.id}.${x.score}`).join('-')}` })
+      : html`<h3 class="ti-over">Final scores after ${view.round} rounds</h3>`)
+    : ''}
+    ${ui.scores(view.scores, { limit: 8, prev: view.prevScores })}
   </div>`;
 }
 
@@ -178,7 +198,7 @@ export function player(view, ui) {
 export function tv(view, ui) {
   const { html } = ui;
   const shared = ui.surface === 'shared';
-  const side = ui.surface === 'tv' && view.scores.some((x) => x.score) ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8 })}</aside>` : '';
+  const side = ui.surface === 'tv' && view.scores.some((x) => x.score) ? html`<aside class="tv-side">${ui.scores(view.scores, { limit: 8, prev: view.phase === 'result' ? view.prevScores : null })}</aside>` : '';
 
   if (view.phase === 'result') {
     return html`<div class="tv-stage">${resultBlock(view, ui)}</div>${side}`;

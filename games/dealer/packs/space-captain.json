@@ -1,0 +1,62 @@
+{
+  "id": "space-captain",
+  "title": "Space Captain",
+  "emoji": "🚀",
+  "blurb": "Calm ship logs from the far side of the deck.",
+  "tags": [
+    "calm"
+  ],
+  "order": 60,
+  "content": {
+    "first": [
+      "Captain's log: first-call hit. The dealer's shields are down.",
+      "Direct hit on the first pass. Dealer, pay the toll.",
+      "Targeting solution confirmed. No hint needed.",
+      "That was a perfect landing. Dealer drinks.",
+      "Sensors were right. The guesser trusted them.",
+      "One call, one hit. Impressive piloting.",
+      "The dealer is adrift. A drink to restore morale.",
+      "A flawless approach, first time."
+    ],
+    "second": [
+      "Course corrected. Target acquired on the second pass.",
+      "A hint from mission control did the trick.",
+      "Docked safely on the second attempt.",
+      "The dealer's streak has been vaporised.",
+      "Recalibrated and on target. Well flown.",
+      "Not elegant, but the landing counts.",
+      "Second attempt, solid hit. Morale restored.",
+      "The guesser lives to fly another day."
+    ],
+    "close": [
+      "A near miss. The dealer's hull is intact.",
+      "So close the sensors flickered.",
+      "Slightly off course. Points to the dealer.",
+      "A narrow miss in the asteroid field.",
+      "Almost docked. The airlock stays shut.",
+      "A small gap in the trajectory. Small sip.",
+      "Within range, but not on target.",
+      "Close enough for a story, not for a point."
+    ],
+    "wide": [
+      "Navigation failure. That is a different galaxy.",
+      "The guess missed the planet entirely.",
+      "Lost in space. Drink the gap.",
+      "Houston, we have a problem. A big one.",
+      "That trajectory ends in a black hole.",
+      "Check the board. It was on the instruments.",
+      "A massive miss. The dealer is enjoying the view.",
+      "Off the charts, and not in a good way."
+    ],
+    "pass": [
+      "Three missions complete. The dealer hands over command.",
+      "A perfect run of three. A new captain takes the deck.",
+      "Three beaten. Transferring command now.",
+      "Mission accomplished. Next dealer to the bridge.",
+      "Three victories logged. The deal moves on.",
+      "The dealer steps down after three flawless runs.",
+      "Command of the deck transfers to the next crew member.",
+      "Three out of three. Time for a new captain."
+    ]
+  }
+}

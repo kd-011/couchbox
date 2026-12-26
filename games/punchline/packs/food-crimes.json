@@ -1,0 +1,175 @@
+{
+  "id": "food-crimes",
+  "title": "Food Crimes",
+  "emoji": "🍕",
+  "blurb": "Pizza toppings, kitchen disasters and dinner party fails.",
+  "tags": [
+    "food",
+    "cooking"
+  ],
+  "order": 60,
+  "content": {
+    "prompts": [
+      {
+        "id": "fc01",
+        "text": "The worst topping on a pizza"
+      },
+      {
+        "id": "fc02",
+        "text": "A terrible name for a restaurant"
+      },
+      {
+        "id": "fc03",
+        "text": "What the chef says when the critic walks in"
+      },
+      {
+        "id": "fc04",
+        "text": "The worst thing to find in a salad"
+      },
+      {
+        "id": "fc05",
+        "text": "A rejected flavour of milkshake"
+      },
+      {
+        "id": "fc06",
+        "text": "The worst thing to say at a dinner party"
+      },
+      {
+        "id": "fc07",
+        "text": "What the waiter says when he knows you are lying about the food"
+      },
+      {
+        "id": "fc08",
+        "text": "A bad name for a kebab shop"
+      },
+      {
+        "id": "fc09",
+        "text": "The worst thing to microwave"
+      },
+      {
+        "id": "fc10",
+        "text": "A terrible dish for a first date"
+      },
+      {
+        "id": "fc11",
+        "text": "What the toaster thinks about your bread"
+      },
+      {
+        "id": "fc12",
+        "text": "The worst smell to come from the kitchen"
+      },
+      {
+        "id": "fc13",
+        "text": "A rejected name for a fancy cheese"
+      },
+      {
+        "id": "fc14",
+        "text": "What your grandmother says about your cooking"
+      },
+      {
+        "id": "fc15",
+        "text": "The worst ingredient to hide in a cake"
+      },
+      {
+        "id": "fc16",
+        "text": "A bad name for a pie shop"
+      },
+      {
+        "id": "fc17",
+        "text": "The worst gift for a foodie"
+      },
+      {
+        "id": "fc18",
+        "text": "What the sauce bottle says when it finally squirts"
+      },
+      {
+        "id": "fc19",
+        "text": "The worst thing to say to the person who cooked"
+      },
+      {
+        "id": "fc20",
+        "text": "A terrible name for a soup"
+      },
+      {
+        "id": "fc21",
+        "text": "The worst thing to find at the bottom of the fridge"
+      },
+      {
+        "id": "fc22",
+        "text": "A bad menu item at a fancy restaurant"
+      },
+      {
+        "id": "fc23",
+        "text": "What the cutlery says when you are not looking"
+      },
+      {
+        "id": "fc24",
+        "text": "The worst thing to add to a smoothie"
+      },
+      {
+        "id": "fc25",
+        "text": "A rejected cooking show contestant"
+      },
+      {
+        "id": "fc26",
+        "text": "What the barista writes on your cup"
+      },
+      {
+        "id": "fc27",
+        "text": "The worst thing to say at a buffet"
+      },
+      {
+        "id": "fc28",
+        "text": "A terrible recipe from the internet"
+      },
+      {
+        "id": "fc29",
+        "text": "What the egg says before it cracks"
+      },
+      {
+        "id": "fc30",
+        "text": "The worst combination of two foods"
+      },
+      {
+        "id": "fc31",
+        "text": "A bad name for a bakery"
+      },
+      {
+        "id": "fc32",
+        "text": "The worst thing a chef can say right before you eat"
+      },
+      {
+        "id": "fc33",
+        "text": "What the waiter whispers to the kitchen"
+      },
+      {
+        "id": "fc34",
+        "text": "A terrible new potato chip flavour"
+      },
+      {
+        "id": "fc35",
+        "text": "The worst thing to serve for dessert"
+      },
+      {
+        "id": "fc36",
+        "text": "What the jar of pickles hides"
+      },
+      {
+        "id": "fc37",
+        "text": "A bad name for a ready-made meal"
+      },
+      {
+        "id": "fc38",
+        "text": "The worst excuse for burning dinner"
+      },
+      {
+        "id": "fc39",
+        "text": "What the oven says at 3am"
+      },
+      {
+        "id": "fc40",
+        "text": "A rejected name for a sandwich shop"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "hot-takes",
+  "title": "Hot Takes",
+  "emoji": "🔥",
+  "blurb": "Opinions, ranked. Expect arguments.",
+  "tags": [
+    "nasty"
+  ],
+  "order": 110,
+  "content": {
+    "categories": [
+      "Overrated things",
+      "Underrated things",
+      "Things that should be banned",
+      "Things everyone pretends to like",
+      "Foods you will never eat",
+      "Things that are better than their reputation",
+      "Annoying things people do online",
+      "Things you cannot stand in a restaurant",
+      "Annoying phrases",
+      "Reasons to stop watching a show",
+      "Worst ways to eat a pizza",
+      "Worst places to go on holiday",
+      "Things that make a terrible roommate",
+      "Things you judge people for",
+      "Songs everyone is sick of",
+      "Things that should cost less",
+      "Things that should be free",
+      "Worst names for a baby",
+      "Worst fashion trends",
+      "Worst jobs in the world",
+      "Things that get worse as you get older",
+      "Worst things to find in your food",
+      "Worst smells",
+      "Things you wish you could uninvent",
+      "Things that are a waste of money",
+      "Terrible things to hear on a plane",
+      "Things that should have a warning label",
+      "Things people do to look important",
+      "Worst ways to start a speech",
+      "Things that make a good day bad"
+    ]
+  }
+}

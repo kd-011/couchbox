@@ -1,0 +1,148 @@
+{
+  "id": "mates-and-rules",
+  "title": "Mates and Rules",
+  "emoji": "🤝",
+  "blurb": "Mates, pinned rules and two Question Masters. The table runs itself.",
+  "tags": [
+    "social"
+  ],
+  "order": 6,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "social",
+        "title": "Cheers",
+        "text": "Everyone joins in together."
+      },
+      {
+        "rank": "2",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "4",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "5",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "6",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "7",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "8",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "9",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "10",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Things friends borrow",
+      "Group chat names",
+      "Things you do at a barbecue",
+      "Reasons to cheers",
+      "Road trip snacks",
+      "Things you share with flatmates",
+      "Party games",
+      "Things at a housewarming",
+      "Things to bring to a picnic",
+      "Nicknames",
+      "Board games",
+      "Things you do on a camping trip"
+    ],
+    "rhymes": [
+      "mate",
+      "chair",
+      "house",
+      "cheers",
+      "share",
+      "party",
+      "table",
+      "laugh",
+      "hug",
+      "crew",
+      "team",
+      "toast"
+    ],
+    "points": [
+      "Most likely to be everyone's designated driver",
+      "Most likely to host the next party",
+      "Most likely to bring the speaker",
+      "Most likely to forget their keys",
+      "Most likely to organise a group holiday",
+      "Most likely to leave their mate behind",
+      "Most likely to borrow and not return",
+      "Most likely to start a group chat",
+      "Most likely to cook for everyone",
+      "Most likely to fall asleep on the couch",
+      "Most likely to make a speech",
+      "Most likely to keep the party going"
+    ],
+    "traits": [
+      "I have borrowed something and never returned it",
+      "I have crashed on a friend's couch for a week",
+      "I have eaten a flatmate's food",
+      "I have left a group chat dramatically",
+      "I have introduced two friends who started dating",
+      "I have forgotten a friend's birthday",
+      "I have been the last to leave a party",
+      "I have told a friend a white lie",
+      "I have fallen out with a friend over a game",
+      "I have cooked a meal that went badly",
+      "I have lost a friend's spare key",
+      "I have been the one to say one more round"
+    ]
+  }
+}

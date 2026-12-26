@@ -1,0 +1,62 @@
+{
+  "id": "sports-desk",
+  "title": "Sports Desk",
+  "emoji": "📣",
+  "blurb": "Breathless live commentary from the desk.",
+  "tags": [
+    "silly"
+  ],
+  "order": 10,
+  "content": {
+    "win": [
+      "And that is a textbook finish from the winner.",
+      "Quick off the mark and never looked back.",
+      "A dominant showing on the night, by any measure.",
+      "The crowd on the sofa rises to its feet.",
+      "That reaction was worth the ticket price alone.",
+      "Absolutely ruthless. The stats will not lie.",
+      "You could not have drawn it up better.",
+      "Class on display, and the replay confirms it."
+    ],
+    "photo": [
+      "Too close to call with the naked eye. Cue the replay.",
+      "We need the slow motion for that one.",
+      "Inches. It came down to inches.",
+      "A finish for the highlight reel, folks.",
+      "The stewards are checking the photograph.",
+      "Hundredths of a second between them. Unbelievable.",
+      "Neither side gave an inch, and one still won.",
+      "Pure drama at the line."
+    ],
+    "foul": [
+      "Out of the blocks before the gun. Disqualified.",
+      "A false start, and the referee has no choice.",
+      "The nerves got there before the signal did.",
+      "Early tap. Straight to the sin bin.",
+      "Overeager, and it has cost them dearly.",
+      "You cannot go before the whistle, folks.",
+      "A rookie mistake on the big stage.",
+      "The signal had not even been given."
+    ],
+    "slow": [
+      "Nobody reacted. The clock simply walked off.",
+      "Asleep at the start line, the pair of them.",
+      "The window closed and the crowd groans.",
+      "A dead rubber. Nothing happened at all.",
+      "Both on the back foot, and the moment has gone.",
+      "Not a single thumb stirred. Extraordinary.",
+      "The whistle blew and the stadium shrugged.",
+      "A mystery, in the cold light of day."
+    ],
+    "crown": [
+      "And the champion lifts the trophy in front of the sofa.",
+      "History made in the lounge room tonight.",
+      "The final whistle, and what a campaign.",
+      "A champion for the ages, or at least for the evening.",
+      "From first round to final, a masterclass.",
+      "Take a lap of honour. You have earned it.",
+      "The title is theirs, and nobody can say otherwise.",
+      "Medals all round, but only one is gold."
+    ]
+  }
+}

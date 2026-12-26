@@ -1,0 +1,96 @@
+/* One Night: the stage is dark and quiet at night, bright for the replay.
+   Team colours are meaning, not decoration: village teal, wolves red, the
+   Jester violet. Each shows as a fill, never an outline. */
+.on-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; text-align: center; }
+.on-stage > .q { margin: 0; }
+.on-team-village { --tc: #3ec8a0; }
+.on-team-wolves { --tc: #ff5d73; }
+.on-team-jester { --tc: #b197fc; }
+.on-dim { color: var(--dim); }
+
+/* night: lights down */
+.on-night {
+  --surface: #11132a; --surface-2: #181b38; --surface-3: #22264a;
+  --text: #dfe2ff; --dim: #9097c4;
+  color: var(--text);
+}
+html:has(.on-night), html:has(.on-night) body { background: #04050c; transition: background 0.8s; }
+.on-call { display: flex; align-items: center; gap: 14px; }
+.on-call-line { font: 800 var(--fs-head)/1.1 var(--display); font-stretch: 80%; }
+.tv-surface .on-call-big { font-size: var(--fs-hero); }
+.on-pips { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.on-pips li { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--surface-2); color: var(--dim); transition: background 0.3s, color 0.3s, transform 0.3s var(--spring); }
+.on-pips li.done { opacity: 0.45; }
+.on-pips li.now { background: var(--accent); color: var(--accent-ink); transform: scale(1.18); }
+.tv-surface .on-pips li { width: 4vw; height: 4vw; border-radius: 1.2vw; }
+
+/* the role card */
+.on-role { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(100%, 340px); padding: 22px 22px 20px; border-radius: 26px; background: color-mix(in oklab, var(--tc) 20%, var(--surface-2)); box-shadow: 0 24px 44px -24px rgba(0, 0, 0, 0.9); animation: on-flip 0.6s var(--ease) both; }
+@keyframes on-flip { from { opacity: 0; transform: perspective(900px) rotateY(80deg); } }
+.on-role.on-small { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 12px; padding: 12px 18px; border-radius: 20px; animation: none; }
+.on-role.on-small .on-role-line, .on-role.on-small .on-role-team { display: none; }
+.on-disc { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--tc); color: #0b0812; }
+.on-small .on-disc { width: 38px; height: 38px; }
+.on-role-tag { color: var(--dim); font-size: var(--fs-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.on-role-name { font: 800 clamp(34px, 11vw, 46px)/1 var(--display); font-stretch: 78%; letter-spacing: -0.02em; }
+.on-small .on-role-name { font-size: 26px; }
+.on-role-team { font-size: var(--fs-meta); font-weight: 700; color: var(--tc); }
+.on-role-line { font-size: var(--fs-body); color: var(--dim); max-width: 26ch; }
+
+/* what you saw */
+.on-seen { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: min(100%, 340px); }
+.on-seen li { padding: 12px 16px; border-radius: 16px; background: var(--surface-2); text-align: left; }
+.on-seen li span { display: block; }
+.on-seen b { color: var(--accent); font-weight: 800; }
+
+/* roles in play */
+.on-deck { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; max-width: 560px; }
+.tv-surface .on-deck { max-width: 70vw; gap: 0.7vw; }
+.on-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 14px; background: var(--surface-2); font-size: var(--fs-meta); font-weight: 700; }
+.on-chip .on-glyph { color: var(--tc); }
+.on-chip b { color: var(--dim); }
+
+/* picking */
+.on-pairs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.on-pairs .pick { min-width: 96px; justify-content: center; }
+.on-swap { display: grid; gap: 14px; width: 100%; }
+.on-tick { position: relative; cursor: pointer; }
+.on-tick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.on-tick:has(input:checked) { background: var(--accent); color: var(--accent-ink); }
+
+/* the replay board */
+.on-board { display: grid; gap: 14px; width: min(100%, 560px); }
+.tv-surface .on-board { width: min(92vw, 1100px); gap: 1.6vw; }
+.on-seats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tv-surface .on-seats { gap: 1vw; }
+.on-seat { display: grid; justify-items: center; gap: 6px; width: calc(50% - 5px); max-width: 180px; padding: 10px 8px; border-radius: 18px; background: var(--surface-2); }
+.tv-surface .on-seat { width: 15vw; max-width: none; padding: 1vw; border-radius: 1.4vw; gap: 0.5vw; }
+.on-seat-name { font-weight: 700; font-size: var(--fs-body); }
+.on-mid { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; justify-content: center; }
+.on-mid li { flex: 1; max-width: 170px; }
+.tv-surface .on-mid { gap: 1vw; }
+.tv-surface .on-mid li { max-width: 15vw; }
+.tv-surface .on-mini { padding: 0.8vw 0.4vw; border-radius: 1.2vw; }
+.tv-surface .on-mini b { font-size: 1.7vw; }
+.tv-surface .on-seat-name { font-size: 1.7vw; }
+.on-mini { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; padding: 8px 6px; border-radius: 14px; background: color-mix(in oklab, var(--tc) 22%, var(--surface-3)); color: var(--text); transition: background 0.4s, transform 0.4s var(--spring); }
+.on-mini .on-glyph { color: var(--tc); }
+.on-mini b { font-size: var(--fs-body); }
+.on-mini i { font-style: normal; font-size: var(--fs-meta); color: var(--dim); }
+.on-mini.is-moved { background: var(--tc); color: #0b0812; transform: scale(1.06); }
+.on-mini.is-moved .on-glyph, .on-mini.is-moved i { color: #0b0812; }
+.on-mini.is-out { opacity: 0.5; text-decoration: line-through; }
+
+/* votes and verdict */
+.on-votes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: min(100%, 460px); }
+.tv-surface .on-votes { width: 50vw; gap: 0.8vw; }
+.on-votes li { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px; background: var(--surface-2); font-weight: 700; }
+.on-count { margin-left: auto; min-width: 30px; text-align: center; padding: 2px 10px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); }
+.on-verdict { display: grid; gap: 6px; justify-items: center; }
+.on-headline { margin: 0; }
+.on-win-village { color: var(--good); }
+.on-win-wolves { color: #ff5d73; }
+.on-win-jester { color: #b197fc; }
+.on-chain { margin: 0; color: var(--dim); font-weight: 700; }
+.on-replay .scores { width: min(100%, 460px); }
+.tv-surface .on-replay .scores { width: 50vw; }

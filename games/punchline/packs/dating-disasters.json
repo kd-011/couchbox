@@ -1,0 +1,211 @@
+{
+  "id": "dating-disasters",
+  "title": "Dating Disasters",
+  "emoji": "💘",
+  "blurb": "First dates, bad bios and the ick.",
+  "tags": [
+    "dating",
+    "romance"
+  ],
+  "order": 50,
+  "content": {
+    "prompts": [
+      {
+        "id": "dt01",
+        "text": "The worst opening line on a dating app"
+      },
+      {
+        "id": "dt02",
+        "text": "A terrible first date location"
+      },
+      {
+        "id": "dt03",
+        "text": "What your dating profile should honestly say"
+      },
+      {
+        "id": "dt04",
+        "text": "The worst thing to bring up on a first date"
+      },
+      {
+        "id": "dt05",
+        "text": "Something that gives you the ick immediately"
+      },
+      {
+        "id": "dt06",
+        "text": "The worst way to meet your partner's parents"
+      },
+      {
+        "id": "dt07",
+        "text": "A rejected pet name for your partner"
+      },
+      {
+        "id": "dt08",
+        "text": "What your date is thinking while you are explaining your job"
+      },
+      {
+        "id": "dt09",
+        "text": "The worst gift to receive on Valentine's Day"
+      },
+      {
+        "id": "dt10",
+        "text": "A very bad excuse to end a date early"
+      },
+      {
+        "id": "dt11",
+        "text": "The most red flag thing to say about your ex"
+      },
+      {
+        "id": "dt12",
+        "text": "The worst item to find in your date's house"
+      },
+      {
+        "id": "dt13",
+        "text": "A terrible slogan for a matchmaking service"
+      },
+      {
+        "id": "dt14",
+        "text": "Something not to do on a first date"
+      },
+      {
+        "id": "dt15",
+        "text": "The worst thing to mention in a wedding vow"
+      },
+      {
+        "id": "dt16",
+        "text": "What your date's profile photo is hiding"
+      },
+      {
+        "id": "dt17",
+        "text": "The worst song to be playing when you propose"
+      },
+      {
+        "id": "dt18",
+        "text": "A bad name for a couples' therapy business"
+      },
+      {
+        "id": "dt19",
+        "text": "Something your partner does that you pretend not to notice"
+      },
+      {
+        "id": "dt20",
+        "text": "The worst place to get dumped"
+      },
+      {
+        "id": "dt21",
+        "text": "A rejected dating app for niche interests"
+      },
+      {
+        "id": "dt22",
+        "text": "What the voice in your head says before sending the double text"
+      },
+      {
+        "id": "dt23",
+        "text": "Something you should never say on a first anniversary"
+      },
+      {
+        "id": "dt24",
+        "text": "The worst way to say I love you for the first time"
+      },
+      {
+        "id": "dt25",
+        "text": "A very suspicious thing to say about your last relationship"
+      },
+      {
+        "id": "dt26",
+        "text": "The worst thing to post about your partner online"
+      },
+      {
+        "id": "dt27",
+        "text": "What the wingman actually says to the stranger"
+      },
+      {
+        "id": "dt28",
+        "text": "A terrible couples' costume idea"
+      },
+      {
+        "id": "dt29",
+        "text": "Something to say when your date shows up as a catfish"
+      },
+      {
+        "id": "dt30",
+        "text": "The worst thing to say at a wedding when asked to give a toast"
+      },
+      {
+        "id": "dt31",
+        "text": "A dating deal-breaker that nobody admits to"
+      },
+      {
+        "id": "dt32",
+        "text": "The most awkward thing to say during the toast at your own wedding"
+      },
+      {
+        "id": "dt33",
+        "text": "The worst nickname your partner could give you"
+      },
+      {
+        "id": "dt34",
+        "text": "What you whisper to your ex after you have been drinking"
+      },
+      {
+        "id": "dt35",
+        "text": "The worst age to propose"
+      },
+      {
+        "id": "dt36",
+        "text": "What the bridesmaid says in the toilet before the vows"
+      },
+      {
+        "id": "dt37",
+        "text": "A terrible thing to say to a stranger at a bar"
+      },
+      {
+        "id": "dt38",
+        "text": "The most cringe thing to put in your bio"
+      },
+      {
+        "id": "dt39",
+        "text": "A good reason to swipe left on yourself"
+      },
+      {
+        "id": "dt40",
+        "text": "The worst thing to scream during sex",
+        "spicy": true
+      },
+      {
+        "id": "dt41",
+        "text": "Something you would only tell your partner after three drinks",
+        "spicy": true
+      },
+      {
+        "id": "dt42",
+        "text": "A really bad idea for a first date that is basically a booty call",
+        "spicy": true
+      },
+      {
+        "id": "dt43",
+        "text": "The most awkward thing to find out about your partner's past",
+        "spicy": true
+      },
+      {
+        "id": "dt44",
+        "text": "The worst place to be caught kissing",
+        "spicy": true
+      },
+      {
+        "id": "dt45",
+        "text": "Something that ruins the mood instantly",
+        "spicy": true
+      },
+      {
+        "id": "dt46",
+        "text": "A rejected name for a very adult toy",
+        "spicy": true
+      },
+      {
+        "id": "dt47",
+        "text": "What your most dangerous ex still has saved on their phone",
+        "spicy": true
+      }
+    ]
+  }
+}

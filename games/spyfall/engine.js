@@ -1,6 +1,6 @@
 // Spyfall: everyone except the Spy shares a secret location and gets a role
 // there. The Spy only knows they're the Spy. Phases:
-// reveal -> discuss -> vote -> spyLastChance (conditional) -> result -> (nextRound) reveal ...
+// reveal -> go (count-in) -> discuss -> vote -> spyLastChance (conditional) -> result -> (nextRound) reveal ...
 //
 // Secrecy model: state.location and state.roles are dealt at the top of the
 // round and never appear in a view until the vote actually catches the Spy
@@ -53,6 +53,9 @@ export const curated = { itemLabel: 'location', minItems: 10 };
 const ids = (state) => state.players.map((p) => p.id);
 const inGame = (state, id) => state.players.some((p) => p.id === id);
 
+// 3, 2, 1, Go on every screen before the first question.
+const GO_MS = 4000;
+
 function dealLocation(state, ctx) {
   const locs = ctx.content.locations;
   const unused = locs.filter((l) => !state.used.includes(l.key));
@@ -75,6 +78,8 @@ function dealLocation(state, ctx) {
   state.votes = {};
   state.accusedId = null;
   state.result = null;
+  // The scores the round starts from, so the result can count the gain up.
+  state.prevScores = Object.fromEntries(theIds.map((id) => [id, state.scores[id] || 0]));
   state.phase = 'reveal';
   stopTimer(state);
 }
@@ -96,6 +101,11 @@ export function init(ctx) {
   };
   dealLocation(state, ctx);
   return state;
+}
+
+function startGo(state, now) {
+  state.phase = 'go';
+  startTimer(state, GO_MS, now, 'goTimeUp');
 }
 
 function startDiscuss(state, now) {
@@ -180,12 +190,16 @@ export function act(state, a, ctx) {
       if (state.phase !== 'reveal') return fail('Cards are already dealt.');
       if (!inGame(state, from)) return fail('You are not in this round.');
       state.seen[from] = true;
-      if (ids(state).every((id) => state.seen[id])) startDiscuss(state, ctx.now);
+      if (ids(state).every((id) => state.seen[id])) startGo(state, ctx.now);
       return;
     case 'startDiscuss':
       if (!host) return fail('Only the host can do that.');
       if (state.phase !== 'reveal') return fail('Already past the reveal.');
-      startDiscuss(state, ctx.now);
+      startGo(state, ctx.now);
+      return;
+    case 'goTimeUp':
+      if (!a.system) return fail('Only the clock can do that.');
+      if (state.phase === 'go') startDiscuss(state, ctx.now);
       return;
     case 'pause':
     case 'resume':
@@ -290,7 +304,7 @@ export function removePlayer(state, id, ctx) {
   }
   delete state.roles[id];
   if (state.phase === 'reveal' && ids(state).length && ids(state).every((x) => state.seen[x])) {
-    startDiscuss(state, ctx.now);
+    startGo(state, ctx.now);
   } else if (state.phase === 'vote' && state.mode === 'room' && ids(state).length && ids(state).every((x) => state.votes[x])) {
     afterTally(state, tally(state.votes), ctx);
   }
@@ -307,6 +321,7 @@ function common(state) {
     waiting: state.waiting,
     timer: state.timer || null,
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
     seen: ids(state).filter((id) => state.seen[id]),
     voted: ids(state).filter((id) => state.votes[id]),
     locations: state.locations,

@@ -7,7 +7,7 @@ COPY bin ./bin
 COPY lib ./lib
 COPY public ./public
 COPY games ./games
-# Custom packs and the voice cache are the only things this app writes to disk.
+# Custom packs go in /data, room snapshots (so a restart keeps open rooms) in /app/data: keep both on volumes.
 RUN mkdir -p /data /app/data && chown node /data /app/data
 ENV GAMES_HOST=0.0.0.0 GAMES_PACKS_DIR=/data
 USER node

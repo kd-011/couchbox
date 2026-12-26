@@ -1,0 +1,148 @@
+{
+  "id": "gentle-sips",
+  "title": "Gentle Sips",
+  "emoji": "🍵",
+  "blurb": "No races, no pressure. Votes, confessions, pinned rules and a slow waterfall.",
+  "tags": [
+    "easy"
+  ],
+  "order": 10,
+  "content": {
+    "rules": [
+      {
+        "rank": "A",
+        "kind": "social",
+        "title": "Cheers",
+        "text": "Everyone joins in together, nice and slow."
+      },
+      {
+        "rank": "2",
+        "kind": "pick",
+        "title": "You",
+        "text": "The drawer picks someone to pay up."
+      },
+      {
+        "rank": "3",
+        "kind": "self",
+        "title": "Me",
+        "text": "The drawer pays up."
+      },
+      {
+        "rank": "4",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "5",
+        "kind": "point",
+        "title": "Point",
+        "text": "Everyone points at once: the most pointed-at player pays up."
+      },
+      {
+        "rank": "6",
+        "kind": "mate",
+        "title": "Mate",
+        "text": "The drawer picks a mate. When one of you pays up, the other does too."
+      },
+      {
+        "rank": "7",
+        "kind": "waterfall",
+        "title": "Slow Stream",
+        "text": "Everyone joins in from the drawer on. Nobody stops before the player ahead of them."
+      },
+      {
+        "rank": "8",
+        "kind": "trait",
+        "title": "Confess",
+        "text": "Tap Me if it is true for you. Everyone who owns up pays up."
+      },
+      {
+        "rank": "9",
+        "kind": "rhyme",
+        "title": "Rhyme",
+        "text": "Say a word that rhymes, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "10",
+        "kind": "category",
+        "title": "Categories",
+        "text": "Name one in the category, round the table. Repeat one or stall and you pay up."
+      },
+      {
+        "rank": "J",
+        "kind": "rule",
+        "title": "Make a rule",
+        "text": "The drawer makes a rule. Break it and the drawer calls you out. It stays pinned."
+      },
+      {
+        "rank": "Q",
+        "kind": "master",
+        "title": "Question Master",
+        "text": "The drawer is Question Master. Answer one of their questions and you pay up."
+      },
+      {
+        "rank": "K",
+        "kind": "pour",
+        "title": "King",
+        "text": "Pour into the cup. The fourth king drinks it."
+      }
+    ],
+    "categories": [
+      "Things that are cosy",
+      "Cheese on toast toppings",
+      "Things you do on a rainy day",
+      "Hot drinks",
+      "Board games for a lazy night",
+      "Comfort foods",
+      "Things in a blanket fort",
+      "Bedtime stories",
+      "Soft toys",
+      "Things you do on a Sunday",
+      "Things that smell lovely",
+      "Things at a tea party"
+    ],
+    "rhymes": [
+      "tea",
+      "warm",
+      "soft",
+      "calm",
+      "cosy",
+      "sleep",
+      "cup",
+      "bake",
+      "rest",
+      "hug",
+      "quilt",
+      "dream"
+    ],
+    "points": [
+      "Most likely to nap on a Sunday",
+      "Most likely to bake for the whole street",
+      "Most likely to knit a scarf",
+      "Most likely to give the best hug",
+      "Most likely to cry at a kind story",
+      "Most likely to remember everyone's birthday",
+      "Most likely to wear slippers outside",
+      "Most likely to adopt a stray",
+      "Most likely to share their umbrella",
+      "Most likely to be the calm one",
+      "Most likely to bring soup when you are sick",
+      "Most likely to tuck someone in"
+    ],
+    "traits": [
+      "I have fallen asleep on the couch in the afternoon",
+      "I have kept a childhood toy",
+      "I have cried at something kind",
+      "I have baked something and burnt it",
+      "I have worn pyjamas all day",
+      "I have hugged a stranger",
+      "I have talked to a pet for an hour",
+      "I have stayed in on purpose when I was invited out",
+      "I have sent a kind message out of nowhere",
+      "I have wrapped a gift badly",
+      "I have hidden a snack for later",
+      "I have read the same chapter twice"
+    ]
+  }
+}

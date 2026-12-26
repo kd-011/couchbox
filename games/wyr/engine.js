@@ -74,6 +74,7 @@ function deal(state, ctx) {
   state.pair = pairs[idx];
   state.picks = {};
   state.audiencePicks = {};
+  state.prevScores = Object.fromEntries(ids(state).map((id) => [id, state.scores[id] || 0]));
   state.result = null;
   state.phase = 'vote';
 }
@@ -87,6 +88,7 @@ export function init(ctx) {
     used: [],
     picks: {},
     scores: {},
+    prevScores: {},
     result: null,
     final: null,
     mode: ctx.mode,
@@ -155,8 +157,11 @@ function resolve(state) {
 }
 
 function finish(state) {
+  const board = leaderboard(state, ids(state));
+  const best = board.length ? board[0].score : 0;
   state.final = {
-    board: leaderboard(state, ids(state)),
+    board,
+    winners: best > 0 ? board.filter((r) => r.score === best).map((r) => r.id) : [],
     teamBoard: state.teams ? teamLeaderboard(state, state.teams) : null,
     rounds: state.round,
   };
@@ -256,6 +261,7 @@ function common(state) {
     // Who still has to pick (never which side anyone picked).
     pending: state.phase === 'vote' ? ids(state).filter((id) => !state.picks[id]) : [],
     scores: leaderboard(state, ids(state)),
+    prevScores: state.prevScores,
     reveal: state.phase === 'reveal' ? state.result : null,
     final: state.final,
     teams: state.teams,

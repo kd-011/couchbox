@@ -19,9 +19,18 @@
     <h2>What is stored</h2>
     <ul>
       <li><strong>One-phone games</strong> stay on your device (in your browser's local storage) so a refresh doesn't lose your game. Nothing is sent anywhere.</li>
-      <li><strong>Rooms</strong> (everyone on their own phone) keep the names you type and the game in progress in the server's memory only. There is no database. A room is deleted 15 minutes after everyone leaves, after 3 hours without activity, or whenever the server restarts.</li>
+      <li><strong>Rooms</strong> (everyone on their own phone) keep the names you type and the game in progress on the server, in plain files that let a room survive a restart. There is no database. A room is deleted 15 minutes after everyone leaves or after 3 hours without activity.</li>
       <li>Your browser keeps a random room key so you can rejoin after a refresh. Clearing site data removes it.</li>
       <li>The server keeps short operational logs (room created or closed, errors) without names or IP addresses.</li>
+    </ul>
+    <h2>The crew record</h2>
+    <p>Phones that play in a room are remembered, so a night's scores add up over time. There are no accounts: your phone keeps a random key, and this server keeps a small file for you that the key unlocks.</p>
+    <ul>
+      <li><strong>What is kept:</strong> your name, face and colour, and your record: games played, wins, placement points, nights won, sips and shots taken, and your best score in each game. Nothing else, and no key is stored as is, only a scrambled copy.</li>
+      <li><strong>Where it lives:</strong> plain files in the server's data folder. It never leaves that machine: it is not sent to anyone, not shared, and not public. A phone joins the crew by sitting at a table with someone already in it (the first phone on a fresh server starts it); hosting a room or joining a stranger's room does not. Only phones in the crew can see the crew's names and records.</li>
+      <li><strong>One-phone (pass-and-play) games are never recorded.</strong> They run in your browser and never reach the server, and a name typed on a shared phone cannot be tied to a person.</li>
+      <li><strong>Delete it:</strong> open Crew from the home page, open your card and tap Delete my record. It is gone at once, and this phone stops being remembered until you ask it to be. The host of a room can also delete one player's record from that player's menu. Clearing your browser data only forgets the key on your phone; the file stays until you delete it or ask the host to.</li>
+      <li><strong>A new phone:</strong> to use your record on another phone, get a one-use code from the old one (Crew, Add another phone).</li>
     </ul>
     <h2>Drinking variants</h2>
     <p>Drinking versions are for adults of legal drinking age. Every drink prompt is a suggestion: swap any sip for water or a forfeit. Nobody has to drink, and nobody should drive. Look after each other.</p>

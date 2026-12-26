@@ -77,6 +77,7 @@
 @keyframes fo-truth { 0% { opacity: 0; transform: scale(1.25) rotate(-2deg); } 60% { opacity: 1; transform: scale(0.98); } 100% { transform: none; } }
 .fo-truth-h { display: inline-flex; align-items: center; gap: 6px; font: 800 14px var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
 .fo-truth-text { font-size: 30px; }
+.fo-truth-text .mt-reveal-cover { min-height: 0; font-size: 0.8em; border-radius: 14px; padding: 4px 0; }
 .fo-truth .fo-lie-meta { color: var(--good-ink); }
 .fo-truth .fo-fooled .av { box-shadow: 0 0 0 2px var(--good); }
 .fo-truth .fo-pts { background: rgba(0, 0, 0, 0.16); color: inherit; }
@@ -104,8 +105,11 @@
 .tv-surface .fo-lie, .tv-surface .fo-truth { padding: 1.2vw 1.6vw; border-radius: 1.6vw; gap: 0.6vw; }
 .tv-surface .fo-lie-text { font-size: 2.2vw; }
 .tv-surface .fo-truth-text { font-size: 2.8vw; }
-.tv-surface .fo-lie-meta, .tv-surface .fo-dud { font-size: 1.15vw; }
+.tv-surface .fo-lie-meta, .tv-surface .fo-dud { font-size: 1.2vw; }
 .tv-surface .fo-truth-h { font-size: 1.2vw; }
 .tv-surface .fo-pts { font-size: 1.3vw; }
 .tv-surface .fo-perfect { font-size: 2.6vw; }
 .tv-surface .fo-final-winner h2 { font-size: 6vw; }
+
+/* the shared reveal's cover scales up as it lifts: clip it so a phone never wobbles sideways */
+.fo-truth-text .mt-reveal { overflow-x: clip; }

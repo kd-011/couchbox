@@ -1,4 +1,4 @@
-// The home page in a real browser: the card list, the search and the two
+// The home page in a real browser: the card list, the search and the one
 // filter rows, Surprise me, Party Night, the join field, the jump-back-in
 // strip, the loading and failure states, no overflow at 390 / 768 / 1440,
 // 44px targets, and screenshots.
@@ -100,9 +100,9 @@ for (const size of Object.keys(SIZES)) {
   await page.goBack();
   await page.locator('a.deck').first().waitFor();
 
-  // Party Night explains itself and leads into a game.
+  // Party Night opens the game picker in one tap.
   await page.locator('#night').click();
-  await page.locator('.sheet-wrap.open [data-value="pick"]').waitFor();
+  await page.locator('.sheet-wrap.open .pick-games [data-value]').first().waitFor();
   await shot(page, size, 'night');
   await page.keyboard.press('Escape');
   await page.locator('.sheet-wrap.open').waitFor({ state: 'detached' });

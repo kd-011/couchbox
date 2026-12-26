@@ -15,6 +15,7 @@ import { runPassGame, startPassGame, savedPassGame, clearPassGame } from './pass
 import { runRoom, recentRoom, NAME_KEY, FACE_KEY } from './room.js';
 import * as nightui from './nightui.js';
 import { runTv } from './tv.js';
+import { runCrew, crewToken } from './crew.js';
 import { showOnTv } from './tvcast.js';
 import './install.js'; // captures beforeinstallprompt from the first load
 import * as sfx from './sfx.js';
@@ -81,6 +82,11 @@ async function route() {
   if (parts[0] === 'play') {
     document.title = 'Games';
     cleanup = await runPassGame(app, { onExit: () => navigate('#/'), menu: gameMenu, rules: rulesSheet });
+    return;
+  }
+  if (parts[0] === 'crew') {
+    document.title = 'Crew: Games';
+    cleanup = runCrew(app, { navigate });
     return;
   }
   if (parts[0] === 'new' && parts[1]) return renderStart(parts[1], parts[2], parts[3]);
@@ -170,6 +176,7 @@ const VIBE_CHIPS = [
   { id: 'silly', label: 'Silly', fits: (g) => g.vibes.includes('silly') },
 ];
 const LAST_KEY = 'games.last';
+const LAST_MODE_KEY = 'games.lastMode';
 
 const lenText = (g) => (g.minutes ? `${g.minutes[0] === g.minutes[1] ? g.minutes[0] : `${g.minutes[0]}-${g.minutes[1]}`} min` : '');
 
@@ -203,9 +210,10 @@ async function renderHome() {
         <h1 class="wordmark">Games</h1>
         <p class="home-pitch">Party and drinking games for one phone, or everyone's.</p>
       </div>
-      ${ui.soundButton()}
+      <div class="home-icons"><a class="icon-btn" href="#/crew" aria-label="Crew" title="Crew">${ui.icon('users')}</a>${ui.soundButton()}</div>
     </header>
     <main>
+    <div id="resume"></div>
     <section class="home-hero" aria-label="Start playing">
       <div class="home-go">
         <button type="button" class="btn btn-amber btn-xl" id="surprise">${ui.icon('shuffle', 22)}<span>Surprise me<small id="surprise-for"></small></span></button>
@@ -220,14 +228,13 @@ async function renderHome() {
         <p class="field-error" id="join-err" role="alert"></p>
       </form>
     </section>
-    <div id="resume"></div>
     <div class="home-tools">
       <div class="home-search">${ui.icon('search', 20)}<input id="home-search" type="search" class="input" placeholder="Search games" aria-label="Search games" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
-      <div class="home-filters">
+      <div class="home-chips">
         <div class="home-filter" role="radiogroup" aria-label="How many players">
-          <span class="home-filter-label">${ui.icon('users', 16)}</span>
-          ${FILTERS.map((f) => chip('filter', f.id, f.label, f.id === count)).join('')}
+          ${FILTERS.map((f) => chip('filter', f.id, f.id === 'all' ? `${ui.icon('users', 16)} ${f.label}` : f.label, f.id === count)).join('')}
         </div>
+        <span class="chip-sep" aria-hidden="true"></span>
         <div class="home-filter" role="group" aria-label="What kind of game">
           ${VIBE_CHIPS.map((v) => chip('vibe', v.id, v.label, v.id === vibe, 'toggle')).join('')}
         </div>
@@ -295,7 +302,7 @@ async function renderHome() {
     for (const c of document.querySelectorAll('[data-filter]')) { const on = c.dataset.filter === state.count; c.classList.toggle('on', on); c.setAttribute('aria-checked', String(on)); }
     for (const c of document.querySelectorAll('[data-vibe]')) { const on = c.dataset.vibe === state.vibe; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }
   };
-  document.querySelector('.home-filters').addEventListener('click', (e) => {
+  document.querySelector('.home-chips').addEventListener('click', (e) => {
     const b = e.target.closest('[data-filter], [data-vibe]');
     if (!b) return;
     if (b.dataset.filter) {
@@ -342,9 +349,7 @@ async function renderHome() {
   });
   document.getElementById('night').addEventListener('click', async () => {
     ui.haptic('tap');
-    const v = await ui.sheet({ title: 'Party Night', className: 'sheet-night', body: nightHTML() });
-    if (v !== 'pick') return;
-    const id = await nightui.pickGameSheet('Start the night with', list);
+    const id = await nightui.pickGameSheet('Party Night', list, { lead: 'Scores, sips and shots carry across every game. Start with:' });
     if (id) navigate(`#/new/${id}`);
   });
 }
@@ -357,16 +362,6 @@ function surpriseHTML(g, more) {
       ${more ? `<button type="button" class="btn btn-secondary" data-value="again">${ui.icon('shuffle', 18)} Another one</button>` : ''}
     </div>
   </div>`;
-}
-
-function nightHTML() {
-  return `<p class="sheet-text">Play a few games in a row and keep one running score. Sips, shots and wins carry across every game.</p>
-    <ol class="night-steps">
-      <li><span><b>Start any game</b> on one phone or in a room.</span></li>
-      <li><span><b>Line up the next ones</b> from the lobby, or pick between games on one phone.</span></li>
-      <li><span><b>Standings after each game</b>, then awards and a shareable recap at the end.</span></li>
-    </ol>
-    <div class="sheet-actions"><button type="button" class="btn btn-primary btn-xl" data-value="pick">${ui.icon('play', 22)} Pick the first game</button></div>`;
 }
 
 // "Jump back in": a one-phone game to resume, the room you were in, and
@@ -386,7 +381,9 @@ function renderResume(list) {
       <button class="icon-btn" id="resume-x" aria-label="Discard that game" title="Discard that game">${ui.icon('close', 18)}</button></div>`);
   }
   if (room) cards.push(`<div class="jump-item"><a class="jump-main" href="/r/${ui.esc(room.code)}">${ui.icon('phones', 24)}<span><b>Back to room ${ui.esc(room.code)}</b><small>Still open</small></span></a></div>`);
-  if (last && !(pass && pass.gameId === last.id)) cards.push(`<div class="jump-item"><a class="jump-main" href="/#/new/${ui.esc(last.id)}" style="${list ? ui.themeVars(last) : ''}">${ico(list ? last : null, 28)}<span><b>${ui.esc(last.name)}</b><small>Play again</small></span></a></div>`);
+  // Hosted last time and the name is saved: one tap opens a fresh room in the same tier.
+  const again = last && localStorage.getItem(LAST_MODE_KEY) === 'room' && localStorage.getItem(NAME_KEY);
+  if (last && !(pass && pass.gameId === last.id)) cards.push(`<div class="jump-item"><a class="jump-main" ${again ? `data-again="${ui.esc(last.id)}"` : ''} href="/#/${again ? `host/${ui.esc(last.id)}/${savedTier()}` : `new/${ui.esc(last.id)}`}" style="${list ? ui.themeVars(last) : ''}">${ico(list ? last : null, 28)}<span><b>${again ? `Host ${ui.esc(last.name)} again` : ui.esc(last.name)}</b><small>${again ? 'New room, same tier' : 'Play again'}</small></span></a></div>`);
   box.className = cards.length ? 'jump' : '';
   box.innerHTML = cards.length ? `<h2 class="visually-hidden">Jump back in</h2>${cards.join('')}` : '';
   const x = box.querySelector('#resume-x');
@@ -534,6 +531,8 @@ async function renderStart(id, mode, variant) {
 
   document.getElementById('rules').addEventListener('click', () => rulesSheet(id, meta.name));
   wirePackButton(app, meta);
+  // A first-time host types straight away: the name is the only thing between the card and the room.
+  document.getElementById('host-name')?.focus({ preventScroll: true });
   const line = document.getElementById('tier-line');
   document.querySelector('.tiers').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-tier]');
@@ -574,11 +573,13 @@ async function renderStart(id, mode, variant) {
       return;
     }
     localStorage.setItem(NAME_KEY, n);
+    localStorage.setItem(LAST_MODE_KEY, 'room');
     e.currentTarget.classList.add('busy');
     ui.haptic('success');
     navigate(`#/host/${meta.id}/${tier}`);
   });
   document.getElementById('go-pass')?.addEventListener('click', () => {
+    localStorage.setItem(LAST_MODE_KEY, 'pass');
     ui.haptic('tap');
     navigate(`#/new/${meta.id}/pass/${tier}`);
   });
@@ -616,6 +617,7 @@ function renderRoomSetup(meta, variant) {
     const n = input.value.trim();
     if (!n) { err.textContent = 'Type your name so your mates know who is hosting.'; input.setAttribute('aria-invalid', 'true'); ui.haptic('warn'); input.focus(); return; }
     localStorage.setItem(NAME_KEY, n);
+    localStorage.setItem(LAST_MODE_KEY, 'room');
     navigate(`#/host/${meta.id}/${variant}`);
   });
 }
@@ -626,7 +628,7 @@ function renderCreating(id, variant) {
   const name = localStorage.getItem(NAME_KEY);
   if (!name || !TIERS.includes(variant)) return navigate(`#/new/${id}`);
   const pack = packFor(id);
-  cleanup = runRoom(app, { create: { gameId: id, variant, name, avatar: savedFace(), options: {}, shotCap: shotCapPref(), packCode: pack ? pack.code : null } }, { navigate, menu: gameMenu, rules: rulesSheet });
+  cleanup = runRoom(app, { create: { gameId: id, variant, name, avatar: savedFace(), options: {}, shotCap: shotCapPref(), packCode: pack ? pack.code : null, crew: crewToken() || undefined } }, { navigate, menu: gameMenu, rules: rulesSheet });
 }
 
 /* pass-and-play set-up */
@@ -803,6 +805,7 @@ async function gameMenu(ctx) {
     items.push(['tv', 'tv', 'Show on TV']);
     items.push(['players', 'users', 'Players and host']);
     items.push(['react', 'smile', 'React']);
+    items.push(['remote', ctx.remote ? 'tv' : 'eyeOff', ctx.remote ? 'I can see the TV' : "I can't see the TV", false, ctx.remote ? 'Back to the TV on the wall' : 'Shows it in your game']);
     if (ctx.isHost && ctx.inGame) {
       items.push(['restart', 'refresh', 'Restart game']);
       items.push(['lobby', 'back', 'Back to lobby']);

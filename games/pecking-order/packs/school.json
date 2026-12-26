@@ -1,0 +1,219 @@
+{
+  "id": "school",
+  "title": "School Days",
+  "emoji": "🎒",
+  "blurb": "Canteens, excursions and the long walk to detention.",
+  "tags": [
+    "school"
+  ],
+  "order": 110,
+  "content": {
+    "themes": [
+      {
+        "topic": "School lunch items",
+        "low": "Grim",
+        "high": "Elite"
+      },
+      {
+        "topic": "Teachers",
+        "low": "Grumpy",
+        "high": "Legendary"
+      },
+      {
+        "topic": "Excuses for no homework",
+        "low": "Obvious",
+        "high": "Believable"
+      },
+      {
+        "topic": "School camp activities",
+        "low": "Torture",
+        "high": "Heaven"
+      },
+      {
+        "topic": "Playground games",
+        "low": "Dull",
+        "high": "Epic"
+      },
+      {
+        "topic": "Detention reasons",
+        "low": "Silly",
+        "high": "Legendary"
+      },
+      {
+        "topic": "Uniforms",
+        "low": "Itchy",
+        "high": "Comfortable"
+      },
+      {
+        "topic": "School bags",
+        "low": "Heavy",
+        "high": "Light"
+      },
+      {
+        "topic": "Assemblies",
+        "low": "Painful",
+        "high": "Pleasant"
+      },
+      {
+        "topic": "Class pets",
+        "low": "Neglected",
+        "high": "Loved"
+      },
+      {
+        "topic": "Excursion buses",
+        "low": "Smelly",
+        "high": "Fun"
+      },
+      {
+        "topic": "Exam moods",
+        "low": "Calm",
+        "high": "Panic"
+      },
+      {
+        "topic": "Canteen orders",
+        "low": "Boring",
+        "high": "Elite"
+      },
+      {
+        "topic": "School photos",
+        "low": "Tragic",
+        "high": "Frame it"
+      },
+      {
+        "topic": "Pencil cases",
+        "low": "Messy",
+        "high": "Organised"
+      },
+      {
+        "topic": "Substitute teacher",
+        "low": "Doom",
+        "high": "Dream"
+      },
+      {
+        "topic": "School dances",
+        "low": "Painful",
+        "high": "Legendary"
+      },
+      {
+        "topic": "Sports carnival",
+        "low": "Dull",
+        "high": "Dramatic"
+      },
+      {
+        "topic": "Bus rides",
+        "low": "Dull",
+        "high": "Wild"
+      },
+      {
+        "topic": "Class clowns",
+        "low": "Annoying",
+        "high": "Beloved"
+      },
+      {
+        "topic": "Detention activities",
+        "low": "Boring",
+        "high": "Fun"
+      },
+      {
+        "topic": "Snow days",
+        "low": "Normal",
+        "high": "Heaven"
+      },
+      {
+        "topic": "Group projects",
+        "low": "Nightmare",
+        "high": "Smooth"
+      },
+      {
+        "topic": "Locker contents",
+        "low": "Tidy",
+        "high": "Chaos"
+      },
+      {
+        "topic": "Library quiet levels",
+        "low": "Loud",
+        "high": "Silent"
+      },
+      {
+        "topic": "Report card remarks",
+        "low": "Brutal",
+        "high": "Glowing"
+      },
+      {
+        "topic": "Teacher nicknames",
+        "low": "Mild",
+        "high": "Savage"
+      },
+      {
+        "topic": "School trips",
+        "low": "Dull",
+        "high": "Epic"
+      },
+      {
+        "topic": "Homework excuses",
+        "low": "Dull",
+        "high": "Genius"
+      },
+      {
+        "topic": "Whiteboard art",
+        "low": "Poor",
+        "high": "Gallery"
+      },
+      {
+        "topic": "Show and tell items",
+        "low": "Boring",
+        "high": "Spectacular"
+      },
+      {
+        "topic": "First days",
+        "low": "Awkward",
+        "high": "Smooth"
+      },
+      {
+        "topic": "Last days of term",
+        "low": "Slow",
+        "high": "Heaven"
+      },
+      {
+        "topic": "Chalk dust",
+        "low": "Mild",
+        "high": "Choking"
+      },
+      {
+        "topic": "School concerts",
+        "low": "Painful",
+        "high": "Magic"
+      },
+      {
+        "topic": "Canteen queues",
+        "low": "Short",
+        "high": "Endless"
+      },
+      {
+        "topic": "Tuckshop treats",
+        "low": "Boring",
+        "high": "Elite"
+      },
+      {
+        "topic": "Textbook doodles",
+        "low": "Silly",
+        "high": "Masterpiece"
+      },
+      {
+        "topic": "Fire drills",
+        "low": "Dull",
+        "high": "Dramatic"
+      },
+      {
+        "topic": "Lunch swaps",
+        "low": "Unfair",
+        "high": "Perfect"
+      },
+      {
+        "topic": "Exam answers",
+        "low": "Wild guess",
+        "high": "Confident"
+      }
+    ]
+  }
+}

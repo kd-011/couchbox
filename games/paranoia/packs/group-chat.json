@@ -11,7 +11,7 @@
   "content": {
     "questions": [
       {
-        "text": "Who would be most likely to send a voice note that lasts longer than a song?",
+        "text": "If you had to name one of us, who would send a voice note that lasts longer than a song?",
         "spicy": false
       },
       {
@@ -19,7 +19,7 @@
         "spicy": false
       },
       {
-        "text": "Who would be most likely to start a chat with \"so I have news\" and then vanish?",
+        "text": "Which of us would start a chat with \"so I have news\" and then vanish?",
         "spicy": false
       },
       {
@@ -27,19 +27,19 @@
         "spicy": false
       },
       {
-        "text": "Who among us is most likely to mute the chat and miss the entire plan?",
+        "text": "Who here would be the first to mute the chat and miss the entire plan?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to reply \"haha\" to something sad?",
+        "text": "Who in this room would reply \"haha\" to something sad?",
         "spicy": false
       },
       {
-        "text": "Who do you reckon is most likely to use only a thumbs up as a full reply?",
+        "text": "Who's the type to use only a thumbs up as a full reply?",
         "spicy": false
       },
       {
-        "text": "Who's the one most likely to start an argument over what time to meet?",
+        "text": "If you had to name one of us, who would start an argument over what time to meet?",
         "spicy": false
       },
       {
@@ -47,11 +47,11 @@
         "spicy": false
       },
       {
-        "text": "Who is most likely to leave the chat dramatically and rejoin ten minutes later?",
+        "text": "Which of us would leave the chat dramatically and rejoin ten minutes later?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to take a screenshot and send it with no context?",
+        "text": "Who here would be the first to take a screenshot and send it with no context?",
         "spicy": false
       },
       {
@@ -59,15 +59,15 @@
         "spicy": false
       },
       {
-        "text": "Who among us is most likely to rename the chat to something embarrassing?",
+        "text": "Who in this room would rename the chat to something embarrassing?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to post a poll about where to eat and then ignore the result?",
+        "text": "Who's the type to post a poll about where to eat and then ignore the result?",
         "spicy": false
       },
       {
-        "text": "Who do you reckon is most likely to send a voice message in a place where they should be quiet?",
+        "text": "If you had to name one of us, who would send a voice message in a place where they should be quiet?",
         "spicy": false
       },
       {
@@ -75,15 +75,15 @@
         "spicy": false
       },
       {
-        "text": "Who would be most likely to say \"I'm on my way\" while still in bed?",
+        "text": "Which of us would say \"I'm on my way\" while still in bed?",
         "spicy": false
       },
       {
-        "text": "Who is most likely to post \"who's free tonight?\" and then not show up?",
+        "text": "Who here would be the first to post \"who's free tonight?\" and then not show up?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to forget a birthday even with the group chat reminding them?",
+        "text": "Who in this room would forget a birthday even with the group chat reminding them?",
         "spicy": false
       },
       {
@@ -91,11 +91,11 @@
         "spicy": false
       },
       {
-        "text": "Who among us is most likely to get everyone's hopes up about a trip and book nothing?",
+        "text": "Who's the type to get everyone's hopes up about a trip and book nothing?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to change their profile photo twelve times in one week?",
+        "text": "If you had to name one of us, who would change their profile photo twelve times in one week?",
         "spicy": false
       },
       {
@@ -103,19 +103,19 @@
         "spicy": false
       },
       {
-        "text": "Who's the one most likely to write \"lol\" without actually laughing?",
+        "text": "Which of us would write \"lol\" without actually laughing?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to be the group's unofficial news reporter?",
+        "text": "Which of us would be the group's unofficial news reporter?",
         "spicy": false
       },
       {
-        "text": "Who is most likely to post the same joke twice?",
+        "text": "Who in this room would post the same joke twice?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to send a message and then immediately delete it for everyone?",
+        "text": "Who's the type to send a message and then immediately delete it for everyone?",
         "spicy": false
       },
       {
@@ -123,7 +123,7 @@
         "spicy": false
       },
       {
-        "text": "Who among us is most likely to say \"just the one\" and message at 4am?",
+        "text": "If you had to name one of us, who would say \"just the one\" and message at 4am?",
         "spicy": false
       },
       {
@@ -131,19 +131,19 @@
         "spicy": false
       },
       {
-        "text": "Who do you reckon is most likely to post a throwback photo nobody asked for?",
+        "text": "Which of us would post a throwback photo nobody asked for?",
         "spicy": false
       },
       {
-        "text": "Who's the one most likely to have a hundred unread messages and never open them?",
+        "text": "Who here would be the first to have a hundred unread messages and never open them?",
         "spicy": false
       },
       {
-        "text": "Who would be most likely to accidentally like a two-year-old photo while scrolling someone's profile?",
+        "text": "Who in this room would accidentally like a two-year-old photo while scrolling someone's profile?",
         "spicy": false
       },
       {
-        "text": "Who is most likely to start a side chat about the main chat?",
+        "text": "Who's the type to start a side chat about the main chat?",
         "spicy": false
       },
       {
@@ -151,7 +151,7 @@
         "spicy": false
       },
       {
-        "text": "Who would be most likely to send a dramatic goodbye message before going on holiday?",
+        "text": "If you had to name one of us, who would send a dramatic goodbye message before going on holiday?",
         "spicy": false
       },
       {
@@ -163,28 +163,48 @@
         "spicy": false
       },
       {
-        "text": "Who would be most likely to answer a question nobody asked?",
+        "text": "Which of us would answer a question nobody asked?",
         "spicy": false
       },
       {
-        "text": "Who do you reckon is most likely to reply with a gif instead of an actual answer?",
+        "text": "Who here would be the first to reply with a gif instead of an actual answer?",
         "spicy": false
       },
       {
-        "text": "Who's the one most likely to send a flirty message to the wrong chat?",
+        "text": "Who in this room would send a flirty message to the wrong chat?",
         "spicy": true
       },
       {
-        "text": "Who would be most likely to have a secret chat with just one person from this group?",
+        "text": "Who's the type to have a secret chat with just one person from this group?",
         "spicy": true
       },
       {
-        "text": "Who is most likely to screenshot a private message and share it?",
+        "text": "If you had to name one of us, who would screenshot a private message and share it?",
         "spicy": true
       },
       {
         "text": "Who would be most likely to send a risky text and then say \"ignore that\"?",
         "spicy": true
+      },
+      {
+        "text": "Who would you trust to keep a secret in this chat?",
+        "spicy": false
+      },
+      {
+        "text": "Whose voice notes are always over two minutes?",
+        "spicy": false
+      },
+      {
+        "text": "Who has the most muted conversations on their phone?",
+        "spicy": false
+      },
+      {
+        "text": "Who would you ask to write the group's apology message?",
+        "spicy": false
+      },
+      {
+        "text": "Whose reply speed is a mystery to all of us?",
+        "spicy": false
       }
     ]
   }

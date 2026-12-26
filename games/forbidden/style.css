@@ -1,0 +1,100 @@
+/* Forbidden: the card is the show. A target word in the game colour on top,
+   five forbidden words under it. Whoever holds the card reads it; the team
+   buzzing taps the words they hear. Teams are fills, never outlines. */
+
+.fb-teams { display: flex; gap: 8px; width: 100%; margin-bottom: 2px; }
+.fb-team {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 12px 8px 8px; border-radius: 18px;
+  background: var(--surface); color: var(--dim); transition: background 0.3s var(--ease), color 0.3s, transform 0.3s var(--ease);
+}
+.fb-team.active { background: var(--c); color: #0b0812; transform: translateY(-2px); box-shadow: var(--press), 0 14px 28px -16px var(--c); }
+.fb-team.active .av { box-shadow: 0 0 0 3px #0b0812; }
+.fb-team-name { font: 800 17px/1.05 var(--display); font-stretch: 86%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-team-score { margin-left: auto; font: 800 28px/1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; }
+
+.fb-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; width: 100%; }
+.fb-you { font: 800 clamp(34px, 10vw, 46px)/0.95 var(--display); font-stretch: 80%; letter-spacing: -0.03em; text-wrap: balance; animation: fb-slam 0.5s var(--spring) both; }
+.fb-team-line { font: 800 20px var(--display); font-stretch: 86%; color: var(--c); }
+.fb-up { animation: fb-bob 2.6s ease-in-out infinite; }
+.fb-who { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+@keyframes fb-bob { 50% { transform: translateY(-6px) rotate(3deg); } }
+@keyframes fb-slam { from { opacity: 0; transform: scale(1.4) rotate(-3deg); } }
+
+/* the turn */
+.fb-turn { flex: 1; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; min-height: 0; width: 100%; }
+.fb-top { display: flex; align-items: center; gap: 12px; width: 100%; }
+.fb-top .cd { font: 800 34px var(--display); font-stretch: 80%; color: var(--text); font-variant-numeric: tabular-nums; }
+.fb-top .cd.urgent { color: var(--bad); }
+.fb-counts { display: flex; gap: 14px; margin-left: auto; color: var(--dim); font-weight: 650; }
+.fb-stage .fb-counts { margin-left: 0; }
+.fb-count b { font: 800 26px var(--display); font-stretch: 80%; margin-right: 4px; color: var(--text); }
+.fb-count.good b { color: var(--good); }
+.fb-count.bad b { color: var(--bad); }
+.fb-of { font: 800 18px var(--display); color: var(--dim); margin-right: 4px; }
+
+.fb-card { width: 100%; max-width: 520px; border-radius: 26px; background: var(--surface-2); overflow: hidden; box-shadow: var(--press); }
+.fb-pull-0 { animation: fb-pull-a 0.42s var(--spring) both; }
+.fb-pull-1 { animation: fb-pull-b 0.42s var(--spring) both; }
+@keyframes fb-pull-a { from { opacity: 0; transform: translateY(36px) rotate(-4deg) scale(0.92); } }
+@keyframes fb-pull-b { from { opacity: 0; transform: translateY(36px) rotate(-4deg) scale(0.92); } }
+.fb-target {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 96px; padding: 18px 14px; border: 0;
+  background: var(--accent); color: var(--accent-ink); text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+  font: 800 clamp(34px, 11vw, 54px)/0.95 var(--display); font-stretch: 78%; letter-spacing: -0.03em; text-transform: uppercase;
+}
+button.fb-target { transition: filter 0.15s var(--ease), transform 0.15s var(--ease); }
+button.fb-target:active { transform: scale(0.97); filter: brightness(0.85); }
+.fb-words { list-style: none; margin: 0; padding: 10px; display: grid; gap: 6px; }
+.fb-word {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; padding: 6px 10px; border: 0; border-radius: 14px;
+  background: var(--surface-3); color: var(--bad); text-transform: uppercase; letter-spacing: -0.01em;
+  font: 800 24px/1 var(--display); font-stretch: 82%;
+}
+button.fb-word { color: var(--text); box-shadow: var(--press); cursor: pointer; transition: transform 0.12s var(--ease), background 0.15s var(--ease), color 0.15s; }
+button.fb-word:active { transform: scale(0.95); background: var(--bad); color: #fff; }
+.fb-actions { display: flex; gap: 10px; width: 100%; max-width: 520px; }
+.fb-actions .btn { flex: 1; min-height: 68px; font-size: 22px; }
+.fb-actions .btn-secondary { flex: 0.7; }
+
+/* the recap */
+.fb-recap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.fb-net { font: 800 clamp(72px, 24vw, 120px)/0.85 var(--display); font-stretch: 76%; letter-spacing: -0.04em; animation: fb-slam 0.55s var(--spring) both; }
+.fb-net.good { color: var(--good); }
+.fb-net.bad { color: var(--bad); }
+.fb-log { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 440px; }
+.fb-log li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px; background: var(--surface-2); text-align: left;
+  animation: fb-drop 0.45s var(--spring) both; animation-delay: calc(0.15s + var(--i, 0) * 60ms);
+}
+@keyframes fb-drop { from { opacity: 0; transform: translateY(-14px) rotate(-3deg); } }
+.fb-log-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--surface-3); flex: none; }
+.fb-log-got .fb-log-ic { background: var(--good); color: #0b0812; }
+.fb-log-buzz .fb-log-ic { background: var(--bad); color: #0b0812; }
+.fb-log-timeup .fb-log-ic { color: var(--amber); }
+.fb-log-word { font: 800 20px var(--display); font-stretch: 86%; text-transform: uppercase; min-width: 0; overflow-wrap: anywhere; }
+.fb-log-skip .fb-log-word, .fb-log-timeup .fb-log-word { color: var(--dim); }
+.fb-log-said { margin-left: auto; color: var(--dim); font-weight: 650; font-size: 14px; text-transform: uppercase; white-space: nowrap; }
+.fb-log-buzz .fb-log-said { color: var(--bad); }
+.fb-next { color: var(--amber); font-weight: 700; }
+
+.fb-final { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.fb-win { font: 800 clamp(48px, 15vw, 72px)/0.88 var(--display); font-stretch: 76%; letter-spacing: -0.04em; color: var(--accent); animation: fb-slam 0.55s var(--spring) both; }
+
+/* the TV: the clock and the scores, scaled with vw */
+.tv-surface .fb-teams { max-width: 70vw; gap: 1vw; }
+.tv-surface .fb-team { padding: 0.6vw 1.2vw 0.6vw 0.6vw; border-radius: 1.4vw; gap: 0.8vw; }
+.tv-surface .fb-team .av { --s: 3vw !important; }
+.tv-surface .fb-team-name { font-size: 1.8vw; }
+.tv-surface .fb-team-score { font-size: 3vw; }
+.tv-surface .fb-you { font-size: 4.4vw; }
+.tv-surface .fb-team-line { font-size: 2vw; }
+.tv-surface .fb-count { font-size: 1.6vw; }
+.tv-surface .fb-count b { font-size: 3vw; }
+.tv-surface .fb-of { font-size: 1.8vw; }
+.tv-surface .fb-net { font-size: 11vw; }
+.tv-surface .fb-log { max-width: 46vw; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.6vw; }
+.tv-surface .fb-log li { padding: 0.5vw 1.1vw; border-radius: 1.2vw; gap: 0.7vw; }
+.tv-surface .fb-log-ic { width: 2vw; height: 2vw; }
+.tv-surface .fb-log-word { font-size: 1.6vw; }
+.tv-surface .fb-log-said { font-size: 1.1vw; }
+.tv-surface .fb-win { font-size: 7.6vw; }

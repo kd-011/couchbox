@@ -1,11 +1,11 @@
 # Sketchy
 
-One player draws a secret word. Everyone else watches it appear live and races to guess it.
+One player draws a secret phrase, two to five words long, like "grumpy cat on a skateboard". Everyone else watches it appear live and races to guess it.
 
-1. **See the word.** The drawer gets a private look at the secret word, then taps "Got it, start drawing".
+1. **See the phrase.** The drawer gets a private look at the secret phrase and can swap it once for another, then taps "Got it, start drawing". A 3, 2, 1, Go count-in follows, and the draw clock starts at Go.
 2. **Draw.** The drawer sketches it on their canvas. On one phone, hold it up where everyone can see and draw directly on it. On your own phones, everyone else watches the drawing appear on their screen in real time.
-3. **Guess.** On your own phones, type your guess as soon as you know it. On one phone, shout it out and the host taps whoever got it.
-4. **Score and rotate.** Faster correct guesses score more. Everyone takes a turn drawing.
+3. **Guess.** On your own phones, type your guess as soon as you know it. The TV shows who got it and what it scored the moment they do, without giving the phrase away. On one phone, shout it out and the host taps whoever got it.
+4. **Reveal and rotate.** The finished drawing stays up while the phrase is revealed and the points land. Faster correct guesses score more. Everyone takes a turn drawing.
 
 **Scores (every tier):** the first correct guesser scores 3, the second 2, everyone else who gets it scores 1. The drawer scores a point for every guesser who gets it. Most points after the last turn wins.
 
